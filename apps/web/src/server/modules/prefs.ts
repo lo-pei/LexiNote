@@ -179,8 +179,11 @@ export function verbosityBudget(verbosity: Verbosity): { maxTokens: number; inst
   }
   if (verbosity === 'detailed') {
     return {
-      maxTokens: 2_000,
-      instruction: '回答可以展开：结论、依据、例外与例子分开写；但仍然只写与问题有关的内容，不凑字数。',
+      // 4000 是跨服务商的安全上限：GLM-4 系列单次输出上限 4096，DeepSeek / 通义为 8192。
+      // 上限只决定「最多能写多长」，不要求写满；answer 仍由系统提示约束篇幅与相关性。
+      maxTokens: 4_000,
+      instruction:
+        '回答可以展开：结论、依据、例外与例子分开写；任务较长（如逐句分析一批评例长难句）时按原文顺序连续输出，不要只挑前几句举例；确实超出篇幅时，说明已完成到第几项、如何继续。',
     };
   }
   return { maxTokens: 1_200, instruction: '回答保持中等篇幅：结论 + 关键依据 + 一个例子或下一步，避免长篇大论。' };

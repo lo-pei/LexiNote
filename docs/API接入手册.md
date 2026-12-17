@@ -471,7 +471,7 @@ curl -b cookies.txt http://127.0.0.1:3311/api/prefs
 
 | 字段 | 默认 | 生效点 |
 | --- | --- | --- |
-| `chat.verbosity` | `standard` | 回答系统提示 + maxTokens（600 / 1200 / 2000） |
+| `chat.verbosity` | `standard` | 回答系统提示 + maxTokens（600 / 1200 / 4000） |
 | `chat.showTrace` | `true` | 首页是否显示「本次经过」面板 |
 | `study.dailyReviewCap` | `20` | `due_reviews` 工具的每日复习上限；`0` = 不限，其余 5–100 |
 

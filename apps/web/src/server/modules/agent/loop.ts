@@ -10,7 +10,7 @@ import {
   qaSystemPrompt,
   type SkillUsePrompt,
 } from '../ai/prompts';
-import { historyTurns, readPrefs, type ThinkingLevel, type UserPrefs } from '../prefs';
+import { historyTurns, readPrefs, verbosityBudget, type ThinkingLevel, type UserPrefs } from '../prefs';
 import { listChatSkills, loadChatSkill, type ChatSkill } from './skills';
 import { canUseTool, executeTool, renderToolCatalog, SourceLedger, toolSpecsFor } from './tools';
 import type { AgentTrace, ChatSource } from './types';
@@ -215,9 +215,8 @@ export async function runAgent(input: {
   const prefs = readPrefs(input.user.id);
   const thinking = THINKING_PROFILES[prefs.chat.thinking];
   const budget = prefs.chat.verbosity;
-  const outputBudget = Math.round(
-    (budget === 'brief' ? 600 : budget === 'detailed' ? 2_000 : 1_200) * thinking.budgetScale,
-  );
+  // 与系统提示共用同一处定义（prefs.verbosityBudget），避免预算与提示各说各话
+  const outputBudget = Math.round(verbosityBudget(budget).maxTokens * thinking.budgetScale);
 
   // @标签：每个技能只作用于它划定的文字；标签摘掉后的正文才是「用户问题」。
   // 解析放在服务端做：正文里可能引用了用户自己的技能名，目录以服务端为准。

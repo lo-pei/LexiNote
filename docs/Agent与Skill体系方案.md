@@ -453,7 +453,7 @@ API 契约兼容：`POST /api/chat` 响应只增字段（`trace`），旧前端�
 - 技能管理：`GET/POST /api/skills`（本人列表/创建）、`POST /api/skills/import`（导入预览与保存）、`PATCH/DELETE /api/skills/[name]`（仅本人 USER；AGENT 仍走 `/admin`）；校验与限额见 §4.3；
 - 默认值集中在 `server/modules/prefs.ts` 一处（新增偏好必须同时登记默认值、生效点、评测影响三行注释）；
 - 导出对话：`GET /api/chat/export`（JSON，含线程、消息、来源，不含附件全文以外的元数据）；清空对话：`DELETE /api/chat/threads?all=1`（一次事务，不新增路由文件）。
-- 生效点必须写清：`chat.verbosity` → 闸门后的系统提示与 `maxTokens`（简明 600 / 标准 1200 / 详尽 2000）；`chat.showTrace` → 首页轨迹面板显隐；`study.dailyReviewCap` → 复习页取卡上限 + `due_reviews` 工具返回上限；技能启停（内置与自带）→ 闸门目录与循环系统提示（§3.5）。
+- 生效点必须写清：`chat.verbosity` → 闸门后的系统提示与 `maxTokens`（简明 600 / 标准 1200 / 详尽 **4000**，见 §10 增补）；`chat.showTrace` → 首页轨迹面板显隐；`study.dailyReviewCap` → 复习页取卡上限 + `due_reviews` 工具返回上限；技能启停（内置与自带）→ 闸门目录与循环系统提示（§3.5）。
 
 ### 5.7 兼容与迁移
 
@@ -598,6 +598,11 @@ API 契约兼容：`POST /api/chat` 响应只增字段（`trace`），旧前端�
 - 新增 `POST /api/skills/library/{name}`（安装）；`GET /api/skills` 的响应增加 `library` 字段；
   启停/卸载复用 `/api/skills/{name}` 的 PATCH / DELETE，旧行为不变；
 - `npm test` 新增「技能库安装 → 启用 → 卸载」回归与「收录夹 ↔ 生成文件」同步检查。
+
+同日另调：**「详尽」档终答上限由 2000 上调为 4000 tokens**。原因是逐句图解一批长难句
+（每句原句 + 成分切分 + 修饰关系 + 两种读法，约 200–400 tokens/句）在原上限下只能输出
+前几句。4000 是跨服务商安全上限（GLM-4 系列单次输出上限 4096，DeepSeek / 通义为 8192）；
+篇幅与提示词共用 `prefs.verbosityBudget()` 一处定义，`loop.ts` 不再重复写死数字。
 
 ---
 
