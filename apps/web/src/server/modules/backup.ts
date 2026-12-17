@@ -8,7 +8,7 @@ import { badRequest, notFound } from '../http';
  *
  * 备份写在主库同目录的 backups/ 下：data/backups/（桌面版为安装目录 data/backups/）。
  * 同机保存防的是误操作、迁移翻车与坏数据，防不了磁盘故障；
- * 真要防丢，学期末把整个 data 目录再拷到移动硬盘或网盘（README「备份」一节）。
+ * 真要防丢，学期末把整个 data 目录再拷到移动硬盘或网盘（README「数据来源、许可与免责」的备份说明）。
  *
  * 文件名单一格式 lexinote-YYYYMMDD-HHMMSS.db：下载接口按这个正则校验，
  * 任意拼接的路径一律拒绝，杜绝 ../ 之类的目录穿越。

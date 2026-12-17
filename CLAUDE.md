@@ -16,7 +16,7 @@ monorepo（`apps/web` + `packages/*` + `tooling/*`），约 2.4 万行 TypeScrip
 | `npm run typecheck` / `npm run lint` / `npm test` | 质量三件套，提交前必须全绿 |
 | `npm run db:seed` | 重建 SQLite 并灌演示数据（**会清空 `data/lexinote.db`**） |
 | `npm run skills:sync` | 技能收录夹 `skills/` → `library-skills.ts`（`-- --check` 只比对） |
-| `npm run laws:import` / `textbook:import` / `search:index` | 内容导入与检索索引（详见 README §5.1） |
+| `npm run laws:import` / `textbook:import` / `search:index` | 内容导入与检索索引（详见 README §6.4 常用脚本） |
 | `npm run desktop:build` / `desktop:dist` | 桌面壳组装 / 打 NSIS 安装包（产物在 build/、dist/，不入库） |
 
 环境注意：
