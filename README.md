@@ -111,6 +111,7 @@ LexiNote 做的事只有一件：**让同一份法律英语课件，在课堂投
 | **生词本** | 每人两个默认词表：**自定义单词本**（空）+ **法律英语单词本**（内置 2,208 条）；四档掌握度；服务端分页 40 条/页、搜索、A–Z 字母索引；导出 xlsx / docx / 打印 PDF |
 | **全站检索** | 右下角常驻一枚 44px 圆钮（按 `/` 展开、`Esc` 收起，`/search` 与首页自身不叠），展开即可查全部文档正文（课件、教材、英文法律、笔记）。FTS5 `trigram` 索引，中英文子串都匹配：`consid` 能命中 consideration，`合同法` 能命中正文与术语释义。术语节点的**中文释义也进索引**，所以搜「对价」能找到只标注了 consideration（对价）的段落。不足 3 字符的短词自动走 LIKE 后备（trigram 的硬限制）。结果一律按可见范围过滤，别人的未发布课件不会出现在结果里 |
 | **AI 辅助** | 四类按需能力：句级译文草稿、术语语境释义、学情诊断摘要、对话首页的规划与作答。**密钥在设置页填写，存本机数据库，保存即生效**（环境变量退为兜底，适合部署机统一锁死模型）。**首页以「已配置」为前提**：没有密钥时进页面看到的是配置引导，没有输入框，也不做站内检索兜底。生成类内容标注「AI 草稿」，须教师审校才转正式（`/admin/translations`），驳回的句子不再重复生成 |
+| **技能与技能库** | 技能分三层：**内置技能**（10 个，随应用发布、全员公用，`/admin` 可微调）· **可选技能库**（仓库 `skills/` 收录夹里的技能包——如法律翻译、判例双语笔记——在「设置 › 技能」里**安装到自己名下再启用**；未安装的永不进入对话目录）· **个人技能**（导入或自建的 SKILL.md，仅本人可见，默认不启用）。个人与库技能都只收提示词：不执行脚本、不新增工具，工具被钳在六只共享只读工具内 |
 | **讨论与批注** | 提问与作业分开建帖；教师可在回复上写批注、打分、标记参考答案；回复计入学习记录与学情活跃度 |
 | **学情** | 选课人数、课件数、译文命中率、未掌握词数、术语热度；逐人明细并进「教学班 · 成员名单」同一张表（学号 / 姓名 / 笔记 / 术语 / 收录词 / 回复 / 译文 / 加入方式），一页只有一份学生清单。未掌握词只统计自建词表，不被内置词库稀释 |
 | **账号安全** | 登录后可在 `/settings` **自助改密**（验证当前口令；成功后换发新会话，其他设备上改密前的旧登录立即失效）。教师与管理员在 `/admin/accounts` 按姓名 / 学号搜账号、看**最近登录时间**，并给本班学生**重置为一次性临时口令**——服务端生成、满足同一套口令规则、只显示一次；学生用它登录后横幅提醒、引导先改密。连续 5 次登录失败锁 15 分钟（按「账号 + 来源地址」计数） |
@@ -184,6 +185,7 @@ Windows 上也可以双击 **`打开平台.cmd`**：先探测 3100 端口，没�
 | `npm run textbook:import -- hejia` | 导入教材分讲 Markdown（`--no-terms` 关闭术语标注） |
 | `npm run laws:import` | 导入英文法律 Markdown（默认读 `sources/npc-laws-en`；`--only 02` 只导一类，`--no-terms` 关闭术语标注） |
 | `npm run search:index` | 重建全文检索索引（`textbook:import` / `laws:import` 之后必须跑；页面里保存文档会自动同步，不必手动） |
+| `npm run skills:sync` | 技能收录夹 `skills/` → `library-skills.ts`（可选技能库种子）；`-- --check` 只比对不写文件，`npm test` 会跑 |
 | `npx tsx tooling/scripts/reset-password.mts <学号> <新口令>` | 命令行重置账号口令（兜底手段；日常用设置页自助改密，或 `/admin/accounts` 里教师重置学生口令；规则与注册一致） |
 | `npm run desktop:build` | 组装桌面运行目录 `build/desktop`（输出 standalone，不打包） |
 | `npm run desktop:dist` | 组装并打出 `dist/LexiNote-x.y.z-setup.exe`（详见 [5.3](#53-桌面版windows-安装包)） |
@@ -417,10 +419,18 @@ tooling/electron          桌面壳：main.js（主进程）· builder.cjs（NSI
                           installer.nsh（安装/卸载钩子）· after-pack.cjs · make-icon.py
                           dev-main.js / verify.js（本机试跑与端到端自检）
 tooling/tests             纯函数单元测试（SM-2 · 口令 · 归一化 · 登录限流）
+skills/                   技能收录夹：可选技能库的源（每个子目录一份 SKILL.md，
+                          改完跑 `npm run skills:sync` 生成 library-skills.ts）
+docs/                     设计文档与手册（含数据契约 schema.prisma）
 index.html / 入口.html  「index.html」双击即进登录页（服务未启动时给出启动说明）
 打开平台.cmd         先拉起 dev，再自动打开登录页
 data/                     运行时数据（**不入库**）
 build/ · dist/            桌面版产物（**不入库**，`npm run desktop:dist` 重出）
+materials/                本地工作材料（**不入库**，仅 README 例外）：判决测试稿、
+                          技能安装包、一次性工作区——新临时材料一律放这里
+sources/                  外部语料归档（**不入库**）：npc-laws-en 英文法律库
+提交包/                   交付文档与测试脚本（**不入库**；要推某份 PDF 用 `git add -f`）
+.trae/ · .workbuddy/ · .shots/   本机工具工作区与本机截图（**不入库**）
 ```
 
 代码规模：TypeScript 约 2.4 万行、样式 8,600 余行（`globals.css` + `tokens.css`）；32 个页面、57 个接口、31 张表（口径：`apps` + `packages` + `tooling`，不含 `node_modules`）。
@@ -495,7 +505,9 @@ node 提交包/scripts/search-test.mjs                # 检索 21 条（需服�
 | 数据怎么处理、Cookie 存什么、谁能看到什么 | `/privacy` |
 | 维护者操作（账号管理与重置口令、数据备份、待审译文、重建班级码） | `/admin`（仅 TEACHER / ADMIN；账号管理在 `/admin/accounts`） |
 | 调明暗、看账号信息 | `/settings`（左下角账号弹窗里的「设置」；外观分层见 [4.1](#41-外观的分层)） |
-| 数据模型 | [`packages/db/schema.sql`](packages/db/schema.sql) |
+| 数据模型 | [`packages/db/schema.sql`](packages/db/schema.sql)；设计态数据契约见 [`docs/schema.prisma`](docs/schema.prisma) |
+| 本次整理记录（搬移 / 删除 / 忽略清单） | [`docs/整理记录-2026-12-17.md`](docs/整理记录-2026-12-17.md) |
+| 可选技能库的收录规则 | [`skills/README.md`](skills/README.md) |
 | 双击启动（自动拉起 dev 并打开登录页） | [`index.html`](index.html) · [`入口.html`](入口.html) · `打开平台.cmd` |
 | 不装环境、双击图标就用的桌面版 | [5.3 桌面版（安装包）](#53-桌面版windows-安装包) |
 | 三份交付文档（设计/部署/测试）与可复跑的测试脚本 | `提交包/`（含 PDF、`scripts/`、`测试原始数据/`、`截图/`） |

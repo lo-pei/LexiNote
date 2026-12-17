@@ -2,17 +2,22 @@ import YAML from 'yaml';
 import type { SessionUser } from '@ln/types';
 import { getDb, id, nowIso } from '../../db';
 import { badRequest, forbidden, HttpError, notFound } from '../../http';
+import { LIBRARY_SKILLS } from './library-skills';
 import { AGENT_SKILLS, type SeedSkill } from './seed-skills';
 
 /**
- * 技能运行时：两层技能的存取、校验与目录。
+ * 技能运行时：三层技能的存取、校验与目录。
  *
- * 两层：
- * - **内置（AGENT）**：owner_id='system'，随应用发布，改由 seed 版本号覆盖；
+ * 三层：
+ * - **内置（AGENT）**：owner_id='system'，随应用发布、默认启用，全员公用；
+ * - **可选技能库（LIBRARY）**：owner_id='system'，内容来自仓库 `skills/` 收录夹
+ *   （`npm run skills:sync` 生成 library-skills.ts），**不上架到对话目录**；
+ *   用户「安装」后克隆为名下的一行 USER 技能（source='LIBRARY'），再自行启用；
  * - **个人（USER）**：owner_id=本人，导入或自建，默认不启用，仅本人可见。
  *
  * 不变量（API 与导入都走同一套校验，不要在路由层另写一份）：
- * - 单人技能上限 20 个、单文件 ≤20KB、正文 ≤4000 字、description ≤1024；
+ * - 单人技能上限 20 个（含从技能库安装的）、单文件 ≤64KB、正文 ≤20000 字、description ≤1024；
+ *   正文上限跟着收录夹走：两个法律技能包在 5.5K–15K 字之间，4000 字装不下；
  * - 个人技能只能用共享六只只读工具，不能声明教师专属工具或新工具；
  * - 个人技能不得与内置技能同名，读取时也不会互相覆盖。
  *
@@ -32,8 +37,8 @@ export const SHARED_TOOL_NAMES = [
 
 export const SKILL_LIMITS = {
   maxPerUser: 20,
-  maxFileBytes: 20 * 1024,
-  maxBodyChars: 4_000,
+  maxFileBytes: 64 * 1024,
+  maxBodyChars: 20_000,
   maxDescriptionChars: 1_024,
   maxNameChars: 64,
 } as const;
@@ -50,6 +55,19 @@ export interface SkillView {
   tools: string[];
   body: string;
   updatedAt: string;
+}
+
+/** 可选技能库的一项：库里有什么 + 当前用户装没装 */
+export interface LibrarySkillView {
+  name: string;
+  description: string;
+  body: string;
+  tools: string[];
+  version: number;
+  installed: boolean;
+  /** 已安装时取本人那一行的启用状态 */
+  enabled: boolean;
+  installedVersion: number | null;
 }
 
 export interface ChatSkill {
@@ -298,6 +316,59 @@ export function ensureAgentSkills(): void {
   }
 }
 
+/* ── 可选技能库 seed ────────────────────────────────────────── */
+
+let librarySeeded = false;
+
+/**
+ * 幂等 seed：按 (system, name, kind='LIBRARY') 判断，与内置技能同一套规则。
+ * 这里行的 `enabled` 表示「上架」：技能库目录只列 enabled=1 的行；
+ * 它**不会**让技能进入对话目录——那要等用户安装成自己的 USER 行。
+ * 已在用户名下的副本（source='LIBRARY' 的 USER 行）不随版本升级自动覆盖：
+ * 用户可能改过正文，升级走「卸载 → 重新安装」。
+ */
+export function ensureLibrarySkills(): void {
+  if (librarySeeded) return;
+  librarySeeded = true;
+  const db = getDb();
+  for (const skill of LIBRARY_SKILLS) {
+    try {
+      const existing = db.get<{ id: string; version: number }>(
+        `SELECT id, version FROM skill_configs
+          WHERE owner_id = 'system' AND name = ? AND kind = 'LIBRARY'`,
+        skill.name,
+      );
+      const yaml = buildYaml(skill);
+      if (!existing) {
+        db.run(
+          `INSERT INTO skill_configs
+             (id, name, kind, owner_id, yaml, version, enabled, description, source, updated_at)
+           VALUES (?, ?, 'LIBRARY', 'system', ?, ?, 1, ?, 'SEED', ?)`,
+          id('skl'),
+          skill.name,
+          yaml,
+          skill.version,
+          skill.description,
+          nowIso(),
+        );
+      } else if (existing.version < skill.version) {
+        db.run(
+          `UPDATE skill_configs
+              SET yaml = ?, version = ?, description = ?, source = 'SEED', updated_at = ?
+            WHERE id = ?`,
+          yaml,
+          skill.version,
+          skill.description,
+          nowIso(),
+          existing.id,
+        );
+      }
+    } catch (error) {
+      console.warn('[skills] 技能库写入失败', skill.name, error);
+    }
+  }
+}
+
 /* ── 目录与读取 ─────────────────────────────────────────────── */
 
 /** 聊天目录：启用的内置技能 + 本人启用的个人技能。不含 CONFIG。 */
@@ -359,6 +430,94 @@ export function listSkillsForSettings(user: SessionUser): SkillView[] {
     user.id,
   );
   return rows.map(toView);
+}
+
+/** 设置页：可选技能库目录 + 本人安装状态。LIBRARY 行永远不进对话目录。 */
+export function listLibraryForUser(user: SessionUser): LibrarySkillView[] {
+  ensureLibrarySkills();
+  const rows = getDb().all<SkillRow>(
+    `SELECT * FROM skill_configs
+      WHERE kind = 'LIBRARY' AND owner_id = 'system' AND enabled = 1
+      ORDER BY name`,
+  );
+  const mine = getDb().all<SkillRow>(
+    `SELECT * FROM skill_configs WHERE kind = 'USER' AND owner_id = ? AND source = 'LIBRARY'`,
+    user.id,
+  );
+  const byName = new Map(mine.map((row) => [row.name, row]));
+  return rows.map((row) => {
+    const parsed = parseStored(row);
+    const own = byName.get(row.name) ?? null;
+    return {
+      name: row.name,
+      description: parsed.description,
+      body: parsed.body,
+      tools: parsed.tools,
+      version: parsed.version,
+      installed: own !== null,
+      enabled: own ? own.enabled === 1 : false,
+      installedVersion: own ? parseStored(own).version : null,
+    };
+  });
+}
+
+/**
+ * 从技能库安装：克隆为本人名下的 USER 行（source='LIBRARY'）。
+ * 安装后默认未启用——与导入同一约定：先读一遍正文，再由用户自己打开。
+ */
+export function installLibrarySkill(user: SessionUser, rawName: string): SkillView {
+  ensureLibrarySkills();
+  const name = validateSkillName(rawName);
+  const libRow = getDb().get<SkillRow>(
+    `SELECT * FROM skill_configs
+      WHERE kind = 'LIBRARY' AND owner_id = 'system' AND name = ? AND enabled = 1`,
+    name,
+  );
+  if (!libRow) throw notFound('技能库里没有这个技能。');
+  if (countUserSkills(user.id) >= SKILL_LIMITS.maxPerUser) {
+    throw new HttpError(409, 'SKILL_LIMIT', `每人最多 ${SKILL_LIMITS.maxPerUser} 个技能。`, 'name');
+  }
+  const existing = getDb().get(
+    `SELECT 1 FROM skill_configs WHERE kind = 'USER' AND owner_id = ? AND name = ?`,
+    user.id,
+    name,
+  );
+  if (existing) {
+    throw new HttpError(
+      409,
+      'SKILL_INSTALLED',
+      `「${name}」已经安装过了；到技能库里直接启用或卸载。`,
+      'name',
+    );
+  }
+  const parsed = parseStored(libRow);
+  const skillId = id('skl');
+  const stamp = nowIso();
+  getDb().run(
+    `INSERT INTO skill_configs
+       (id, name, kind, owner_id, yaml, version, enabled, description, source, updated_at)
+     VALUES (?, ?, 'USER', ?, ?, ?, 0, ?, 'LIBRARY', ?)`,
+    skillId,
+    name,
+    user.id,
+    libRow.yaml,
+    parsed.version,
+    parsed.description,
+    stamp,
+  );
+  return {
+    id: skillId,
+    name,
+    kind: 'USER',
+    ownerId: user.id,
+    enabled: false,
+    description: parsed.description,
+    version: parsed.version,
+    source: 'LIBRARY',
+    tools: parsed.tools,
+    body: parsed.body,
+    updatedAt: stamp,
+  };
 }
 
 /* ── 个人技能写入 ───────────────────────────────────────────── */

@@ -152,7 +152,7 @@ curl -b cookies.txt http://127.0.0.1:3311/api/prefs
 | 认证与账号 | 5 | `/api/auth/*` | §3 |
 | 对话与附件 | 5 | `/api/chat/*` | §4 |
 | AI 接口 | 2 | `/api/ai/*` | §5 |
-| 技能 | 3 | `/api/skills/*` | §6 |
+| 技能 | 4 | `/api/skills/*` | §6 |
 | 偏好 | 1 | `/api/prefs` | §7 |
 | 班级 | 8 | `/api/classes/*` | §8 |
 | 课程 | 3 | `/api/courses/*` | §9 |
@@ -391,7 +391,7 @@ curl -b cookies.txt http://127.0.0.1:3311/api/prefs
 
 ## 6. 技能
 
-技能分两层：**内置技能**（AGENT，随应用发布、全员共用、只读）与**个人技能**（USER，本人导入/自建，仅本人可见）。个人技能是纯提示词，不执行代码，只能声明六只共享只读工具：
+技能分三层：**内置技能**（AGENT，随应用发布、全员共用、只读）、**可选技能库**（LIBRARY，产品附带、默认不进对话目录，用户安装到自己名下后成为个人技能）与**个人技能**（USER，本人导入/自建，仅本人可见）。个人与库技能是纯提示词，不执行代码，只能声明六只共享只读工具：
 
 `search_materials` / `read_document` / `my_progress` / `due_reviews` / `my_vocab` / `lookup_term`
 
@@ -402,21 +402,30 @@ curl -b cookies.txt http://127.0.0.1:3311/api/prefs
 
 ```json
 {
-  "skills": ["SkillView[]：内置全部 + 本人的个人技能"],
+  "skills": ["SkillView[]：内置全部 + 本人的个人技能（含从技能库安装的）"],
+  "library": ["LibrarySkillView[]：可选技能库目录 + 本人安装状态"],
   "tools": ["SHARED_TOOL_NAMES"],
-  "limits": { "maxPerUser": 20, "maxFileBytes": 20480, "maxBodyChars": 4000,
+  "limits": { "maxPerUser": 20, "maxFileBytes": 65536, "maxBodyChars": 20000,
               "maxDescriptionChars": 1024, "maxNameChars": 64 }
 }
 ```
 
-- `SkillView`：`{ name, description, body, tools, kind: 'AGENT'|'USER', enabled, source: 'SEED'|'IMPORT'|'MANUAL', version, ownerId? }`
+- `SkillView`：`{ name, description, body, tools, kind: 'AGENT'|'USER', enabled, source: 'SEED'|'IMPORT'|'MANUAL'|'LIBRARY', version, ownerId? }`
+- `LibrarySkillView`：`{ name, description, body, tools, version, installed, enabled, installedVersion }`——`installed` 指本人是否已安装；已安装行的启停与卸载走 `/api/skills/{name}` 的 `PATCH` / `DELETE`
+
+### POST `/api/skills/library/{name}` —— 安装可选技能
+
+- 权限：登录用户
+- 响应：`{ "skill": SkillView }`（`kind='USER'`、`source='LIBRARY'`、**默认未启用**）
+- 备注：安装计入每人 20 个技能上限；重复安装返回 `409 SKILL_INSTALLED`；卸载即
+  `DELETE /api/skills/{name}`，库里的原件不受影响；已安装副本不随技能库版本自动覆盖。
 
 ### POST `/api/skills` —— 新建个人技能
 
 - 权限：登录用户
 - 请求：`{ "name": "…", "description": "…", "body": "…", "tools": ["可选"], "enabled": false }`
 - 响应：`{ "skill": SkillView }`
-- 校验（生效上限以 `limits` 为准）：每人最多 20 个；技能名 ≤64 字符，只允许字母/数字/汉字/连字符，不能以连字符开头；描述 ≤1024 字；正文 ≤4000 字；`tools` 只能是上面六只共享工具
+- 校验（生效上限以 `limits` 为准）：每人最多 20 个（含从技能库安装的）；技能名 ≤64 字符，只允许字母/数字/汉字/连字符，不能以连字符开头；描述 ≤1024 字；正文 ≤20000 字；`tools` 只能是上面六只共享工具
 - 备注：默认不启用
 
 ### POST `/api/skills/import` —— 导入 SKILL.md / YAML
@@ -429,7 +438,7 @@ curl -b cookies.txt http://127.0.0.1:3311/api/prefs
 ```
 
 - 响应：`{ "skill": SkillView }`
-- 限制：文件 ≤20KB；解析失败返回 `400` 并说明格式问题；导入后**默认不启用**
+- 限制：文件 ≤64KB；解析失败返回 `400` 并说明格式问题；导入后**默认不启用**
 - 备注：zip 在前端解压取包内 `SKILL.md` 后再以本接口提交，服务端只收文本
 
 ### GET / PUT / PATCH / DELETE `/api/skills/{name}` —— 单技能
@@ -945,7 +954,7 @@ Invoke-RestMethod -Uri 'http://127.0.0.1:3311/api/admin/backups' -WebSession $s
 | 提问长度 | 1000 字 | `400` |
 | 附件 | 单次最多 3 个 | `400` |
 | 未配置 AI | `/api/chat` 直接拒绝 | `412 AI_NOT_CONFIGURED` |
-| 个人技能 | 每人 ≤20 个；文件 ≤20KB；正文 ≤4000 字；描述 ≤1024 字 | `400`（带字段名） |
+| 个人技能 | 每人 ≤20 个（含技能库安装）；文件 ≤64KB；正文 ≤20000 字；描述 ≤1024 字 | `400`（带字段名） |
 | 技能可用工具 | 仅六只共享只读工具 | 声明其它工具直接 `400` |
 | 登录失败 | 频率限制 | `429`（带 `retryMinutes`） |
 | 账号列表 | 上限 100 条 | 结果截断 |
@@ -960,4 +969,5 @@ Invoke-RestMethod -Uri 'http://127.0.0.1:3311/api/admin/backups' -WebSession $s
 - 本手册对应 **v1.0.0**（`apps/web/package.json`）；接口随应用一起发布，单机自托管，无独立网关；
 - 信封 `{ data, error, meta }` 与错误码保持稳定；新增字段向后兼容，不删字段；
 - P1 新增接口：`/api/skills`、`/api/skills/import`、`/api/skills/{name}`（个人技能部分）、`/api/prefs`、`/api/chat/export`；
+- 2026-12-17 新增：`POST /api/skills/library/{name}`（安装可选技能）；`GET /api/skills` 响应增加 `library` 字段，`source` 取值增加 `LIBRARY`；
 - 变更记录见 `docs/Agent与Skill体系方案.md` 与仓库提交历史。

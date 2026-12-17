@@ -1,0 +1,4 @@
+source_term,target_term,definition,context_variants,forbidden_renderings,source_tier,source_ref,status
+force majeure,不可抗力,不能预见、不能避免且不能克服的客观情况,不可抗力事件（事件语境）,天灾;不可抗拒的力量,T1-示例,示例：填入实际 UNTERM recordID 或官方译本条号,示例
+indemnify,赔偿；使……免受损害,补偿对方因特定事件所受损失或使其免于承担责任,使之免受损害（hold harmless 语境）,保证,T2-示例,示例：填入实际词典版次与词条,示例
+representations and warranties,陈述与保证,对事实的陈述与对事实或品质的保证,陈述与保证条款（并购语境）,担保;代表与保证,T2-示例,示例：填入实际词典版次与词条,示例

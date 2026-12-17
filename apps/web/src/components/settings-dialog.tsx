@@ -57,6 +57,7 @@ function openDoc(name: keyof typeof DOC_PATHS) {
 interface DialogData {
   prefs: UserPrefs;
   skills: SkillLibraryProps['initial'];
+  library: SkillLibraryProps['library'];
   tools: SkillLibraryProps['tools'];
   limits: SkillLibraryProps['limits'];
 }
@@ -97,7 +98,12 @@ export function SettingsHost({ user, version }: { user: SessionUser; version: st
         error?: { message?: string } | null;
       };
       const skillsPayload = (await skillsResponse.json()) as {
-        data?: { skills: SkillLibraryProps['initial']; tools: SkillLibraryProps['tools']; limits: SkillLibraryProps['limits'] };
+        data?: {
+          skills: SkillLibraryProps['initial'];
+          library?: SkillLibraryProps['library'];
+          tools: SkillLibraryProps['tools'];
+          limits: SkillLibraryProps['limits'];
+        };
         error?: { message?: string } | null;
       };
       if (!prefsResponse.ok || !prefsPayload.data?.prefs) {
@@ -109,6 +115,7 @@ export function SettingsHost({ user, version }: { user: SessionUser; version: st
       setData({
         prefs: prefsPayload.data.prefs,
         skills: skillsPayload.data.skills,
+        library: skillsPayload.data.library ?? [],
         tools: skillsPayload.data.tools,
         limits: skillsPayload.data.limits,
       });
@@ -263,7 +270,12 @@ export function SettingsHost({ user, version }: { user: SessionUser; version: st
                   }
                 />
                 {data ? (
-                  <SkillLibrary initial={data.skills} tools={data.tools} limits={data.limits} />
+                  <SkillLibrary
+                    initial={data.skills}
+                    library={data.library}
+                    tools={data.tools}
+                    limits={data.limits}
+                  />
                 ) : loadError && !loading ? (
                   <p className="ln-hint">
                     {loadError}{' '}

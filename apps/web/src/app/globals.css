@@ -9860,6 +9860,27 @@ a.section__hint {
   color: var(--ink-3);
 }
 
+/* 「可选技能库」的来源徽标与正文预览：徽标只用信号色描边，不铺面积 */
+.skillrow__badge--lib {
+  color: var(--accent-ink);
+}
+
+.skillpreview {
+  margin: var(--space-2xs) 0 0;
+  max-height: 320px;
+  overflow: auto;
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--hair-w) solid var(--rule-soft);
+  border-radius: var(--radius-ctl);
+  background: var(--surface-sunken);
+  font-family: inherit;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-normal);
+  color: var(--ink-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .skillrow__state {
   font-size: var(--fs-micro);
   color: var(--ink-4);

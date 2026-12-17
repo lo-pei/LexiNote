@@ -1,5 +1,5 @@
 -- LexiNote schema (SQLite dialect)
--- 与 prisma/schema.prisma 的模型一一对应；JSON 列以 TEXT 存储并在仓储层解析。
+-- 与 docs/schema.prisma 的模型一一对应；JSON 列以 TEXT 存储并在仓储层解析。
 
 PRAGMA journal_mode = WAL;
 PRAGMA foreign_keys = ON;

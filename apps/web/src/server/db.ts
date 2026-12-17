@@ -6,7 +6,7 @@ import { DatabaseSync } from 'node:sqlite';
  * 数据层入口。
  *
  * 运行时使用 Node 22 内置的 `node:sqlite`：无需原生编译，克隆即可运行。
- * 数据契约见 prisma/schema.prisma（生产环境 PostgreSQL 15+ / JSONB）；
+ * 数据契约见 docs/schema.prisma（生产环境 PostgreSQL 15+ / JSONB）；
  * 本地 SQLite 适配器与之字段、约束、索引一一对应，切换时只替换本文件与仓储中的方言。
  */
 

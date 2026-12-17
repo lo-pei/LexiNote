@@ -349,7 +349,7 @@ apps/web/src/components/analytics-panel.tsx      诊断卡片
 apps/web/src/app/(shell)/admin/page.tsx          待审译文入口
 apps/web/src/components/app-rail.tsx             复习入口
 apps/web/src/app/(public)/privacy/page.tsx       AI 辅助说明
-prisma/schema.prisma                             同步（虽未用 Prisma 运行，保持一致）
+docs/schema.prisma                               同步（虽未用 Prisma 运行，保持一致）
 tooling/content/skills/*.yaml 或 seed 里的 skill   改 translation.source 一条
 ```
 

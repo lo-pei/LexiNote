@@ -22,6 +22,7 @@
     "textbook:vocab": "tsx tooling/scripts/textbook-vocab.mts",
     "laws:import": "tsx tooling/scripts/import-laws.mts",
     "search:index": "tsx tooling/scripts/search-index.mts",
+    "skills:sync": "node tooling/scripts/sync-skill-library.mjs",
 
     "desktop:build": "node tooling/scripts/desktop-build.mjs",
     "desktop:dist": "node tooling/scripts/desktop-build.mjs --dist",

@@ -1,20 +1,23 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import type { SkillView } from '@/server/modules/agent/skills';
+import type { LibrarySkillView, SkillView } from '@/server/modules/agent/skills';
 import { DangerAction, Switch } from './settings-ui';
 
 /**
  * 设置 › 技能。
  *
- * 两层在这里第一次对用户可见：
+ * 三层来源在这里对用户可见：
  * - 内置技能（AGENT）：随应用发布、全员共用，只读；停用会影响所有账号，
  *   所以这里只显示状态，不给开关；
- * - 我的技能（USER）：本人导入/自建，默认不启用，先读正文再打开。
+ * - 可选技能库（LIBRARY）：产品附带的技能（收录在仓库 skills/ 里），
+ *   用户按需「安装」到自己名下，再启用；未安装的绝不进入对话目录；
+ * - 我的技能（USER）：本人导入/自建，默认不启用，先读正文再打开；
+ *   从技能库安装来的行不在这里重复列出，仍在「可选技能库」里管理。
  *
  * 导入支持 SKILL.md / YAML / zip（取包内 SKILL.md）。zip 解压放在浏览器端
  * （jszip 动态加载），服务端只收一段文本——路由层不必引入 multipart，
- * 20KB 的文件上限也仍在服务端再校验一次。
+ * 文件大小上限也仍在服务端再校验一次。
  */
 
 interface Limits {
@@ -29,6 +32,7 @@ const SOURCE_LABEL: Record<string, string> = {
   SEED: '随应用提供',
   IMPORT: '导入',
   MANUAL: '自建',
+  LIBRARY: '技能库',
 };
 
 const TOOL_LABEL: Record<string, string> = {
@@ -58,22 +62,26 @@ const countUserSkills = (list: SkillView[]): number => list.filter((item) => ite
 
 export function SkillLibrary({
   initial,
+  library: initialLibrary,
   tools,
   limits,
 }: {
   initial: SkillView[];
+  library: LibrarySkillView[];
   tools: readonly string[];
   limits: Limits;
 }) {
   const [skills, setSkills] = useState<SkillView[]>(initial);
+  const [library, setLibrary] = useState<LibrarySkillView[]>(initialLibrary);
   const [open, setOpen] = useState<string | null>(null);
+  const [previewLib, setPreviewLib] = useState<string | null>(null);
   const [editing, setEditing] = useState<Editing | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [note, setNote] = useState<{ tone: 'ok' | 'bad'; text: string } | null>(null);
   const fileInput = useRef<HTMLInputElement | null>(null);
 
   const builtin = skills.filter((item) => item.kind === 'AGENT');
-  const mine = skills.filter((item) => item.kind === 'USER');
+  const mine = skills.filter((item) => item.kind === 'USER' && item.source !== 'LIBRARY');
 
   const replace = (skill: SkillView) =>
     setSkills((list) => list.map((item) => (item.name === skill.name ? skill : item)));
@@ -168,6 +176,80 @@ export function SkillLibrary({
     }
   };
 
+  /* ── 可选技能库：安装 / 启停 / 卸载 ─────────────────────── */
+
+  const installLibrary = async (name: string) => {
+    setBusy(name);
+    setNote(null);
+    try {
+      const response = await fetch(`/api/skills/library/${encodeURIComponent(name)}`, { method: 'POST' });
+      const payload = (await response.json()) as { data?: { skill?: SkillView }; error?: unknown };
+      if (!response.ok || !payload.data?.skill) throw new Error(readError(payload, '安装失败，请重试。'));
+      const skill = payload.data.skill;
+      setSkills((list) => [...list, skill]);
+      setLibrary((list) =>
+        list.map((item) =>
+          item.name === name ? { ...item, installed: true, enabled: false, installedVersion: skill.version } : item,
+        ),
+      );
+      setNote({ tone: 'ok', text: `已安装「${name}」，默认未启用；先查看正文再启用。` });
+    } catch (cause) {
+      setNote({ tone: 'bad', text: cause instanceof Error ? cause.message : '安装失败，请重试。' });
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const toggleLibrary = async (item: LibrarySkillView, enabled: boolean) => {
+    setBusy(item.name);
+    setNote(null);
+    setLibrary((list) => list.map((row) => (row.name === item.name ? { ...row, enabled } : row)));
+    try {
+      const response = await fetch(`/api/skills/${encodeURIComponent(item.name)}`, {
+        method: 'PATCH',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ enabled }),
+      });
+      const payload = (await response.json()) as { data?: { skill?: SkillView }; error?: unknown };
+      if (!response.ok || !payload.data?.skill) throw new Error(readError(payload, '没保存上，请重试。'));
+      replace(payload.data.skill);
+      setLibrary((list) =>
+        list.map((row) => (row.name === item.name ? { ...row, enabled: payload.data?.skill?.enabled ?? enabled } : row)),
+      );
+      setNote({ tone: 'ok', text: enabled ? `已启用「${item.name}」。` : `已停用「${item.name}」。` });
+    } catch (cause) {
+      setLibrary((list) => list.map((row) => (row.name === item.name ? { ...row, enabled: item.enabled } : row)));
+      setNote({ tone: 'bad', text: cause instanceof Error ? cause.message : '没保存上，请重试。' });
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const uninstallLibrary = async (name: string) => {
+    setBusy(name);
+    setNote(null);
+    try {
+      const response = await fetch(`/api/skills/${encodeURIComponent(name)}`, { method: 'DELETE' });
+      const payload = (await response.json().catch(() => null)) as { error?: unknown } | null;
+      if (!response.ok) throw new Error(readError(payload, '卸载失败，请重试。'));
+      setSkills((list) => list.filter((item) => item.name !== name));
+      setLibrary((list) =>
+        list.map((item) =>
+          item.name === name ? { ...item, installed: false, enabled: false, installedVersion: null } : item,
+        ),
+      );
+      if (open === name) {
+        setOpen(null);
+        setEditing(null);
+      }
+      setNote({ tone: 'ok', text: `已卸载「${name}」；库里的原件不受影响。` });
+    } catch (cause) {
+      setNote({ tone: 'bad', text: cause instanceof Error ? cause.message : '卸载失败，请重试。' });
+    } finally {
+      setBusy(null);
+    }
+  };
+
   const importFile = async (file: File) => {
     setNote(null);
     setBusy('__import__');
@@ -243,6 +325,7 @@ export function SkillLibrary({
               stroke="currentColor"
               strokeWidth="1.4"
               strokeLinecap="round"
+              strokeLinejoin="round"
             />
           </svg>
         </span>
@@ -308,9 +391,85 @@ export function SkillLibrary({
       </ul>
 
       <h3 className="skilllib__group">
+        可选技能库 <span className="skilllib__groupn">{library.length}</span>
+      </h3>
+      {library.length === 0 ? (
+        <p className="ln-hint">技能库为空。</p>
+      ) : (
+        <ul className="skilllist">
+          {library.map((item) => (
+            <li key={item.name} className="skillrow">
+              <div className="skillrow__head">
+                <div className="skillrow__id">
+                  <span className="skillrow__name">{item.name}</span>
+                  <span className="skillrow__badge skillrow__badge--lib">可选</span>
+                  <span
+                    className={`skillrow__state${item.installed && item.enabled ? ' skillrow__state--on' : ''}`}
+                  >
+                    {item.installed ? (item.enabled ? '已安装 · 已启用' : '已安装 · 未启用') : '未安装'}
+                  </span>
+                </div>
+                <div className="skillrow__side">
+                  {item.installed ? (
+                    <>
+                      <Switch
+                        label={`启用技能「${item.name}」`}
+                        checked={item.enabled}
+                        disabled={busy === item.name}
+                        onChange={(next) => void toggleLibrary(item, next)}
+                      />
+                      <DangerAction
+                        label="卸载"
+                        confirmLabel="确认卸载"
+                        hint="卸载后从「我的技能」中移除；库里的原件不受影响。"
+                        busy={busy === item.name}
+                        onConfirm={() => void uninstallLibrary(item.name)}
+                      />
+                    </>
+                  ) : (
+                    <button
+                      type="button"
+                      className="ln-btn ln-btn--outline ln-btn--sm"
+                      disabled={busy !== null || full}
+                      onClick={() => void installLibrary(item.name)}
+                    >
+                      {busy === item.name ? '正在安装…' : '安装'}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="ln-btn ln-btn--quiet ln-btn--sm"
+                    aria-expanded={previewLib === item.name}
+                    onClick={() => setPreviewLib(previewLib === item.name ? null : item.name)}
+                  >
+                    {previewLib === item.name ? '收起' : '查看正文'}
+                  </button>
+                </div>
+              </div>
+              <p className="skillrow__desc">{item.description}</p>
+              {item.tools.length ? (
+                <p className="skillrow__tools">
+                  {item.tools.map((tool) => (
+                    <span key={tool} className="skillchip">
+                      {TOOL_LABEL[tool] ?? tool}
+                    </span>
+                  ))}
+                </p>
+              ) : null}
+              {previewLib === item.name ? (
+                <pre className="skillpreview" aria-label={`「${item.name}」技能正文`}>
+                  {item.body}
+                </pre>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <h3 className="skilllib__group">
         我的技能{' '}
         <span className="skilllib__groupn">
-          {mine.length}/{limits.maxPerUser}
+          {countUserSkills(skills)}/{limits.maxPerUser}
         </span>
       </h3>
       {mine.length === 0 ? (
@@ -438,6 +597,7 @@ export function SkillLibrary({
       )}
 
       <p className="ln-hint">
+        技能分三层：内置技能随应用发布、全员共用；可选技能库由你选择安装；个人技能只对自己生效。
         个人技能只能用六只共享只读工具（{tools.map((tool) => TOOL_LABEL[tool] ?? tool).join('、')}），
         不能声明教师专属工具；技能是提示词，不执行任何代码。
       </p>

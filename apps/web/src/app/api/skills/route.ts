@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { guard, parseBody, requireUser } from '@/server/http';
 import {
   createUserSkill,
+  listLibraryForUser,
   listSkillsForSettings,
   SHARED_TOOL_NAMES,
   SKILL_LIMITS,
@@ -12,11 +13,12 @@ export const dynamic = 'force-dynamic';
 /**
  * 技能目录与个人技能创建。
  *
- * GET 返回：全部内置技能（含未启用）+ 本人的个人技能（含未启用）。
- * 技能本身全员公用、不按角色过滤；个人技能只回本人的。
+ * GET 返回三层：全部内置技能（AGENT，含未启用）、可选技能库目录（LIBRARY，
+ * 附本人安装状态）、本人的个人技能（USER，含未启用）。技能本身全员公用、
+ * 不按角色过滤；个人技能只回本人的。
  *
- * 写入只走这一条链路与 `/api/skills/import`，校验统一在 `agent/skills.ts`，
- * 路由层不再重复一份——两处校验迟早会漂移。
+ * 写入只走这一条链路、`/api/skills/import` 与 `/api/skills/library/[name]`，
+ * 校验统一在 `agent/skills.ts`，路由层不再重复一份——两处校验迟早会漂移。
  */
 
 export async function GET() {
@@ -24,6 +26,7 @@ export async function GET() {
     const user = await requireUser();
     return {
       skills: listSkillsForSettings(user),
+      library: listLibraryForUser(user),
       tools: SHARED_TOOL_NAMES,
       limits: SKILL_LIMITS,
     };
