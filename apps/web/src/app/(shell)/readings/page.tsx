@@ -4,29 +4,32 @@ import { readings, READING_GROUPS } from '@/server/content/readings';
 import { LAW_SOURCE_NOTE } from '@/server/content/legal-library';
 import { listLawLibrary } from '@/server/modules/laws';
 import { ReadingShelf } from '@/components/reading-shelf';
-import { ReadingDots } from '@/components/reading-dots';
 import { LawTreeMini } from '@/components/law-tree-mini';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: '推荐阅读 · LexiNote' };
 
-const LAW_DOT = { id: 'laws', label: '中国法英译' };
-
 export default async function ReadingsPage() {
   await requirePageUser();
   const library = listLawLibrary();
 
-  // 点状目录：五个书单分组 + 末尾的法律专题
-  const dots = [...READING_GROUPS.map((group) => ({ id: `rg-${group.key}`, label: group.title })), LAW_DOT];
-
-  // 页头整行去掉：书架自己带标题，上面的「推荐阅读 / 课程安排」是重复的
+  // 与其他内容页同一套页头：标题、一句说明、右侧计数。
+  // 书架在 page 版式下不再自带标题，标题只出现一次。
   return (
     <div className="wrap">
-      <ReadingDots items={dots} />
+      <header className="head">
+        <div>
+          <h1 className="head__title">推荐阅读</h1>
+          <p className="head__sub">按用途分组的法学英语书单；点目录跳组，或按书名、作者、出版社、ISBN 检索。</p>
+        </div>
+        <div className="head__actions">
+          <span className="shelf__count">{readings.length} 种</span>
+        </div>
+      </header>
 
       <ReadingShelf books={readings} groups={READING_GROUPS} variant="page" />
 
-      <section className="section lawtile-wrap" id={LAW_DOT.id} aria-labelledby="laws-title">
+      <section className="section lawtile-wrap" id="laws" aria-labelledby="laws-title">
         <div className="section__head">
           <h2 className="section__title" id="laws-title">
             {LAW_SOURCE_NOTE.title}

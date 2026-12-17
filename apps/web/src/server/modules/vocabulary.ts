@@ -9,7 +9,7 @@ import type {
 import fs from 'node:fs';
 import path from 'node:path';
 import { masteryLabel } from '@ln/utils';
-import { REPO_ROOT, getDb, parseJson } from '../db';
+import { ASSET_DIR, getDb, parseJson } from '../db';
 import type { Db } from '../db';
 import { badRequest, forbidden, notFound } from '../http';
 import { recordEvent } from './events';
@@ -25,7 +25,7 @@ const uid = (p: string) => `${p}_${globalThis.crypto.randomUUID().replace(/-/g, 
 
 const GLOSSARY_DOMAIN = '法律英语';
 const GLOSSARY_FLAG = 'glossary:zhang-falian:v1';
-const GLOSSARY_FILE = path.join(REPO_ROOT, 'data', 'glossary.zhang-falian.json');
+const GLOSSARY_FILE = path.join(ASSET_DIR, 'glossary.zhang-falian.json');
 const CUSTOM_BOOK = { name: '自定义单词本', description: '阅读时点开的术语、手动添加的词都在这里' };
 const GLOSSARY_BOOK = { name: '法律英语单词本', description: '内置词库 · 张法连《法律英语术语表》' };
 
@@ -39,7 +39,7 @@ const TEXTBOOK_BOOK = { name: '教材核心词' };
 /** 词表名给页面做入口用；改名字时只改上面一处 */
 export const TEXTBOOK_BOOK_NAME = TEXTBOOK_BOOK.name;
 const TEXTBOOK_DOMAIN = '教材核心词';
-const TEXTBOOK_FILE = path.join(REPO_ROOT, 'data', 'textbook-vocab.local.json');
+const TEXTBOOK_FILE = path.join(ASSET_DIR, 'textbook-vocab.local.json');
 
 interface TextbookVocabTerm {
   term: string;

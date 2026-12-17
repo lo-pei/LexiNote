@@ -4,10 +4,10 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Editor } from '@tiptap/core';
-import { EditorShell, collectHeadings, countTerms, textOf } from '@ln/editor';
+import { EditorShell, collectHeadings, textOf } from '@ln/editor';
 import type { TermActivation } from '@ln/editor';
 import type { DocumentWithMeta, ReadLevel, SessionUser, TiptapDoc, Wordbook } from '@ln/types';
-import { countWords, formatRelative, splitSentences } from '@ln/utils';
+import { formatRelative, splitSentences } from '@ln/utils';
 import { api, errorMessage } from '@/lib/client';
 import type { DraftResultDTO, SentenceMatch, SaveState } from '@/lib/types';
 import { TermMaker, TermPopover, TranslationPopover } from '@/components/overlays';
@@ -56,8 +56,6 @@ export function DocumentWorkspace({ doc, user, wordbooks }: DocumentWorkspacePro
   const [maker, setMaker] = useState<{ label: string; rect: AnchorRect } | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const words = useMemo(() => countWords(textOf(content)), [content]);
-  const terms = useMemo(() => countTerms(content), [content]);
   const headings = useMemo(() => collectHeadings(content), [content]);
   const editable = doc.canEdit && mode === 'edit';
 
@@ -515,54 +513,6 @@ export function DocumentWorkspace({ doc, user, wordbooks }: DocumentWorkspacePro
               ))}
             </div>
           ) : null}
-
-          <div className="aside-block">
-            <div className="aside-block__title">
-              <span>这篇文档</span>
-            </div>
-            <dl style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '6px 12px', fontSize: 12 }}>
-              <dt className="muted">作者</dt>
-              <dd style={{ margin: 0 }}>{doc.ownerName}</dd>
-              <dt className="muted">类型</dt>
-              <dd style={{ margin: 0 }}>
-                {doc.kind === 'COURSEWARE'
-                  ? '课件'
-                  : doc.kind === 'TEXTBOOK'
-                    ? '教材'
-                    : doc.kind === 'LAW'
-                      ? '英文法律'
-                      : '笔记'}{' '}
-                · {doc.status === 'PUBLISHED' ? '已发布' : '草稿'}
-              </dd>
-              {doc.kind === 'LAW' && doc.legalPublishedOn ? (
-                <>
-                  <dt className="muted">发布</dt>
-                  <dd style={{ margin: 0 }}>{doc.legalPublishedOn}</dd>
-                </>
-              ) : null}
-              {doc.originTitle ? (
-                <>
-                  <dt className="muted">来源</dt>
-                  <dd style={{ margin: 0 }}>原课件 · {doc.originTitle}</dd>
-                </>
-              ) : null}
-              <dt className="muted">字数</dt>
-              <dd style={{ margin: 0 }} className="tnum">
-                {words}
-              </dd>
-              <dt className="muted">术语</dt>
-              <dd style={{ margin: 0 }} className="tnum">
-                {terms}
-              </dd>
-              <dt className="muted">更新</dt>
-              <dd style={{ margin: 0 }}>{formatRelative(savedAt ?? doc.updatedAt)}</dd>
-            </dl>
-            <p className="ln-hint" style={{ marginTop: 10 }}>
-              {mode === 'edit'
-                ? '编辑态下每 1.2 秒自动保存一次；选中词语后按「术语」可加注音与释义。'
-                : '阅读态下点击虚线术语查看释义；开启「对照译文」后点段落查看逐句译文。'}
-            </p>
-          </div>
         </aside>
       </div>
 

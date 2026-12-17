@@ -191,6 +191,58 @@ export function DeleteWordbook({ wordbookId, name }: { wordbookId: string; name:
   );
 }
 
+/* ── 导出菜单 ───────────────────────────────────────────── */
+
+/**
+ * 三种格式原本并排成三颗同款按钮，占了通知条一半宽度，
+ * 每次进页面都要先扫过三个只差两个字的标签。
+ * 收进一个折叠菜单：默认只露一颗「导出」，展开才看得到格式。
+ * 用原生 details 而不是自绘浮层——键盘、读屏、Esc 都自带，不需要额外状态。
+ */
+export function ExportMenu({ wordbookId }: { wordbookId: string }) {
+  const ref = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    const close = (event: Event) => {
+      const el = ref.current;
+      if (!el?.open) return;
+      if (event instanceof KeyboardEvent) {
+        if (event.key === 'Escape') el.open = false;
+        return;
+      }
+      if (!el.contains(event.target as Node)) el.open = false;
+    };
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('keydown', close);
+    return () => {
+      document.removeEventListener('pointerdown', close);
+      document.removeEventListener('keydown', close);
+    };
+  }, []);
+
+  return (
+    <details className="xmenu" ref={ref}>
+      <summary className="ln-btn ln-btn--outline ln-btn--sm">导出</summary>
+      <div className="xmenu__list">
+        <a className="xmenu__item" href={`/api/wordbooks/${wordbookId}/export?format=xlsx`}>
+          Excel 表格
+        </a>
+        <a className="xmenu__item" href={`/api/wordbooks/${wordbookId}/export?format=docx`}>
+          Word 文档
+        </a>
+        <a
+          className="xmenu__item"
+          href={`/api/wordbooks/${wordbookId}/export?format=pdf`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          打印 / PDF
+        </a>
+      </div>
+    </details>
+  );
+}
+
 /* ── 新建词表 ───────────────────────────────────────────── */
 
 export function NewWordbook() {

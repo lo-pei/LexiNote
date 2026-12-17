@@ -304,7 +304,6 @@ export function TermsDocument({ titleAs }: { titleAs?: 'h1' | 'h2' } = {}) {
   return (
     <LegalDoc
       titleAs={titleAs}
-      kicker="使用条款 · Terms of Use"
       title="LexiNote 法律英语精读平台使用条款"
       meta="版本 1.0 · 生效日期 2026 年 11 月 1 日 · 适用对象：本平台全体注册用户"
       summary={

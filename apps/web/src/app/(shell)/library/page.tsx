@@ -89,9 +89,6 @@ export default async function LibraryPage() {
       <header className="head">
         <div>
           <h1 className="head__title">{headTitle}</h1>
-          {canTeach ? (
-            <p className="head__sub">课件可以上传后直接改，也可以从课程页新建；发布前只有你自己看得到。</p>
-          ) : null}
         </div>
         <div className="head__actions">
           {canTeach ? <UploadCourseware courses={courses} /> : null}

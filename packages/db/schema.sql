@@ -18,6 +18,10 @@ CREATE TABLE IF NOT EXISTS users (
   name          TEXT NOT NULL,
   role          TEXT NOT NULL DEFAULT 'STUDENT' CHECK (role IN ('ADMIN','TEACHER','STUDENT')),
   password_hash TEXT NOT NULL,
+  last_login_at      TEXT,
+  password_changed_at TEXT,
+  must_change_password INTEGER NOT NULL DEFAULT 0,
+  avatar        TEXT,
   created_at    TEXT NOT NULL DEFAULT (datetime('now')),
   updated_at    TEXT NOT NULL DEFAULT (datetime('now'))
 );
@@ -264,11 +268,36 @@ CREATE TABLE IF NOT EXISTS analytics_daily (
 );
 CREATE INDEX IF NOT EXISTS idx_analytics_course ON analytics_daily(course_id, day);
 
+/* ── 技能 ──────────────────────────────────────────────────
+   kind：CONFIG = 内容生产配置（原有那份 legal-english-note-editing）；
+        AGENT  = 产品内置对话技能，owner_id 固定为 'system'；
+        USER   = 使用者导入或自建的提示词技能，owner_id 为本人。
+   技能按 (owner_id, name) 唯一：内置技能与个人技能可以同名而不互相覆盖，
+   读取时先查本人、再查 system（见 server/modules/agent/skills.ts）。
+   enabled 只影响是否出现在 agent 目录里，不删除内容。            */
+
 CREATE TABLE IF NOT EXISTS skill_configs (
-  id         TEXT PRIMARY KEY,
-  name       TEXT NOT NULL UNIQUE,
-  yaml       TEXT NOT NULL,
-  version    INTEGER NOT NULL DEFAULT 1,
+  id          TEXT PRIMARY KEY,
+  name        TEXT NOT NULL,
+  kind        TEXT NOT NULL DEFAULT 'CONFIG',
+  owner_id    TEXT NOT NULL DEFAULT 'system',
+  yaml        TEXT NOT NULL,
+  version     INTEGER NOT NULL DEFAULT 1,
+  enabled     INTEGER NOT NULL DEFAULT 1,
+  description TEXT,
+  source      TEXT NOT NULL DEFAULT 'SEED',
+  updated_at  TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE (owner_id, name)
+);
+-- 技能索引不在这里建：老库的 skill_configs 还没有 owner_id 列，
+-- CREATE TABLE IF NOT EXISTS 会跳过建表，紧接着的索引就会整段 exec 失败。
+-- 索引统一在 db.ts 的 migrateSkills() 重建表之后创建。
+
+-- 个人偏好（对话风格、轨迹面板、每日复习上限等），整份 JSON 存取。
+-- 单独成表而不是塞 app_settings：偏好按人隔离，换账号不能串。
+CREATE TABLE IF NOT EXISTS user_prefs (
+  user_id    TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  json       TEXT NOT NULL,
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 

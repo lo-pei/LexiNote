@@ -466,6 +466,16 @@ export interface ApiResponse<T> {
 export interface SessionUser extends User {
   /** 由服务端在登录时写入，前端仅用于渲染，不作权限裁决 */
   initials: string;
+  /**
+   * 头像：客户端裁成 256×256 的 data URL（jpeg/png/webp）。
+   * 存在 users.avatar 里，随会话用户一并读出；未设置时为 null。
+   */
+  avatar?: string | null;
+  /**
+   * 口令由教师重置后为 true：账号当前是「临时口令」状态。
+   * 只用于页面提示与引导，改完口令即清除——真正的权限边界仍在服务端。
+   */
+  mustChangePassword?: boolean;
 }
 
 export interface CourseEnrollmentState {

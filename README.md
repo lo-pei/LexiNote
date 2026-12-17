@@ -10,8 +10,9 @@
 ![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=nextdotjs&logoColor=white)
 ![Tiptap](https://img.shields.io/badge/Tiptap-2-0D1B2A)
 ![SQLite](https://img.shields.io/badge/SQLite-node%3Asqlite-003B57?logo=sqlite&logoColor=white)
-![Pages](https://img.shields.io/badge/Pages-22-4B8BBE)
-![API](https://img.shields.io/badge/API-35%20routes-informational)
+![Pages](https://img.shields.io/badge/Pages-32-4B8BBE)
+![API](https://img.shields.io/badge/API-57%20routes-informational)
+![Desktop](https://img.shields.io/badge/Desktop-Windows%20NSIS-0078D4?logo=windows&logoColor=white)
 ![Glossary](https://img.shields.io/badge/Glossary-2%2C208%20terms-2ea44f)
 ![Stage](https://img.shields.io/badge/Stage-%E6%95%99%E5%AD%A6%E5%8F%AF%E7%94%A8-brightgreen)
 
@@ -47,7 +48,7 @@ LexiNote 做的事只有一件：**让同一份法律英语课件，在课堂投
 
 ### 1.2 技术面貌
 
-`Next.js 14 App Router` · `Tiptap 2` · `node:sqlite` · `jose` · `zod` · `exceljs / docx` · 25 个页面 · 37 个接口 · 22 张表 · 约 1.4 万行 TypeScript
+`Next.js 14 App Router` · `Tiptap 2` · `node:sqlite` · `jose` · `zod` · `exceljs / docx / jszip` · `Electron 45 + NSIS` · 32 个页面 · 57 个接口 · 31 张表 · 约 2.4 万行 TypeScript
 
 ---
 
@@ -87,7 +88,7 @@ LexiNote 做的事只有一件：**让同一份法律英语课件，在课堂投
 | 2 | **译文不机翻** | `translation/match` 按句哈希查预置句库；未命中原样标注，界面写明「未命中」 |
 | 3 | **数据不出机器** | 单文件 SQLite；无第三方统计、广告、字体 CDN、外部 API 调用 |
 | 4 | **口令不落明文** | `scrypt` 加盐散列（`scrypt$salt$hash`），比对用 `timingSafeEqual` |
-| 5 | **会话可收回** | httpOnly Cookie + JWT；不勾「记住」是浏览器会话 Cookie，勾了 30 天 |
+| 5 | **会话可收回** | httpOnly Cookie + JWT；不勾「记住」是浏览器会话 Cookie，勾了 30 天；改密或重置后，此前签发的旧会话立即失效 |
 | 6 | **班级即权限** | 课程挂班后禁止直接选修（403）；成员移除、班级码重置校验教师身份 |
 | 7 | **演示一屏一段** | 按真实版面高度切屏；标题不落页尾、大标题下至少跟一段正文；单块超屏按比例缩小，不出内部滚动条 |
 | 8 | **校本信息不入库** | `data/` 整目录被 `.gitignore` 排除：数据库、本校课程安排、术语表导出 |
@@ -100,20 +101,45 @@ LexiNote 做的事只有一件：**让同一份法律英语课件，在课堂投
 
 | 能力 | 说明 |
 | :--- | :--- |
+| **对话首页** | `/` 是一屏一问一答，不是卡片堆。服务端两跳：**先判断问题是否属于法律英语学习**（无关就礼貌回绝、**根本不碰数据库**）→ 相关再决定是自己答还是查站内资料 → 带上资料与出处编号作答。**未配置模型时不提供输入框**，只给一张三步配置引导。会话落库，可在「历史对话」里切换、**重命名、删除**；提问可附 txt / md / csv / json / docx（单份 2 MB、一次 3 份），正文解析后随问题送给模型，原始文件不落盘 |
 | **课程与班级** | 教师建课、建班；建课时「授课班级」既可从已有班级里挑，也可直接填班名当场建班（服务端发 6 位码，同名班级自动复用，不重复建）。班级码字符集去掉 `0/O/1/I`，可重置、可关闭自助加入；支持邀请链接（可设次数与有效期）；学生入班自动选修该班课程，幂等。班级可由建班教师**解散**：课程解绑保留、学生选课与笔记不动，只清掉成员关系与邀请 |
-| **教材库** | 课程所用教材按讲次导入，`/textbooks` 书架 → 单本目录 → 章节阅读三跳。章节是 `documents` 里的 `TEXTBOOK` 类型，正文只读，直接复用阅读工作台的术语、译文、生词与演示；读书目元信息存在独立的 `textbooks` 表 |
-| **英文法律专题** | 中国现行法律的英文官方译本按部门法分 7 类归档，`/readings` 下方专题入口 → `/readings/laws` 目录 → 单篇阅读。篇目是 `documents` 里的 `LAW` 类型（154 篇、约 71 万词），同样只读并复用阅读工作台；目录页可按法名检索、按类收起，分类内按官网发布日排序 |
+| **教材库** | 课程所用教材按讲次导入，`/textbooks` 书架 → 单本目录 → 章节阅读三跳。章节是 `documents` 里的 `TEXTBOOK` 类型，正文只读，直接复用阅读工作台的术语、译文、生词与演示；读书目元信息存在独立的 `textbooks` 表。卡片只列书名、作者、出版社、年份与 ISBN——**不写内容简介**，十本书一屏看得完 |
+| **英文法律专题** | 中国现行法律的英文官方译本按部门法分 7 类归档，`/readings` 下方专题入口 → `/readings/laws` 目录 → 单篇阅读。篇目是 `documents` 里的 `LAW` 类型（154 篇、约 71 万词），同样只读并复用阅读工作台；目录页**七类默认全展开**、一屏看得到 154 个篇目，可按法名检索、也可一键全部收起 |
 | **阅读工作台** | 阅读 / 编辑 / 演示三态。术语点开有注音与释义，可一键收进生词本；「对照译文」按句匹配；右侧目录吸顶 66px 并独立滚动，滚正文时不被顶栏遮住 |
 | **悬浮工具条** | 有选区时贴选区上方（贴顶落下方），无选区停在视口底部，可折成右下角 `Aa` 圆钮；按钮 `mousedown` 拦截，点按钮不丢选区 |
 | **整屏演示** | 纸面铺满视口，字号随投影视口缩放；浮层 2.6 秒无操作淡出；`F` 进浏览器全屏、`Esc` 先退全屏再退演示；`?p=3` 从第 N 屏进入 |
 | **生词本** | 每人两个默认词表：**自定义单词本**（空）+ **法律英语单词本**（内置 2,208 条）；四档掌握度；服务端分页 40 条/页、搜索、A–Z 字母索引；导出 xlsx / docx / 打印 PDF |
-| **全站检索** | 页面底部常驻一条搜索栏（按 `/` 聚焦），任何页面都能直接查全部文档正文（课件、教材、英文法律、笔记）。FTS5 `trigram` 索引，中英文子串都匹配：`consid` 能命中 consideration，`合同法` 能命中正文与术语释义。术语节点的**中文释义也进索引**，所以搜「对价」能找到只标注了 consideration（对价）的段落。不足 3 字符的短词自动走 LIKE 后备（trigram 的硬限制）。结果一律按可见范围过滤，别人的未发布课件不会出现在结果里 |
-| **AI 辅助（可选）** | 三类按需能力：句级译文草稿、术语语境释义、学情诊断摘要。**不填 `AI_API_KEY` 即完全关闭**，界面不出现任何 AI 入口，行为与接入前一致。所有生成内容标注「AI 草稿」，须教师审校才转正式（`/admin/translations`），驳回的句子不再重复生成 |
+| **全站检索** | 右下角常驻一枚 44px 圆钮（按 `/` 展开、`Esc` 收起，`/search` 与首页自身不叠），展开即可查全部文档正文（课件、教材、英文法律、笔记）。FTS5 `trigram` 索引，中英文子串都匹配：`consid` 能命中 consideration，`合同法` 能命中正文与术语释义。术语节点的**中文释义也进索引**，所以搜「对价」能找到只标注了 consideration（对价）的段落。不足 3 字符的短词自动走 LIKE 后备（trigram 的硬限制）。结果一律按可见范围过滤，别人的未发布课件不会出现在结果里 |
+| **AI 辅助** | 四类按需能力：句级译文草稿、术语语境释义、学情诊断摘要、对话首页的规划与作答。**密钥在设置页填写，存本机数据库，保存即生效**（环境变量退为兜底，适合部署机统一锁死模型）。**首页以「已配置」为前提**：没有密钥时进页面看到的是配置引导，没有输入框，也不做站内检索兜底。生成类内容标注「AI 草稿」，须教师审校才转正式（`/admin/translations`），驳回的句子不再重复生成 |
 | **讨论与批注** | 提问与作业分开建帖；教师可在回复上写批注、打分、标记参考答案；回复计入学习记录与学情活跃度 |
 | **学情** | 选课人数、课件数、译文命中率、未掌握词数、术语热度；逐人明细并进「教学班 · 成员名单」同一张表（学号 / 姓名 / 笔记 / 术语 / 收录词 / 回复 / 译文 / 加入方式），一页只有一份学生清单。未掌握词只统计自建词表，不被内置词库稀释 |
-| **课程安排** | 本学期八个专题与配套案例（含案号出处）、上课周次、课程代码；每个专题下的「课件」直接跳到这一讲的正文，案例有电子稿时同样可点。右侧推荐阅读栏收录 10 种教材，可按书名 / 作者 / 出版社 / **ISBN（可省连字符）** 检索。同一页下半部分是**英文法律专题**的 7 类入口，点进去按目录读全文 |
+| **账号安全** | 登录后可在 `/settings` **自助改密**（验证当前口令；成功后换发新会话，其他设备上改密前的旧登录立即失效）。教师与管理员在 `/admin/accounts` 按姓名 / 学号搜账号、看**最近登录时间**，并给本班学生**重置为一次性临时口令**——服务端生成、满足同一套口令规则、只显示一次；学生用它登录后横幅提醒、引导先改密。连续 5 次登录失败锁 15 分钟（按「账号 + 来源地址」计数） |
+| **数据备份** | `/admin` 的「数据备份」一键生成整库快照（SQLite 在线备份，WAL 已并入单文件），列表里直接下载留存。不走定时任务——升级前、学期初、大改数据前手动点一次。备份写在 `data/backups/`，与主库同机，异地留存需自行拷走 |
+| **课程安排** | 本学期八个专题与配套案例（含案号出处）、上课周次、课程代码排成三栏，日期与周次收在右栏，正文列只放摘要与案例。每个专题下的「课件」直接跳到这一讲的正文，案例有电子稿时同样可点。右侧推荐阅读栏收录 10 种教材，**目录五组横排可见**（点一下跳到该组），可按书名 / 作者 / 出版社 / **ISBN（可省连字符）** 检索。同一页下半部分是**英文法律专题**的 7 类入口，点进去按目录读全文 |
 | **隐私政策与使用条款** | `/privacy` 与 `/terms` 为公开路由（不登录可读），正文按「汉字序号 + 1.1 式条款」分条撰写，左侧点状目录随滚动高亮、右下角回到顶部；登录页页面底栏与每页右下角均有入口。登录后 `/help` 是完整操作手册，三份文档共用一条吸顶侧边目录，章节随滚动高亮 |
+| **主题与明暗** | 单一外观：冷调灰白、圆角、发丝线分界、分层柔光，蓝只出现在可点与当前项。明暗三态 `light / dark / system` **只在 `/settings` 切换**（账号弹窗里不再放控件）。设置页沿用使用说明／隐私政策的文档式版式：**左侧目录吸顶不动**（翻到哪一节都还在原地），右侧分四章「明暗模式 / AI 接口 / 账号 / 关于」。使用说明、隐私政策、使用条款三篇放在侧栏顶部的「帮助文档」组里，与帮助页同一套入口——账号弹窗只留「设置」与「退出登录」。跟随系统时随系统偏好实时变化——订阅放在根节点的 `ThemeSync` 里，与页面上有没有切换控件无关。选择只存 `localStorage`（`ln:theme`），`<html>` 的内联脚本在水合前写好 `data-theme`，刷新不闪白。登录页不设切换控件——没存过偏好就按系统来 |
 | **导出** | 同一份 `WordbookExportDTO` 喂三个渲染器：exceljs（xlsx）、docx（Word）、打印样式（PDF） |
+
+### 4.1 外观的分层
+
+明暗（`theme`）写在 `<html>` 的 `data-theme` 上，两套值：
+
+| 模式 | 命中的令牌块 | 观感 |
+| :--- | :--- | :--- |
+| 日间 | `:root`（默认值，**没有 JS 也正确**） | 冷调灰白，圆角，发丝边 + 分层柔光 |
+| 夜间 | `[data-theme='dark']` | 深灰面板，亮蓝强调压深字 |
+
+样式分三层：
+
+| 层 | 内容 | 落点 |
+| :--- | :--- | :--- |
+| 一 · 尺度与字面 | 字号、行高、间距、动效时长 | 与明暗无关 |
+| 二 · 形态 | 圆角、描边、投影、字体族 | `--radius-*` / `--surface-edge` / `--ctl-edge` / `--font-*` |
+| 三 · 明暗 | 纸面、墨色、信号色、叠加层 | `--color-paper` / `--color-ink` / `--accent-solid` / `--wash-hover` |
+
+所有颜色**只在 `tokens.css` 出现**，`globals.css` 里只有 `var(...)`。形态层的规则追加在样式表末尾，统一带 `:root:root` 前缀把特异性抬到 0,3,0——它要覆盖前面同名的通用规则，而普通写法在特异性相同时只靠书写顺序，改一次顺序就会翻车。保留「基础 → 形态」两段，而不是把 90 条规则并回各处，是为了逐段对照与回滚。
+
+`--accent-solid` 与 `--accent-ink` 拆开：实心蓝压白字必须够深（日间 `#0066ce`，5.35:1），夜间换亮蓝压深字（`#0a84ff`，5.39:1）；`--accent-ink` 只做信号色（当前项、链接、编号），不铺面积。
 
 ---
 
@@ -151,43 +177,156 @@ Windows 上也可以双击 **`打开平台.cmd`**：先探测 3100 端口，没�
 | `npm run dev` / `build` / `start` | 开发（3100）/ 生产构建 / 生产启动 |
 | `npm run typecheck` | `tsc --noEmit`，全仓 strict 检查 |
 | `npm run lint` | ESLint（`next/core-web-vitals`），扫描 `apps/web/src` 全部 ts/tsx |
-| `npm test` | 单元测试（Node 内置 `node:test`，无第三方框架）：SM-2 排期、口令规则与散列、句子归一化与哈希 |
+| `npm test` | 单元测试（Node 内置 `node:test`，无第三方框架）：SM-2 排期、口令规则与散列、句子归一化与哈希、登录限流 |
 | `npm run db:seed` | 重建数据库并灌演示数据 |
 | `npm run launch` | 探端口 → 需要就拉起 dev → 轮询就绪 → 打开登录页 |
 | `node tooling/scripts/extract-glossary.mjs <xlsx>` | 把术语表 xlsx 抽成内置词库 JSON |
 | `npm run textbook:import -- hejia` | 导入教材分讲 Markdown（`--no-terms` 关闭术语标注） |
-| `npm run laws:import` | 导入英文法律 Markdown（默认读 `D:/A项目/npc-laws-en`；`--only 02` 只导一类，`--no-terms` 关闭术语标注） |
+| `npm run laws:import` | 导入英文法律 Markdown（默认读 `sources/npc-laws-en`；`--only 02` 只导一类，`--no-terms` 关闭术语标注） |
 | `npm run search:index` | 重建全文检索索引（`textbook:import` / `laws:import` 之后必须跑；页面里保存文档会自动同步，不必手动） |
-| `npx tsx tooling/scripts/reset-password.mts <学号> <新口令>` | 重置账号口令（无自助改密，维护者用；规则与注册一致） |
+| `npx tsx tooling/scripts/reset-password.mts <学号> <新口令>` | 命令行重置账号口令（兜底手段；日常用设置页自助改密，或 `/admin/accounts` 里教师重置学生口令；规则与注册一致） |
+| `npm run desktop:build` | 组装桌面运行目录 `build/desktop`（输出 standalone，不打包） |
+| `npm run desktop:dist` | 组装并打出 `dist/LexiNote-x.y.z-setup.exe`（详见 [5.3](#53-桌面版windows-安装包)） |
+| `npm run desktop:icon` | 由 Python 生成 `icon.ico`（改了标志才需要跑） |
 
-> `next build` 可能撞上 `EPERM .next\trace`。实测有效的处理是**删掉这个 `trace` 文件**（`rm -f apps/web/.next/trace`）再构建——预先 `printf` 一个同名文件反而会因为句柄冲突继续报 EPERM。删 `.next` 时若被进程占用，改成 `mv .next .next-stale` 再构建，事后用 `python -c "import shutil;shutil.rmtree('.next-stale')"` 清理（`rm -rf` 会被 safe-delete 守卫拦）。
+> **`EPERM .next\trace` 多半不是构建问题。** 若要托管的开发环境/沙箱带写入限制，`next build` 结束前
+> 写 `.next/trace` 会失败；此时 `routes-manifest.json` 与全部服务端 JS 其实已经生成好了，属"已完成但报了错"。
+> 判断方法：先看进程退出码之外，检查 `.next/BUILD_ID` 与 `.next/standalone` 是否已就绪——是的话重跑一次
+> 或在允许写 `.next` 的环境里构建即可，不必怀疑代码。普通本机终端下构建不会遇到这个问题。
+>
+> 删 `.next` 时若被进程占用，改成 `mv .next .next-stale` 再构建，事后用
+> `python -c "import shutil;shutil.rmtree('.next-stale')"` 清理（`rm -rf` 会被 safe-delete 守卫拦）。
 
-### 5.2 接入 AI 辅助（可选）
+### 5.2 配置 AI 接口
 
-**不配置即关闭。** 要开启，把 `.env.example` 复制为 `.env.local`，填入三项即可：
+**没配置就没有首页问答。** 这是产品设定，不是降级缺陷：首页是「接上自己的模型才打开的
+问答」，留一个能打字却答不了话的输入框，比不放更糟。接口层直接拦截——`POST /api/chat` 返回 412。
 
-```bash
-AI_BASE_URL=https://api.deepseek.com/v1   # 任何 OpenAI 兼容接口
-AI_API_KEY=sk-...                          # 留空则整块功能关闭
-AI_MODEL=deepseek-chat
-```
+**未配置时师生看到的不是同一张卡**，因为能做这件事的只有教师：教师看到三步配置引导
+（去服务商建 key → 填进设置 → 测试连接），按钮直达 `/settings#pref-ai`；学生看到的是
+「AI 问答还没开通」加一句「配置需要教师账号操作，请联系任课教师」。把「去建一把 key」
+摆在学生面前，等于让他做一件做不了的事。**配置好之后，两端看到的是同一个对话界面。**
+
+配置在**设置页 → AI 接口**完成，教师与管理员可改：
+
+1. 选服务商（DeepSeek / 通义千问 / 智谱 GLM / 本地 Ollama），自动填好 Base URL 与模型名；
+2. 粘贴 API Key；
+3. 点「测试连接」。三类失败各有各的话：**401/403 是密钥**、**404 是地址**、**超时是网络**；
+4. 保存。provider 的模块级缓存当场失效，**不需要重启进程**。
+
+| 项 | 说明 |
+| :--- | :--- |
+| Base URL | 任何 OpenAI 兼容接口，填到 `/v1` 这一级，不带 `/chat/completions` |
+| 模型 | 服务商侧的模型 id：`deepseek-chat`、`qwen-plus`、`glm-4-flash`、`qwen2.5:14b` |
+| API Key | 明文保存在本机 `data/lexinote.db` 的 `app_settings` 表；读取接口只回尾号（`sk-f……0000`） |
+
+**环境变量仍然可用，但优先级更低**：删掉库里的记录就回落到 `AI_API_KEY` 那一套，
+适合在部署机上统一锁死模型、不让使用者改。三个变量与界面对应，另外两个只认环境变量：
 
 | 变量 | 默认 | 说明 |
 | :--- | :--- | :--- |
-| `AI_ENABLED` | 视 key 而定 | 填了 key 即启用；设 `0` 可强制关闭而不必删 key |
+| `AI_BASE_URL` / `AI_MODEL` / `AI_API_KEY` | DeepSeek / `deepseek-chat` / 空 | 界面未配置时生效；`AI_API_KEY` 为空即整块关闭 |
+| `AI_ENABLED` | 视 key 而定 | 设 `0` 可强制关闭而不必删 key |
 | `AI_TIMEOUT_MS` | `15000` | 单次调用超时。单进程架构下这个值直接决定最坏响应时间 |
 | `AI_MAX_CONCURRENCY` | `2` | 同时进行的模型请求上限；超出排队 8 秒，仍排不上就直接降级 |
 
-已验证的兼容供应商：DeepSeek、通义千问（`dashscope.aliyuncs.com/compatible-mode/v1`）、
-智谱 GLM（`open.bigmodel.cn/api/paas/v4`）、本地 Ollama（`127.0.0.1:11434/v1`）。
-换供应商只改 `AI_BASE_URL` 与 `AI_MODEL`，代码不动。
+**对话首页走同一把 key**，`/api/chat` 是两跳模型调用：第一跳只判断「是否属于法律英语学习 +
+要不要检索 + 用哪几个检索词」，第二跳才带着资料作答。无关问题在第一跳就结束，**不产生任何
+数据库查询**；相关才会去查站内 FTS5，答案后按 `[1][2]` 标出出处。第一跳失败时不再假装往下走
+（这会检索出一堆答非所问的资料），而是直接给出可操作的那句话：去设置页点「测试连接」。
+检索层换成向量库只需替换 `server/modules/assistant.ts` 里的 `gather()`，其余不用动。
 
-**数据边界**：只发送用户选中的课文句子或词语及其所在句，不发送姓名、学号、班级、
-笔记正文与讨论内容；调用日志只记字符数、耗时与成败。详见隐私政策第 4.4 条。
-若所在机构禁止将教学材料发往外部服务，改用本地 Ollama 即可，其余不用改。
+**附件**走 `POST /api/chat/attachments`：txt / md / csv / tsv / json / docx 解析成纯文本
+（docx 用 jszip 取 `word/document.xml`，txt 自动在 UTF-8 与 GB18030 之间兜底），
+单份 2 MB、一次 3 份、单份进上下文 6000 字。**PDF 明确不支持**——用正则硬抠 PDF 的正文
+会在中文与双栏排版上错得没法看，界面直接提示另存为 docx。原始文件不落盘，只把正文存进
+`chat_attachments`。
 
-模型不可用时，所有 AI 入口自动隐藏或降级为原有文案（「暂无预置译文」），
-**不会把错误抛到界面上**。
+**数据边界**：只发送用户选中的课文句子或词语及其所在句、以及用户主动上传的附件正文，
+不发送姓名、学号、班级、笔记正文与讨论内容；调用日志只记字符数、耗时与成败，不落原文。
+详见隐私政策第 4.4 条。若所在机构禁止将教学材料发往外部服务，改用本地 Ollama 即可。
+
+其余三类 AI 功能（译文草稿、术语释义、学情摘要）在模型不可用时自动隐藏或降级为原有文案
+（「暂无预置译文」），**不会把错误抛到界面上**。
+
+### 5.3 桌面版（Windows 安装包）
+
+不想装 Node、不想开命令行、只想双击图标的场景，用 NSIS 安装包。装完是一个独立程序：
+开始菜单与桌面各一个 `LexiNote`，控制面板可卸载，**学习记录留在安装目录的 `data/` 里**，
+看得见、拷得走、能直接备份。
+
+```bash
+npm run desktop:build   # 只组装，产出 build/desktop（可用 Electron 试跑，约 1 分钟）
+npm run desktop:dist    # 组装 + 打安装包，产出 dist/LexiNote-1.0.0-setup.exe
+```
+
+| 产物 | 体积 | 说明 |
+| :--- | :--- | :--- |
+| `dist/LexiNote-1.0.0-setup.exe` | 153.0 MB | 分发用这一个文件即可，双击走安装向导 |
+| `dist/win-unpacked/` | 451 MB | 免安装目录（解压后直接跑 `LexiNote.exe`） |
+| `build/desktop/` | 94 MB | 中间产物：standalone 服务端 + 随包素材 |
+
+三者都是可复现的派生物，已在 `.gitignore` 里排除——换台机器跑一遍 `npm run desktop:dist` 即可重出。
+
+**装完之后长这样**：
+
+```text
+C:\Program Files\LexiNote\
+  LexiNote.exe            主程序（安装时创建快捷方式指向它）
+  data\                   学习记录都在这里
+    lexinote.db           数据库，首次启动时从随包素材铺入
+    schema.sql            建表与迁移用
+    course-plan.local.json      本校课程安排
+    glossary.zhang-falian.json  内置术语表
+    textbook-vocab.local.json   教材核心词
+  resources\
+    app\server\           Next standalone（server.js + node_modules + .next）
+    seed\                 随包素材原件，升级时不会被改动
+  Uninstall LexiNote.exe
+```
+
+**运行方式**：`LexiNote.exe` 用 `ELECTRON_RUN_AS_NODE` 把自带的 `electron.exe` 降级成纯 Node，
+在 `127.0.0.1:3311` 拉起 Next 的 `server.js`，端口就绪后才开窗口（避免白屏），
+退出时先关服务再关窗口。因此**不需要另装 Node**，也不会和 `3100` 上的开发服务器抢端口。
+单实例锁：重复双击只把已有窗口提到前面。
+
+**数据位置是刻意选的**。不写 `%APPDATA%`，是因为用户要求「记录看得见、拷得走」。代价是
+`Program Files` 默认对普通用户只读，所以安装脚本用 `icacls` 把 `data/` 的写权限放开给
+`Users` 组（见 `tooling/electron/installer.nsh` 的 `customInstall`）——已实测普通用户可写入。
+
+**卸载行为**：程序文件、注册表项、桌面与开始菜单快捷方式全部清除，**只保留 `data/`**。
+实现方式是 `customRemoveFiles` 宏接管删除：卸载前先把 `data` 改名到 `$TEMP\lexinote-data-keep`
+（跨卷失败时退回复制），删完程序再改回来。若走默认的 `RMDir /r $INSTDIR`，学习记录会一起没。
+卸载结束会弹窗告知保留路径，并提示「如需彻底清除请手动删除该文件夹」。
+
+需要注意的几点：
+
+- 三个打包脚本的文件头都写了为什么这么做（`tooling/scripts/desktop-build.mjs`、
+  `build-desktop.mjs`、`tooling/electron/builder.cjs`），改之前先读。
+- **升级安装不会覆盖记录**：素材只在目标文件不存在时复制，数据库以「存在即跳过」判定，
+  不会因为体积不同就把一学期的作业冲掉。
+- **安装包带着本机 `data/` 的数据库快照**：`tooling/scripts/build-desktop.mjs` 会把
+  `data/lexinote.db` 与三份 JSON 原样拷进 `seed/`，首次启动铺进安装目录。本机 `data/`
+  含校本数据（121 名学生姓名与学号），打出来的安装包就带着它——只在本校范围内交付，
+  **不要公开分发**；要出公开演示版，在不含校本数据的新检出上 `npm run db:seed` 建库后再打包。
+- `next build` 在 `NODE_ENV=production` 下会让 Cookie 带上 `Secure`，桌面版走 `http://127.0.0.1`
+  时浏览器会丢弃它（表现为登录成功但立刻弹回登录页）。主进程显式传 `LN_COOKIE_INSECURE=1` 豁免。
+- 装到含中文或空格的路径可以，但**不要装在网络盘**：SQLite 的 `-wal` 在 SMB 上可能锁不住。
+- 卸载器带 `/allusers`（`perMachine` 安装必须提权）。静默卸载用
+  `Uninstall LexiNote.exe /allusers /S`，实测退出码 0。
+- **卸载不是瞬时完成的**：NSIS 会把卸载器自己复制成 `Un_A.exe` 再退出，父进程结束只是
+  「已交接」，实际删文件在子进程里继续。实测父进程 8.9 秒退出、目录再 0.6 秒后收敛到只剩
+  `data/`（合计约 9.5 秒，21 个顶层条目降到 1 个）。脚本里判定卸载完成**必须轮询目录**，
+  按父进程退出时刻采样会误判成「一个文件都没删」。
+
+### 5.4 上线前检查（安全与备份）
+
+| 项 | 做法 |
+| :--- | :--- |
+| `JWT_SECRET` | **生产环境必须设置**（≥16 字符，建议 32 字节随机十六进制）；未设置或过短时，生产模式第一次签发 / 校验会话就报错，不会用公开默认密钥带病运行。开发与 `next build` 不受影响；桌面版首次启动自动生成并保存在 `data\jwt-secret`（随 data 目录一起备份迁移）。生成方法见 `.env.example` |
+| 演示口令 | 种子账号口令统一为 `lexinote`，只用于本机演示；真实部署第一天就把教师口令改掉（`/settings` 自助改密） |
+| 反向代理 | 登录限流按「账号 + 来源地址」计数；若部署在 Nginx 等代理之后，请透传 `X-Forwarded-For`，否则所有请求会被记成同一来源 |
+| 备份 | `/admin` → 数据备份 → 立即备份并下载；**把下载件拷到另一块盘或另一台机器**——备份默认与主库同机，扛不住磁盘损坏 |
 
 ---
 
@@ -195,12 +334,15 @@ AI_MODEL=deepseek-chat
 
 **账号即学号。** 注册时输入学号与姓名，登录用学号，不设用户名。
 
-### 6.1 口令策略（注册时校验）
+### 6.1 口令策略（注册、改密与重置共用一套规则）
 
 - 至少 8 位；不得等于学号或姓名；
 - 至少含两类字符（大写 / 小写 / 数字 / 符号）；
 - 拒绝弱口令表、连续串（`123456`、`abcdef`）、单字符重复（`aaaaaaaa`）；
 - 界面提示：**不要使用与学校系统相同的口令**——本平台与学校统一身份认证没有打通，重复使用会放大泄露面。
+- **自助改密**在 `/settings` 的「资料与密码」；改密成功后换发新会话，改密前签发的其他会话立即失效。
+- **忘记口令**找任课教师：在 `/admin/accounts` 重置为一次性临时口令（只显示一次）；学生用它登录后会被横幅提醒、引导先改密。
+- **登录限流**：同一「账号 + 来源地址」连续失败 5 次锁 15 分钟，成功登录清零；进程内计数，重启归零。
 
 ### 6.2 入班三种路径
 
@@ -214,8 +356,8 @@ AI_MODEL=deepseek-chat
 
 | 角色 | 可见 | 不可见 |
 | :--- | :--- | :--- |
-| STUDENT | 课程、课程安排、班级、文档、生词本、讨论、使用说明 | 学情、维护者说明 |
-| TEACHER | 以上全部 + 学情 + 维护者说明 | — |
+| STUDENT | 课程、课程安排、班级、文档、生词本、讨论、使用说明 | 学情、维护者说明、账号管理、数据备份 |
+| TEACHER | 以上全部 + 学情 + 维护者说明（含 `/admin/accounts` 账号管理、数据备份） | — |
 | ADMIN | 同教师 | — |
 
 ---
@@ -233,9 +375,10 @@ AI_MODEL=deepseek-chat
 - **课程安排**：照 `data/course-plan.local.json` 的字段结构填写即可；文件缺失时页面退回仓库自带的示例安排，不会报错。
 - **术语表**：`node tooling/scripts/extract-glossary.mjs <你的 xlsx 路径>` 生成；文件缺失时内置词库整套跳过，生词本只剩「自定义单词本」，其余功能不受影响。
 - **教材正文**：`npm run textbook:import` 把分讲 Markdown 转成 Tiptap 写进 `data/lexinote.db`，**不进仓库**（版权原因）。`data/` 与教材 Markdown 源目录都在版本控制之外，换部署机需要重跑一次导入。书目元信息写在 `tooling/scripts/import-textbook.mts` 的 `BOOKS` 里，可复现。
-- **英文法律正文**：`npm run laws:import` 读本机归档目录 `npc-laws-en/`（154 份 Markdown，按 `01`–`07` 分部门法），剔除官网页面残留的 `Contents` 目录块后写入 `documents`（`kind = 'LAW'`）。分类骨架（名称、顺序、说明）在 `apps/web/src/server/content/legal-library.ts`，不建表。源目录同样在版本控制之外；换机器需先自备归档或改脚本里的默认路径。
+- **英文法律正文**：`npm run laws:import` 读归档目录 `sources/npc-laws-en/`（154 份 Markdown，按 `01`–`07` 分部门法），剔除官网页面残留的 `Contents` 目录块后写入 `documents`（`kind = 'LAW'`）。分类骨架（名称、顺序、说明）在 `apps/web/src/server/content/legal-library.ts`，不建表。归档目录在版本控制之外（24 MB，含两份官网 PDF）；脚本按自身位置解析相对路径，换机器把它放回 `sources/npc-laws-en` 即可，或用参数指定别处。
 - **隐私政策**：`/privacy` 按本项目的实际实现撰写（scrypt 加盐散列、httpOnly 会话 Cookie、数据只落本机、无第三方统计与广告）。部署到自己的环境前，请核对「谁在处理你的数据」「联系」两节是否与事实一致。
-- **备份**：`.db` 与 `-wal` / `-shm` 必须一起复制；只拷主库会丢掉最近的写入。
+- **备份**：首选 `/admin` →「数据备份」→ 立即备份（SQLite 在线快照，生成时已并入 WAL，单文件可直接用），生成后在列表里下载留存。手工备份时 `.db` 与 `-wal` / `-shm` 必须一起复制，只拷主库会丢掉最近的写入。备份默认与主库同机，**请把下载件拷到另一块盘或另一台机器**。
+- **桌面版**：数据不在仓库 `data/`，而在 `安装目录\data\`（默认 `C:\Program Files\LexiNote\data\`），文件构成与上表相同。备份与迁移都直接拷这个目录，三件一起。
 - **提交前自查**：`git grep 教师姓名\|教室\|课程代码` 应为 0 命中。
 
 ---
@@ -245,30 +388,42 @@ AI_MODEL=deepseek-chat
 ```text
 apps/web                  Next.js 应用
   src/app                 页面与接口
-    (shell)               登录后的外壳：课程 / 课程安排 / 班级 / 文档 / 生词本 / 讨论 / 教材 / 推荐阅读（含英文法律专题）/ 学情 / 使用说明
+    (shell)               登录后的外壳：首页（对话）/ 课程 / 课程安排 / 班级 / 文档 / 生词本 / 讨论 / 教材 / 推荐阅读（含英文法律专题）/ 学情 / 使用说明 / 设置
     (public)              公开页：隐私政策 /privacy、使用说明 /terms（不进 URL）
     login · register      登录与注册
     join/[token]          邀请落地页
-    api                   35 个 Route Handler
+    api                   57 个 Route Handler
   src/server              服务端模块
-    auth.ts               会话签发与校验（jose + httpOnly Cookie）
-    db.ts                 SQLite 适配器与自写迁移
+    auth.ts               会话签发与校验（jose + httpOnly Cookie；改密即吊销旧会话）
+    login-guard.ts        登录失败计数与锁定（进程内，按「账号 + 来源地址」，5 次锁 15 分钟）
+    db.ts                 SQLite 适配器与自写迁移（含在线备份 backupTo）
     modules/              accounts · classes · courses · documents · textbooks · laws · vocabulary
                           · forum · analytics · translation · exports · events · skill
-    content/              推荐书目 readings.ts、课程安排 plan.ts
-  src/components          16 个界面组件（悬浮工具条、术语卡、班级控件、推荐阅读栏…）
-packages/db               schema.sql（21 张表）
+                          · search · review · teaching-plan · teaching-progress · ai
+                          · assistant（对话首页：规划 → 取料 → 作答）
+                          · chat（会话 / 消息 / 附件的落库）· chat-files（txt·docx 正文提取）
+                          · ai/config（界面配置的读写、脱敏与连通性测试）
+                          · backup（整库在线快照、清单与下载解析）
+    content/              推荐书目 readings.ts、课程安排 plan.ts、英文法律分类 legal-library.ts
+  src/components          33 个界面组件（悬浮工具条、术语卡、班级控件、推荐阅读栏、对话首页、AI 配置表单、账号管理、备份面板…）
+packages/db               schema.sql（27 张表；对话会话、附件与界面配置四张表由 db.ts 的 migrateChat() 补建，共 31 张）
 packages/editor           Tiptap 编辑器：EditorShell · legal-term · callout · image · flowchart
 packages/types            共享类型（含 WordbookExportDTO）
 packages/utils            文本归一 · 文档分页 · 来源标记 · 口令散列（scrypt）
 tooling/content           种子内容（演示课件、术语、译文、讨论）
 tooling/scripts           seed.mts · launch.mjs · extract-glossary.mjs
+                          desktop-build.mjs（总入口）· build-desktop.mjs（组装 standalone）
+tooling/electron          桌面壳：main.js（主进程）· builder.cjs（NSIS 配置）
+                          installer.nsh（安装/卸载钩子）· after-pack.cjs · make-icon.py
+                          dev-main.js / verify.js（本机试跑与端到端自检）
+tooling/tests             纯函数单元测试（SM-2 · 口令 · 归一化 · 登录限流）
 index.html / 入口.html  「index.html」双击即进登录页（服务未启动时给出启动说明）
 打开平台.cmd         先拉起 dev，再自动打开登录页
 data/                     运行时数据（**不入库**）
+build/ · dist/            桌面版产物（**不入库**，`npm run desktop:dist` 重出）
 ```
 
-代码规模：TypeScript 21,722 行（`.ts`/`.mts` 12,688 + `.tsx` 9,034）、样式 7,649 行；29 个页面、46 个接口、27 张表（口径：`apps` + `packages` + `tooling`，不含 `node_modules`）。
+代码规模：TypeScript 约 2.4 万行、样式 8,600 余行（`globals.css` + `tokens.css`）；32 个页面、57 个接口、31 张表（口径：`apps` + `packages` + `tooling`，不含 `node_modules`）。
 
 ---
 
@@ -279,22 +434,28 @@ npm run typecheck                                  # tsc --noEmit，全仓 stric
 npm run lint                                       # ESLint next/core-web-vitals
 npm test                                           # 单元测试（Node 内置 node:test）
 NODE_OPTIONS= npm run build                        # 生产构建（含类型与路由表生成）
-node 提交包/scripts/api-test.mjs                   # 接口 74 条（需服务在跑）
+node 提交包/scripts/api-test.mjs                   # 接口 100 条（需服务在跑）
 node 提交包/scripts/search-test.mjs                # 检索 21 条（需服务在跑）
 ```
 
 | 保障项 | 机制 |
 | :--- | :--- |
 | 类型 | `tsc --noEmit` 全仓 strict，含 `packages/*`；`next build` 会再过一遍 |
-| 规范 | `npm run lint` 扫描 `apps/web/src` 下 154 个 ts/tsx，0 错误 0 警告。规则取 `next/core-web-vitals` 默认强度，只把 `react-hooks/exhaustive-deps` 降为 warn、关掉 `@next/next/no-img-element`；故意不开 `no-console`——服务端降级路径（检索索引失败、AI 调用失败）需要留日志 |
-| 单元测试 | `npm test` 用 Node 内置 `node:test`（零框架依赖）跑 40 条，覆盖三处「错了不报错、只是慢慢失真」的纯函数：SM-2 排期（首次 1 天 / 第二次 6 天 / 上限 180 / ease 下限 1.3 / 不改入参）、口令规则与散列（长度、弱口令、连续字符、中文放行、往返校验）、句子归一化与哈希（空白、弯引号、破折号、省略号，同句不同排版必须同哈希） |
+| 规范 | `npm run lint` 扫描 `apps/web/src` 下 172 个 ts/tsx，0 错误 0 警告。规则取 `next/core-web-vitals` 默认强度，只把 `react-hooks/exhaustive-deps` 降为 warn、关掉 `@next/next/no-img-element`；故意不开 `no-console`——服务端降级路径（检索索引失败、AI 调用失败）需要留日志 |
+| 单元测试 | `npm test` 用 Node 内置 `node:test`（零框架依赖）跑 82 条，覆盖四处「错了不报错、只是慢慢失真」的纯函数：SM-2 排期（首次 1 天 / 第二次 6 天 / 上限 180 / ease 下限 1.3 / 不改入参）、口令规则与散列（长度、弱口令、连续字符、中文放行、往返校验）、句子归一化与哈希（空白、弯引号、破折号、省略号，同句不同排版必须同哈希）、登录限流（窗口内累计、第五次锁定与到期恢复、成功清零、账号 / 地址分开计数） |
 | 持续集成 | `.github/workflows/ci.yml`：push / PR 触发 `npm ci → typecheck → lint → test → db:seed → build`。`db:seed` 顺带验证「干净环境按 schema.sql 建库」走得通（源码包不含 `data/`）。接口与检索测试不进 CI：它们依赖本地内容导入与演示库，属交付前人工验收 |
-| 构建 | `next build` 通过，29 个页面与 46 个接口全部登记进路由表 |
+| 构建 | `next build` 通过，32 个页面与 57 个接口全部登记进路由表 |
+| 对话首页实测 | 未配置时只出配置引导：`.chat__gate` 在、`.chat__composer` 不在、教师 CTA 指向 `/settings#pref-ai`，学生卡无步骤、无 CTA（`steps 0`）。配置后出输入框与「历史对话」；会话可改名（标题即时更新）与删除（列表归零，出现空态提示）；上传 txt 后出附件 chip（`91 字`），发送后用户气泡里带文件名、chip 清空；390 窄屏首页与抽屉均 0 横向溢出 |
+| AI 接口实测 | 假密钥点「测试连接」回「密钥被拒绝（401/403）」并附 94ms 延迟——三类失败各有各的话（401 密钥 / 404 地址 / 超时网络）；保存后 `status.source` 变 `stored`、`activeModel` 当场更新（不重启进程）；未配置时 `POST /api/chat` 回 412；清除配置后首页回到门禁。docx 经 jszip 抽出 `word/document.xml`，中英混排两段正确断行 |
 | 接口实测 | 学号登录（Cookie 30 天）、注册带班入班（`enrolledCourses=1`）、重复学号 400、弱口令 400、重置班级码后旧码失效、学生越权移除成员 403、直选挂班课程 403、xlsx / docx / PDF 导出字节正常；建课自填班名回传班级码且同名复用同一 `classId`；解散班级后 `detachedCourses` 计数正确、课程解绑保留、班级 404；英文法律学生与教师保存均 403 |
+| 账号与备份实测 | 接口脚本 I 组（18 条）与 J 组（6 条），教师 / 学生双视角：登录写入最近登录时间；改密后改密前的旧会话在受保护接口 401、换发的新 Cookie 可用；同一账号连错 5 次回 429；教师按班级列出学生并重置为一次性临时口令，学生用临时口令登录带 `mustChangePassword`、改密后消失；学生访问账号列表 / 重置 / 备份均 403；备份创建 → 列表 → 下载，字节数与列表一致且文件头为 `SQLite format 3`；路径穿越文件名 400 |
 | 检索实测 | 21 条：英文长词与中文短词两条路径分别断言返回的 `mode`、类型筛选、空串 / 纯符号 / 单字符输入、未登录 401、学生结果集不超出教师可见范围、页面渲染与 `<mark>` 高亮、写路径索引同步（新建即可搜到、改后旧词不残留） |
 | 页面巡检 | 教师与学生两个视角逐页请求，学生视角确认无「学情」「维护者」入口；教材章节另测「章节不属于该书必 404」与「非所有者保存必 403」；英文法律篇目按 slug 直取 404 兜底，教材与法律均不出现在「我的文档」 |
 | 视觉核对 | 无头 Edge 截图逐页放大看：品牌与副标挤行、卡片留洞、按钮被 flex 拉满、目录被顶栏遮住、邀请链接截断等均在截图阶段发现并修掉；检索页额外量了 390 宽下的 `scrollWidth - clientWidth`，结果为 0 |
+| 外观核对 | 删除第二套皮肤前后，用 CDP 逐元素采集 34 个计算属性（颜色、圆角、阴影、字体族、内外边距等），对 `/`、`/plan`、`/library`、`/wordbooks`、`/forum`、`/textbooks`、`/readings`、`/help`、`/privacy` 九页 × 日/夜两套做前后比对，**0 处差异**；`/settings` 因删掉皮肤选择块，元素数 1370 → 1346，另行截图确认。控件是否渲染**不靠肉眼**：用 CDP 探针读 `data-ready`、`opacity` 与 `getBoundingClientRect`，确认水合完成后门控真的翻转 |
+| 样式约束 | 字号 7 档、行高 4 档、间距走 4/8 基数；字体族收到 3 支（正文 `-apple-system` / 阅读 New York / 等宽 SF Mono）；颜色只在 `tokens.css` 出现，样式层一律 `var(...)` |
 | 数据自洽 | 生词本条数、班级人数、学情未掌握词均由 SQL 现算，不存冗余计数 |
+| 桌面版实测 | 用 `dist/LexiNote-1.0.0-setup.exe` 提权静默装到非特权目录 `C:\LexiNoteRegress`（比 `Program Files` 更严苛）走完整链路：安装 49.2 秒、启动就绪 2.9 秒、登录 200 且 Cookie 无 `Secure`、`/api/auth/me` 返回真实用户、五个页面全 200 且字节数正常、`data/` 普通用户可写、关窗后进程与 3311 端口均释放；卸载后 21 个顶层条目降到 1 个（注册表项与快捷方式同时清空），`data/` 八份文件完整保留、`KEEP-ME.txt` 内容可读。2026-12-05 按本轮源码重建后，以 `dist/win-unpacked/LexiNote.exe` 冒烟复核：启动就绪 1.3 秒、`/login` 200、未登录 `/api/auth/me` 按契约回 200 + `null`、未知账号登录 401（种子库落盘可读写，`data/` 八份文件齐全） |
 
 > 接口测试与检索测试都要服务在跑，写操作用 `T9` 前缀临时数据，跑完按外键顺序清理，数据库回到测试前状态。
 > CI 只覆盖不依赖浏览器与本地内容的那四项；改数据层或权限逻辑时，上表的实测清单仍是主要回归手段。
@@ -305,8 +466,9 @@ node 提交包/scripts/search-test.mjs                # 检索 21 条（需服�
 
 | 范畴 | 限制 |
 | :--- | :--- |
-| **测试** | 单元测试只覆盖三个纯函数（SM-2 / 口令 / 归一化）与检索、接口两套脚本；页面与数据权限仍靠人工巡检与截图，改动越大越容易漏。接口与检索脚本依赖本地内容导入，未进 CI |
-| **账号** | 没有自助改密与找回；忘记口令只能由维护者后台重置。演示账号口令统一，**不可用于真实部署** |
+| **测试** | 单元测试只覆盖四组纯函数（SM-2 / 口令 / 归一化 / 登录限流）与检索、接口两套脚本；页面与数据权限仍靠人工巡检与截图，改动越大越容易漏。接口与检索脚本依赖本地内容导入，未进 CI |
+| **账号** | 没有口令找回通道（未接邮箱 / 短信）：忘记口令找任课教师在 `/admin/accounts` 重置为临时口令，或用 CLI 脚本兜底。登录限流是进程内内存计数，重启清零，按单实例设计。演示账号口令统一，**不可用于真实部署** |
+| **备份** | 一键快照只落在**同机** `data/backups/`，没有异地复制与定时任务，硬盘损坏时与主库一起丢；下载留存靠人工。整库快照不做增量，库越大越慢（当前 70 MB 级，秒级完成） |
 | **译文** | 按句子哈希匹配预置句库，覆盖不到的内容如实标注；不做机器翻译，也不做译文的行内编辑 |
 | **版本** | 快照与 `diff` 接口已具备（`/api/documents/[id]/snapshots`、`/diff`），**尚无对比界面** |
 | **学情** | 有班级汇总与逐人行为，学生端也能看到自己的阅读记录；但**只记「打开过哪份课件」，不记停留时长、滚动深度与读完比例**——这些需要前端埋点与时长聚合，当前没有 |
@@ -315,8 +477,11 @@ node 提交包/scripts/search-test.mjs                # 检索 21 条（需服�
 | **教材覆盖** | 首批只导入何家弘《法律英语》第四版 25 篇；张法连上下册的 Markdown 已整理但尚未入库，在 `BOOKS` 里补一条并重跑导入即可 |
 | **英文法律译本** | 正文取自全国人大官网英文版，官网标为 Translation for Reference Only：**译本供参考，不具法律效力**，引用条文以中文正式文本为准。归档时间为 2026-11-02，此后新修法需重跑 `laws:import` |
 | **法律篇目结构** | 154 篇里有 65 篇是「决定 / 办法」这类无章节的短文本，右侧目录为空属正常；另有少数长篇的官网译本本身缺少 `Chapter` 标记（如刑法分则部分章节），目录项会少于条文实际分章 |
+| **外观偏好** | 明暗只存浏览器 `localStorage`，**不随账号同步**：换浏览器、清站点数据、或用无痕窗口都会回到「跟随系统」。桌面版与浏览器各自独立 |
+| **对话首页** | 检索层还是站内 FTS5，**向量库（语义召回）尚未搭**：问「对价和 consideration 有什么区别」能靠关键词命中，问「合同成立需要什么」这种换个说法的问题会漏。会话与消息已落库并按用户隔离，可在「历史对话」里切换、重命名、删除 |
 | **并发** | 单机单进程设计，`node:sqlite` 无连接池；多实例部署前需换数据库与锁方案 |
 | **移动端** | 只保证可读；演示态按桌面投屏（16:9）设计，手机竖屏不适合投屏分屏 |
+| **桌面版** | 只出 Windows x64 安装包，未做 macOS / Linux，也未接自动更新（重新装新版即可，素材不会覆盖记录）；安装需管理员权限（写 `Program Files`），且固定占用 `3311` 端口，与开发服务器 `3100` 可并存但同机不能开两个实例 |
 | **学术边界** | 只做阅读辅助与讨论，不提供代写、自动答题或成绩判定 |
 
 ---
@@ -328,9 +493,11 @@ node 提交包/scripts/search-test.mjs                # 检索 21 条（需服�
 | 登录前的简版说明（三步开始、口令规则、五个常去的地方） | `/terms` |
 | 登录后的完整手册（七节：上手四步、工作台三态、生词与讨论、教师带课、常见问题） | `/help` |
 | 数据怎么处理、Cookie 存什么、谁能看到什么 | `/privacy` |
-| 维护者操作（重置口令、重建班级码、导出数据） | `/admin`（仅 TEACHER / ADMIN） |
+| 维护者操作（账号管理与重置口令、数据备份、待审译文、重建班级码） | `/admin`（仅 TEACHER / ADMIN；账号管理在 `/admin/accounts`） |
+| 调明暗、看账号信息 | `/settings`（左下角账号弹窗里的「设置」；外观分层见 [4.1](#41-外观的分层)） |
 | 数据模型 | [`packages/db/schema.sql`](packages/db/schema.sql) |
 | 双击启动（自动拉起 dev 并打开登录页） | [`index.html`](index.html) · [`入口.html`](入口.html) · `打开平台.cmd` |
+| 不装环境、双击图标就用的桌面版 | [5.3 桌面版（安装包）](#53-桌面版windows-安装包) |
 | 三份交付文档（设计/部署/测试）与可复跑的测试脚本 | `提交包/`（含 PDF、`scripts/`、`测试原始数据/`、`截图/`） |
 | 种子内容与示例数据 | [`tooling/content/`](tooling/content/) |
 

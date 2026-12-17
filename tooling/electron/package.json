@@ -1,0 +1,9 @@
+{
+  "name": "lexinote-desktop",
+  "version": "1.0.0",
+  "description": "LexiNote — 法律英语交互式学习平台（桌面版）",
+  "author": "LexiNote",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js"
+}

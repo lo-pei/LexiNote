@@ -224,7 +224,7 @@ export function LeaveClass({ classId }: { classId: string }) {  const router = u
     setBusy(true);
     try {
       await api(`/api/classes/${classId}/leave`, { method: 'POST' });
-      router.push('/');
+      router.push('/courses');
       router.refresh();
     } catch (cause) {
       window.alert(errorMessage(cause));
@@ -278,7 +278,7 @@ export function DisbandClass({
     setBusy(true);
     try {
       await api(`/api/classes/${classId}`, { method: 'DELETE' });
-      router.push('/');
+      router.push('/courses');
       router.refresh();
     } catch (cause) {
       window.alert(errorMessage(cause));

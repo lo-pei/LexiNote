@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import type { SessionUser } from '@ln/types';
 import { initialsOf } from '@ln/utils';
-import { getDb } from '@/server/db';
+import { getDb, nowIso } from '@/server/db';
 import {
   createSession,
   REMEMBER_SECONDS,
@@ -9,6 +9,12 @@ import {
   sessionCookieOptions,
   verifyPassword,
 } from '@/server/auth';
+import {
+  checkLoginAllowed,
+  clearLoginFailures,
+  loginGuardKey,
+  recordLoginFailure,
+} from '@/server/login-guard';
 import { badRequest, guard, HttpError } from '@/server/http';
 
 export const dynamic = 'force-dynamic';
@@ -37,23 +43,37 @@ export async function POST(request: Request) {
     if (!account) throw badRequest('请输入学号或工号。', 'account');
     remember = parsed.data.remember ?? true;
 
+    // 先看限流再看口令：锁定期间连正确密码也一律拒绝，否则限流形同虚设。
+    const gateKey = loginGuardKey(account, request);
+    const gate = checkLoginAllowed(gateKey);
+    if (!gate.allowed) {
+      throw new HttpError(429, 'RATE_LIMITED', `尝试次数过多，请 ${gate.retryMinutes} 分钟后再试。`);
+    }
+
     const row = getDb().get<{
       id: string;
       login_no: string;
       email: string | null;
       name: string;
       role: SessionUser['role'];
+      avatar: string | null;
       password_hash: string;
+      must_change_password: number;
     }>(
-      `SELECT id, login_no, email, name, role, password_hash FROM users
+      `SELECT id, login_no, email, name, role, avatar, password_hash, must_change_password FROM users
        WHERE lower(login_no) = lower(?) OR lower(email) = lower(?)`,
       account,
       account,
     );
 
     if (!row || !verifyPassword(parsed.data.password, row.password_hash)) {
+      recordLoginFailure(gateKey);
       throw new HttpError(401, 'BAD_CREDENTIALS', '学号或密码不正确。', 'password');
     }
+
+    clearLoginFailures(gateKey);
+    const now = nowIso();
+    getDb().run('UPDATE users SET last_login_at = ?, updated_at = ? WHERE id = ?', now, now, row.id);
 
     const user: SessionUser = {
       id: row.id,
@@ -62,6 +82,8 @@ export async function POST(request: Request) {
       name: row.name,
       role: row.role,
       initials: initialsOf(row.name),
+      avatar: row.avatar ?? null,
+      ...(row.must_change_password ? { mustChangePassword: true } : {}),
     };
     token = await createSession(user, remember);
     return user;

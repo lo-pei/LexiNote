@@ -15,14 +15,21 @@
     "lint": "npm run lint --workspace @ln/web",
     "typecheck": "tsc -p apps/web/tsconfig.json --noEmit",
     "test": "node --import tsx --test \"tooling/tests/*.test.mts\"",
+    "eval:agent": "tsx tooling/agent-eval/run.mts",
     "db:reset": "tsx tooling/scripts/seed.mts",
     "db:seed": "tsx tooling/scripts/seed.mts",
     "textbook:import": "tsx tooling/scripts/import-textbook.mts",
     "textbook:vocab": "tsx tooling/scripts/textbook-vocab.mts",
     "laws:import": "tsx tooling/scripts/import-laws.mts",
-    "search:index": "tsx tooling/scripts/search-index.mts"
+    "search:index": "tsx tooling/scripts/search-index.mts",
+
+    "desktop:build": "node tooling/scripts/desktop-build.mjs",
+    "desktop:dist": "node tooling/scripts/desktop-build.mjs --dist",
+    "desktop:icon": "python tooling/electron/make-icon.py"
   },
   "devDependencies": {
+    "electron": "^45.2.3",
+    "electron-builder": "^26.18.0",
     "tsx": "^4.19.2",
     "typescript": "5.6.3"
   },

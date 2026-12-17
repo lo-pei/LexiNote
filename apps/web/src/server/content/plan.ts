@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { REPO_ROOT } from '../db';
+import { ASSET_DIR } from '../db';
 
 /**
  * 学期课程安排。
@@ -147,7 +147,7 @@ export interface CoursePlan {
   coursewares: PlanCourseware[];
 }
 
-export const PLAN_FILE = path.join(REPO_ROOT, 'data', 'course-plan.local.json');
+export const PLAN_FILE = path.join(ASSET_DIR, 'course-plan.local.json');
 
 const exampleTopics: PlanTopic[] = [
     {

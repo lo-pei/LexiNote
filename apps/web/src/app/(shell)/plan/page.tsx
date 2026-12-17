@@ -134,20 +134,6 @@ export default async function PlanPage() {
                   >
                     <span className="topic__no">{String(topic.no).padStart(2, '0')}</span>
                     <div className="topic__body">
-                      <div className="topic__meta">
-                        {dateLabel ? <span className="topic__date tnum">{dateLabel}</span> : null}
-                        {topic.week ? <span className="topic__week">{topic.week}</span> : null}
-                        {state ? (
-                          <span className={`topic__state topic__state--${state}`}>
-                            {TOPIC_STATE_LABEL[state]}
-                          </span>
-                        ) : null}
-                        <span
-                          className={`ln-badge${topic.kind === 'LECTURE' ? ' ln-badge--required' : ' ln-badge--quiet'}`}
-                        >
-                          {TOPIC_KIND_LABEL[topic.kind]}
-                        </span>
-                      </div>
                       <div className="topic__head">
                         <h3 className="topic__title">{topic.title}</h3>
                         {topic.titleZh ? <span className="topic__zh">{topic.titleZh}</span> : null}
@@ -174,6 +160,26 @@ export default async function PlanPage() {
                       ) : (
                         <p className="topic__summary">案例待定。</p>
                       )}
+                    </div>
+
+                    {/* 课上信息收到右栏：日期、周次、状态、课件竖着排，
+                        正文列不再被一条元信息横条拦腰截断，右侧也不会空出一大片 */}
+                    <div className="topic__side">
+                      <div className="topic__meta">
+                        {dateLabel ? <span className="topic__date tnum">{dateLabel}</span> : null}
+                        {topic.week ? <span className="topic__week">{topic.week}</span> : null}
+                        {state ? (
+                          <span className={`topic__state topic__state--${state}`}>
+                            {TOPIC_STATE_LABEL[state]}
+                          </span>
+                        ) : null}
+                        <span
+                          className={`ln-badge${topic.kind === 'LECTURE' ? ' ln-badge--required' : ' ln-badge--quiet'}`}
+                        >
+                          {TOPIC_KIND_LABEL[topic.kind]}
+                        </span>
+                      </div>
+
                       <div className="topic__docs">
                         <span className="topic__docs-label">课件</span>
                         {docs.length ? (

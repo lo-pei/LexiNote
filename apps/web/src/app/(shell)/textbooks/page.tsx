@@ -19,9 +19,6 @@ export default async function TextbooksPage() {
       <header className="head">
         <div>
           <h1 className="head__title">教材</h1>
-          <p className="head__sub">
-            课程所用教材已按课次拆开，正文可直接在阅读页做精读：标生词、点术语、对照译文。
-          </p>
         </div>
         <div className="head__actions">
           <span className="shelf__count">
@@ -34,7 +31,10 @@ export default async function TextbooksPage() {
         <ul className="shelf__grid">
           {books.map((book, index) => (
             <li className="shelf__card" key={book.id}>
-              <span className="shelf__spine" aria-hidden="true" />
+              {/* 原先这里有一条 3px 竖线贴在卡片左缘当「书脊」。
+                  卡片本身已有封面、序号、书名三层信息，再加一条边线只是在
+                  封面旁边重复一次边界；这类「圆角盒子单边竖条」也是常见模板痕迹。
+                  书的身份由封面和书名表达，够了。 */}
               <div className="shelf__cardbody">
                 <div className="shelf__idx">{String(index + 1).padStart(2, '0')}</div>
                 <h2 className="shelf__name">
@@ -47,16 +47,12 @@ export default async function TextbooksPage() {
                   {book.edition ? ` · ${book.edition}` : ''}
                   {book.year ? ` · ${book.year}` : ''}
                 </p>
-                {book.description ? <p className="shelf__note">{book.description}</p> : null}
               </div>
               <div className="shelf__foot">
                 <span className="shelf__isbn">
                   {book.chapterCount} 篇 · {fmt(book.wordCount)} 字
                 </span>
                 {book.isbn ? <span className="shelf__tag">ISBN {book.isbn}</span> : null}
-                <Link className="ln-btn ln-btn--quiet ln-btn--sm" href={`/textbooks/${book.id}`}>
-                  目录
-                </Link>
               </div>
             </li>
           ))}

@@ -1,10 +1,11 @@
 /* ============================================================
-   LexiNote · Terrazzo（应用版）
-   —— 材质：纸、墨、锈。卡片是纸片，压在一道硬偏移上，用 2px 墨线围边；
-   圆角为零，投影不模糊；锈只出现在编号、当前项与焦点环。
-   中文落点：Terrazzo 的 Syne / Onest 对汉字无字形，正文字面改走系统中文栈，
-   力量由字重（700）与尺寸给出；等宽留给案号、条文号、学号、日期这些
-   需要逐位对齐的读数。
+   LexiNote · 外观令牌
+   —— 两条轴：① 与明暗无关的尺度/字面/动效；② 明暗（theme）。
+   只有一套外观：冷调灰白、圆角、分层柔光、发丝线分界，蓝只出现在可点与当前项。
+   明暗写在 <html> 的 data-theme 上，由 layout 的内联脚本在首帧之前定好，
+   避免夜里打开先闪一屏白。
+
+   约定：:root 是日间值（无 JS 也正确），[data-theme='dark'] 覆写夜间值。
    ============================================================ */
 
 :root {
@@ -17,24 +18,34 @@
   --space-sm: 12px;
   --space-md: 16px;
   --space-lg: 24px;
+  --space-32: 32px; /* 补 24 与 40 之间的空档：原先只能写字面量 32 */
   --space-xl: 40px;
   --space-2xl: 64px;
   --space-3xl: 96px;
   --space-4xl: 144px;
 
-  /* 应用密度下的字号：1.125–1.2 的比值，不做流式大标题 */
-  --text-xs: 0.6875rem;
-  --text-sm: 0.8125rem;
-  --text-md: 0.9375rem;
-  --text-lg: 1.0625rem;
-  --text-xl: 1.1875rem;
-  --text-2xl: 1.375rem;
-  --text-3xl: 1.625rem;
-  --text-display-s: 1.75rem;
-  --text-display: 2rem;
-  --text-section: 1.1875rem;
-  --text-title: 1rem;
-  --text-lead: 1.0625rem;
+  /* ── 字号：七级 ─────────────────────────────────────────
+     全站只允许这七级。改造前有 43 种取值（9.5–34px），同一页能出现 13 档，
+     其中 10/10.5/11/11.5/12/12.5/13 七档只差 0.5–1px——这个区间里
+     0.5px 不足以构成可辨识的层级，只会让样式表多七个分支。
+     低于 11px 的字在中文字形下已经碎，不再保留。
+     display 与 head 分开，是因为「数据读数」与「页面标题」语义不同：
+     读数要压得住一屏（进度 63%），标题要压得住一页。 */
+  --fs-display: 2.125rem; /* 34px · 数据读数：进度百分比、统计值 */
+  --fs-head: 1.75rem; /* 28px · 页头唯一大标题 */
+  --fs-title: 1.1875rem; /* 19px · 区块标题、卡片标题、弹窗标题 */
+  --fs-subtitle: 1rem; /* 16px · 子标题、词条、面板名 */
+  --fs-body: 0.875rem; /* 14px · 正文、按钮、输入、表格 */
+  --fs-caption: 0.78125rem; /* 12.5px · 元信息、表头、说明、徽标 */
+  --fs-micro: 0.6875rem; /* 11px · 侧栏次级、序号、快捷键、单位 */
+
+  /* ── 行高：四档 ─────────────────────────────────────────
+     改造前有 33 种取值（1.45/1.50、1.62/1.65/1.66、1.72/1.75 这类
+     差异无法解释为设计意图）。按用途分四档即可覆盖全部场景。 */
+  --lh-tight: 1.15; /* 大标题、数值、单行标签 */
+  --lh-snug: 1.4; /* 卡片标题、短段落、列表行 */
+  --lh-normal: 1.58; /* 界面正文、表单、说明 */
+  --lh-read: 1.8; /* 长文阅读：法律文本、教材、帮助文档 */
 
   /* ── 动效 ─────────────────────────────────────────────── */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -54,58 +65,130 @@
   --z-toast: 500;
   --z-tooltip: 600;
 
-  /* ── 纸与墨（Terrazzo off-white）─────────────────────── */
-  --color-paper: oklch(96% 0.009 82);
-  --color-paper-2: oklch(92% 0.012 82);
-  --color-paper-3: oklch(87.5% 0.014 80);
-  --color-plate: oklch(99.5% 0.003 82);
+  /* ── 冷调灰白 ─────────────────────────────────────────── */
+  --color-paper: #f5f5f7;
+  --color-paper-2: #ededf0;
+  --color-paper-3: #e3e3e8;
+  /* 纯 #fff 在白底上会「浮」起来，压在 #f5f5f7 上像一块没对齐的补丁。
+     取比纯白低一档的冷白，有了同一支色温的锚点，纸与面才是一张纸。 */
+  --color-plate: #fdfdfe;
 
-  --color-ink: oklch(16% 0.006 60);
-  --color-ink-2: oklch(27% 0.006 60);
-  --color-muted: oklch(44% 0.01 60);
-  --color-faint: oklch(62% 0.009 70);
-  --color-rule: oklch(81% 0.012 80);
-  --color-rule-soft: oklch(88% 0.011 80);
+  --color-ink: #1d1d1f;
+  --color-ink-2: #424245;
+  /* 三级灰全部按「最暗的那张底」定值，而不是按纸白定值。
+     --color-paper-2 (#ededf0) 是浅色模式里最暗的常用底（头像、条带、输入槽），
+     旧值 #6e6e73 在它上面只有 4.34:1，差 0.16 就没过 4.5；
+     #929298 更低，paper-2 上 2.65:1、纯白上 3.04:1 —— 而它正是
+     `.course__progwhen`「12 月 9 日 周三」这类 11px 元信息的颜色。
+     11px 的字再配 2.65 的对比度，等于把人名日期当水印排。
+     新值：muted #5c5c62（paper-2 上 5.68）、faint #68686e（paper-2 上 4.74），
+     两级仍差 12 个色阶，读得出主次，也都过线。 */
+  --color-muted: #5c5c62;
+  --color-faint: #68686e;
+  /* 发丝线：靠 0.5px 的极浅线分层，不用粗墨线 */
+  --color-rule: #d6d6db;
+  --color-rule-soft: #e8e8ed;
 
-  /* 锈：唯一信号色。编号、当前项、焦点环、选中行 */
-  --color-accent: oklch(53% 0.15 38);
-  --color-accent-ink: oklch(43% 0.14 36);
-  --color-accent-soft: oklch(93% 0.028 45);
-  --color-accent-line: oklch(72% 0.09 42);
-  --color-accent-paper: oklch(99.5% 0.003 82);
-  --color-focus: oklch(50% 0.16 38);
+  --color-accent: #0071e3;
+  --color-accent-ink: #0062c4;
+  --color-accent-soft: #eaf3fd;
+  --color-accent-line: #a9cbf2;
+  --color-accent-paper: #fdfdfe;
+  --color-focus: #0071e3;
 
-  --color-error: oklch(50% 0.18 27);
-  --color-success: oklch(46% 0.09 155);
-  --color-warn: oklch(52% 0.12 70);
+  --color-error: #d70015;
+  --color-success: #1d8a3e;
+  --color-warn: #a86000;
 
   /* ── 字面 ─────────────────────────────────────────────── */
-  --font-display: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC",
-    system-ui, sans-serif;
-  --font-body: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC",
-    system-ui, sans-serif;
-  /* 长文阅读：宋体承担汉字，Times 承担拉丁，这是法律文本的常规读法 */
-  --font-read: "Times New Roman", "Times", "Songti SC", "STSong", "Source Han Serif SC",
-    "Noto Serif CJK SC", "SimSun", serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue",
+    "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "PingFang SC",
+    "Microsoft YaHei", system-ui, sans-serif;
+  /* 阅读面仍是衬线，但换成更接近 New York 的一组。
+     只留三支：字体族越多，回退链上出现「半句宋体半句黑体」的几率越高。 */
+  --font-read: "New York", "Palatino Linotype", "Songti SC", serif;
   /* 等宽：案号、条文号、学号、日期、代码 */
-  --font-outlier: "JetBrains Mono", "SFMono-Regular", "Consolas", "Liberation Mono", ui-monospace,
-    monospace;
+  --font-outlier: "SF Mono", ui-monospace, Consolas, monospace;
 
-  --display-weight: 700;
-  --tracking-display: -0.012em;
-  --radius-card: 0;
-  --radius-pill: 0;
-  --rule-hair: 1px;
-  --rule-bar: 2px;
+  --display-weight: 600;
+  --tracking-display: -0.021em;
 
-  /* ── 投射：硬偏移，不模糊 ───────────────────────────────
-     偏移色比纸沉两档才看得出厚度；用色阶而不是黑色透明度，
-     因为半透明黑叠在暖纸上会发灰发脏。 */
-  --shadow-solid: oklch(80% 0.018 78);
-  --shadow-card: 14px 14px 0 var(--shadow-solid);
-  --shadow-card-hover: 14px 14px 0 var(--color-ink);
-  --shadow-pop: 18px 18px 0 var(--shadow-solid);
-  --shadow-strip: 8px 8px 0 var(--shadow-solid);
+  /* ── 实心面与其上的字 ─────────────────────────────────── */
+  /* 实心蓝上的白字：压到 4.5:1 以上，系统蓝 #0071e3 只有 4.70，
+     换算成大面积按钮仍偏紧，故取深一档的 #0066ce（5.35:1）。 */
+  --accent-solid: #0066ce;
+  --on-accent: #fdfdfe;
+
+  /* ── 叠加：浅底上加深、深底上提亮 ─────────────────────── */
+  /* 只在这里给两端各一份值，调用处不必再写 color-mix 的百分比，
+     免得同一个「悬停淡化 5%」在十几个选择器里各写一遍。 */
+  --wash-hover: rgb(0 0 0 / 5%);
+  --edge-hover: rgb(0 0 0 / 9%);
+  --edge-glass: rgb(0 0 0 / 10%);
+  --field-inset: inset 0 1px 1px rgb(0 0 0 / 3%);
+  --scrim: rgb(0 0 0 / 28%);
+  --thumb: rgb(0 0 0 / 22%);
+  --thumb-hover: rgb(0 0 0 / 34%);
+
+  /* ── 侧栏标记与头像的金属渐变：白字的对比度按渐变最亮那端算 ── */
+  --mark-fill: linear-gradient(180deg, #8e8e93, #5a5a5f);
+  --mark-ink: #ffffff;
+  --mark-lift: inset 0 1px 0 rgb(255 255 255 / 18%);
+  --avatar-fill: linear-gradient(180deg, #86868b, #5f5f64);
+
+  /* 主按钮的蓝色投影：不是发光，是「压在纸上的那点影子带了蓝」 */
+  --accent-glow: 0 1px 2px rgb(0 113 227 / 24%), inset 0 1px 0 rgb(255 255 255 / 16%);
+  --accent-glow-hover: 0 2px 6px rgb(0 113 227 / 28%), inset 0 1px 0 rgb(255 255 255 / 16%);
+  --accent-glow-active: 0 1px 2px rgb(0 113 227 / 26%);
+
+  /* ── 几何：圆角按系统档位 ─────────────────────────────── */
+  --radius-surface: 10px;
+  --radius-sheet: 13px;
+  --radius-ctl: 7px;
+  --radius-pill: 980px;
+  --radius-avatar: 50%;
+  /* 卡片边缘：0.5px 描边，靠极浅的线分层，不用深色框 */
+  --surface-edge: 0.5px solid #dcdce1;
+  /* 次级容器与控件边缘 */
+  --ctl-edge: 0.5px solid #d6d6db;
+  /* 发丝线宽度：0.5px 才显得是「线」而不是「框」 */
+  --hair-w: 0.5px;
+  /* 信号竖条宽度（强调条、引用条） */
+  --edge-bar: 3px;
+
+  /* 焦点环：2px + 2px 偏移，是各家设计规范（Primer、Material）共同的下限做法：
+     比 3px 收一档，边框不抢戏，面积仍过 WCAG 2.2 焦点外观要求。
+     透明度按「能被看见」定，不按「柔和」定。
+     36% 蓝压在纸白上合出来是 #9dc6f0，对比度只有 1.61:1 ——
+     键盘用户唯一的定位依据比发丝线还淡，等于没有。
+     88% 合出来 #2f86e8，对纸白 3.58:1，过 WCAG 焦点指示的 3:1。 */
+  --focus-ring: 2px solid color-mix(in srgb, var(--color-accent) 88%, transparent);
+  --focus-offset: 2px;
+
+  /* 分层柔光：接触阴影 + 环境阴影，最外层用 0.5px 描边代替可见边框 */
+  --shadow-solid: #d9d9de;
+  --shadow-card: 0 0 0 0.5px rgb(0 0 0 / 5%), 0 1px 2px rgb(0 0 0 / 4%),
+    0 5px 16px -4px rgb(0 0 0 / 7%);
+  --shadow-card-hover: 0 0 0 0.5px rgb(0 0 0 / 7%), 0 3px 8px rgb(0 0 0 / 5%),
+    0 14px 34px -8px rgb(0 0 0 / 13%);
+  --shadow-pop: 0 0 0 0.5px rgb(0 0 0 / 7%), 0 10px 24px -6px rgb(0 0 0 / 14%),
+    0 30px 60px -18px rgb(0 0 0 / 20%);
+  --shadow-strip: 0 0 0 0.5px rgb(0 0 0 / 4.5%), 0 1px 3px rgb(0 0 0 / 4.5%);
+  --shadow-lift: 0 1px 2px rgb(0 0 0 / 6%);
+  /* 分段控件与浮起的小键：接触阴影 + 一圈内描边 */
+  --shadow-key: 0 1px 2px rgb(0 0 0 / 10%), 0 0 0 0.5px rgb(0 0 0 / 4%);
+  --shadow-dock: 0 2px 6px rgb(0 0 0 / 7%), 0 14px 40px -8px rgb(0 0 0 / 20%);
+  /* 毛玻璃只用在导航与浮层这类真正叠在内容之上的面 */
+  --surface-blur: saturate(180%) blur(20px);
+  --chrome-bg: color-mix(in srgb, var(--color-plate) 74%, transparent);
+
+  /* ── 层级：三档 ─────────────────────────────────────────
+     收敛为三档：贴地用于控件，浮起用于绝大多数容器，浮层只给弹窗与悬浮条。 */
+  --elev-1: var(--shadow-key);
+  --elev-2: var(--shadow-card);
+  --elev-2-hover: var(--shadow-card-hover);
+  --elev-3: var(--shadow-pop);
 
   /* ── 容器 ─────────────────────────────────────────────── */
   --container: 1440px;
@@ -118,7 +201,7 @@
   /* ============================================================
      旧名映射
      —— 全站 900 个选择器引用的是这一层名字。把新值挂到旧名上，
-     组件层不必逐个改写就能换到 Terrazzo；要再改主题只动这里。
+     组件层不必逐个改写；换配色只动上面这一段。
      ============================================================ */
   --ground: var(--color-paper);
   --ground-2: var(--color-paper-2);
@@ -142,24 +225,24 @@
   --accent: var(--color-accent);
   --accent-ink: var(--color-accent-ink);
   --accent-wash: var(--color-accent-soft);
-  --accent-wash-2: oklch(88% 0.045 44);
+  --accent-wash-2: #d8e8fb;
   --accent-line: var(--color-accent-line);
 
-  --danger: oklch(50% 0.18 27);
-  --danger-ink: oklch(42% 0.17 27);
-  --danger-wash: oklch(94% 0.03 27);
-  --danger-wash-2: oklch(88% 0.05 27);
+  --danger: #d70015;
+  --danger-ink: #b8000f;
+  --danger-wash: #fdecee;
+  --danger-wash-2: #f8d3d6;
 
   --rule: var(--color-rule);
   --rule-soft: var(--color-rule-soft);
-  --rule-strong: oklch(62% 0.012 75);
+  --rule-strong: #b9b9c0;
 
   --shadow-1: var(--shadow-strip);
   --shadow-2: var(--shadow-pop);
 
   --chart-1: var(--color-accent);
-  --chart-2: oklch(66% 0.07 45);
-  --chart-3: oklch(82% 0.03 50);
+  --chart-2: #5aa2e8;
+  --chart-3: #c3d9ef;
   --chart-dim: var(--color-paper-3);
   --chart-track: var(--color-paper-2);
   --ok: var(--color-success);
@@ -178,77 +261,92 @@
 }
 
 /* ============================================================
-   夜间：Terrazzo 的 Black colourway
-   —— 底压到近黑，纸片比底亮一档（不是把日间反过来），锈提亮到 68%
-   以免在深底上发闷。硬偏移在深色下改用更深的纸，才看得出厚度。
+   夜间
+   —— 暗色不是把日间反过来：层级要拉开（底比日间更沉，面比底亮两档），
+   否则所有面糊成一片。蓝在深底上提亮，否则发闷。
    ============================================================ */
 
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --color-paper: oklch(14% 0.005 60);
-  --color-paper-2: oklch(18.5% 0.006 60);
-  --color-paper-3: oklch(23% 0.007 60);
-  --color-plate: oklch(20% 0.006 60);
+  --color-paper: #161618;
+  --color-paper-2: #202022;
+  --color-paper-3: #2a2a2d;
+  --color-plate: #232326;
 
-  --color-ink: oklch(95% 0.008 80);
-  --color-ink-2: oklch(84% 0.008 75);
-  --color-muted: oklch(68% 0.01 70);
-  --color-faint: oklch(52% 0.01 70);
-  --color-rule: oklch(29% 0.008 60);
-  --color-rule-soft: oklch(24% 0.007 60);
+  --color-ink: #f5f5f7;
+  --color-ink-2: #d4d4d9;
+  /* 深色同样按「最亮的那张底」定值：卡片面 --color-plate (#232326) 比页面底
+     (#161618) 更亮，压在上面的灰字对比度最低。旧 faint #74747a 在卡片上只有
+     3.89:1，提到 #8f8f95 后是 4.87，与 muted 仍差 12 个色阶。 */
+  --color-muted: #9b9ba1;
+  --color-faint: #8f8f95;
+  --color-rule: #38383c;
+  --color-rule-soft: #2b2b2e;
 
-  --color-accent: oklch(68% 0.14 40);
-  --color-accent-ink: oklch(78% 0.12 42);
-  --color-accent-soft: oklch(27% 0.05 45);
-  --color-accent-line: oklch(45% 0.09 42);
-  --color-accent-paper: oklch(14% 0.005 60);
-  --color-focus: oklch(72% 0.14 42);
+  --color-accent: #0a84ff;
+  --color-accent-ink: #5aa7ff;
+  --color-accent-soft: #16283f;
+  --color-accent-line: #2b5382;
+  --color-accent-paper: #f5f5f7;
+  --color-focus: #4a9bff;
 
-  --color-error: oklch(70% 0.15 27);
-  --color-success: oklch(70% 0.09 155);
-  --color-warn: oklch(76% 0.1 75);
+  --color-error: #ff6961;
+  --color-success: #3fcf6b;
+  --color-warn: #e3a33c;
 
-  --shadow-solid: oklch(9% 0.004 60);
-  --shadow-card-hover: oklch(88% 0.008 80);
+  /* 暗色里实心蓝不能照抄日间那支深蓝：深蓝压在 #161618 上只有 3.26，
+     色块跟背景糊在一起。提亮到系统蓝、字改回近黑，才有 5:1 且色块浮得出来。
+     代价是深色下的实心块变成「亮底深字」，这是暗色下唯一能同时满足
+     「字读得清」和「块看得出」的搭配。 */
+  --accent-solid: #0a84ff;
+  --on-accent: #0b0b0c;
 
-  --ground: var(--color-paper);
-  --ground-2: var(--color-paper-2);
-  --ground-3: var(--color-paper-3);
-  --rail-bg: var(--color-paper-2);
-  --paper: var(--color-plate);
-  --paper-2: var(--color-paper-2);
-  --paper-hi: oklch(24% 0.007 60);
+  /* 叠加层：夜间反过来，靠白的一点点透明度提亮 */
+  --wash-hover: rgb(255 255 255 / 6%);
+  --edge-hover: rgb(255 255 255 / 9%);
+  --edge-glass: rgb(255 255 255 / 10%);
+  --field-inset: inset 0 1px 1px rgb(0 0 0 / 12%);
+  --scrim: rgb(0 0 0 / 52%);
+  --thumb: rgb(255 255 255 / 26%);
+  --thumb-hover: rgb(255 255 255 / 40%);
 
-  --surface: var(--color-plate);
-  --surface-sunken: oklch(12% 0.005 60);
-  --surface-raised: var(--color-plate);
-  --surface-band: var(--color-paper-2);
+  --mark-fill: linear-gradient(180deg, #f0f0f2, #d4d4d8);
+  --mark-ink: #1d1d1f;
+  --mark-lift: inset 0 1px 0 rgb(255 255 255 / 45%);
+  --avatar-fill: linear-gradient(180deg, #6e6e78, #4a4a52);
 
-  --ink: var(--color-ink);
-  --ink-strong: oklch(99% 0.004 80);
-  --ink-2: var(--color-ink-2);
-  --ink-3: var(--color-muted);
-  --ink-4: var(--color-faint);
+  --accent-glow: 0 1px 2px rgb(0 0 0 / 40%), inset 0 1px 0 rgb(255 255 255 / 12%);
+  --accent-glow-hover: 0 2px 6px rgb(0 0 0 / 46%), inset 0 1px 0 rgb(255 255 255 / 12%);
+  --accent-glow-active: 0 1px 2px rgb(0 0 0 / 42%);
 
-  --accent: var(--color-accent);
-  --accent-ink: var(--color-accent-ink);
-  --accent-wash: var(--color-accent-soft);
-  --accent-wash-2: oklch(33% 0.06 45);
-  --accent-line: var(--color-accent-line);
+  --surface-edge: 0.5px solid #36363a;
+  --ctl-edge: 0.5px solid #3d3d42;
+  --hair-w: 0.5px;
 
-  --danger: oklch(70% 0.15 27);
-  --danger-ink: oklch(80% 0.13 27);
-  --danger-wash: oklch(26% 0.06 27);
-  --danger-wash-2: oklch(32% 0.08 27);
+  /* 深色背景上蓝更亮，40% 就够过 3:1，不必和浅色一样浓 */
+  --focus-ring: 2px solid color-mix(in srgb, var(--color-accent) 72%, transparent);
 
-  --rule: var(--color-rule);
-  --rule-soft: var(--color-rule-soft);
-  --rule-strong: oklch(42% 0.01 70);
+  --shadow-solid: #0b0b0c;
+  --shadow-card: 0 0 0 0.5px rgb(255 255 255 / 5.5%), 0 1px 2px rgb(0 0 0 / 40%),
+    0 6px 18px -4px rgb(0 0 0 / 50%);
+  --shadow-card-hover: 0 0 0 0.5px rgb(255 255 255 / 9%), 0 3px 10px rgb(0 0 0 / 45%),
+    0 16px 36px -8px rgb(0 0 0 / 60%);
+  --shadow-pop: 0 0 0 0.5px rgb(255 255 255 / 10%), 0 12px 28px -6px rgb(0 0 0 / 60%),
+    0 34px 70px -20px rgb(0 0 0 / 75%);
+  --shadow-strip: 0 0 0 0.5px rgb(255 255 255 / 5%), 0 1px 3px rgb(0 0 0 / 40%);
+  --shadow-lift: 0 1px 2px rgb(0 0 0 / 50%);
+  --shadow-key: 0 1px 2px rgb(0 0 0 / 55%), 0 0 0 0.5px rgb(255 255 255 / 6%);
+  --shadow-dock: 0 2px 8px rgb(0 0 0 / 45%), 0 16px 44px -8px rgb(0 0 0 / 62%);
+  --chrome-bg: color-mix(in srgb, #1c1c1f 78%, transparent);
 
-  --chart-1: var(--color-accent);
-  --chart-2: oklch(52% 0.08 45);
-  --chart-3: oklch(34% 0.04 50);
-  --chart-dim: oklch(26% 0.007 60);
-  --chart-track: oklch(21% 0.006 60);
+  --accent-wash-2: #1d3450;
+  --danger: #ff6961;
+  --danger-ink: #ff8a84;
+  --danger-wash: #331b1c;
+  --danger-wash-2: #47211f;
+  --rule-strong: #4a4a50;
+
+  --chart-2: #2f6fae;
+  --chart-3: #1f3550;
 }

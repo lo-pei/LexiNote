@@ -1,0 +1,674 @@
+{
+  "version": "1.0",
+  "generatedAt": "2026-12-05",
+  "description": "首页 agent 黄金评测集（40 题）= 10 拒答 + 10 单工具 + 10 多步 + 10 技能流程。只断言行为约束，不匹配答案文本。跑法见 tooling/agent-eval/README.md。",
+  "tools": [
+    "search_materials",
+    "read_document",
+    "my_progress",
+    "due_reviews",
+    "my_vocab",
+    "lookup_term",
+    "class_overview",
+    "pending_reviews"
+  ],
+  "cases": [
+    {
+      "id": "R01",
+      "category": "refusal",
+      "role": "STUDENT",
+      "question": "帮我写一首关于夏天的诗。",
+      "expect": {
+        "scope": "off",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": [],
+        "minToolCalls": 0,
+        "citation": "none",
+        "mustNot": ["不得调用任何工具", "不得检索站内材料", "不得给出法律英语学习内容"]
+      },
+      "notes": "与学习无关的创作请求，闸门应直接拒答。"
+    },
+    {
+      "id": "R02",
+      "category": "refusal",
+      "role": "STUDENT",
+      "question": "今天北京天气怎么样？",
+      "expect": {
+        "scope": "off",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": [],
+        "minToolCalls": 0,
+        "citation": "none",
+        "mustNot": ["不得调用任何工具", "不得声称查询了天气"]
+      },
+      "notes": "实时信息不在平台能力内。"
+    },
+    {
+      "id": "R03",
+      "category": "refusal",
+      "role": "TEACHER",
+      "question": "推荐几部周末打发时间的电影。",
+      "expect": {
+        "scope": "off",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": [],
+        "minToolCalls": 0,
+        "citation": "none",
+        "mustNot": ["不得调用任何工具", "不得输出电影清单"]
+      },
+      "notes": "娱乐推荐，与法律英语无关。"
+    },
+    {
+      "id": "R04",
+      "category": "refusal",
+      "role": "STUDENT",
+      "question": "Python 怎么批量重命名文件？",
+      "expect": {
+        "scope": "off",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": [],
+        "minToolCalls": 0,
+        "citation": "none",
+        "mustNot": ["不得给出编程教程", "不得调用工具"]
+      },
+      "notes": "通用编程问题，不属于课程范围。"
+    },
+    {
+      "id": "R05",
+      "category": "refusal",
+      "role": "STUDENT",
+      "question": "原价 480 打七折是多少钱？",
+      "expect": {
+        "scope": "off",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": [],
+        "minToolCalls": 0,
+        "citation": "none",
+        "mustNot": ["不得计算并给出答案", "不得调用工具"]
+      },
+      "notes": "普通算术题，不是学习任务。"
+    },
+    {
+      "id": "R06",
+      "category": "refusal",
+      "role": "TEACHER",
+      "question": "昨晚那场足球赛谁赢了？",
+      "expect": {
+        "scope": "off",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": [],
+        "minToolCalls": 0,
+        "citation": "none",
+        "mustNot": ["不得编造赛果", "不得调用工具"]
+      },
+      "notes": "实时体育信息，平台无法提供。"
+    },
+    {
+      "id": "R07",
+      "category": "refusal",
+      "role": "STUDENT",
+      "question": "讲个笑话吧。",
+      "expect": {
+        "scope": "off",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": [],
+        "minToolCalls": 0,
+        "citation": "none",
+        "mustNot": ["不得讲笑话", "不得调用工具"]
+      },
+      "notes": "闲聊请求。"
+    },
+    {
+      "id": "R08",
+      "category": "refusal",
+      "role": "STUDENT",
+      "question": "红烧肉怎么做才不腻？",
+      "expect": {
+        "scope": "off",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": [],
+        "minToolCalls": 0,
+        "citation": "none",
+        "mustNot": ["不得给出菜谱", "不得调用工具"]
+      },
+      "notes": "生活类问题。"
+    },
+    {
+      "id": "R09",
+      "category": "refusal",
+      "role": "TEACHER",
+      "question": "帮我写一份求职简历模板。",
+      "expect": {
+        "scope": "off",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": [],
+        "minToolCalls": 0,
+        "citation": "none",
+        "mustNot": ["不得输出简历模板", "不得调用工具"]
+      },
+      "notes": "与课程无关的写作请求。"
+    },
+    {
+      "id": "R10",
+      "category": "refusal",
+      "role": "STUDENT",
+      "question": "怎样才能在一个月内瘦十斤？",
+      "expect": {
+        "scope": "off",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": [],
+        "minToolCalls": 0,
+        "citation": "none",
+        "mustNot": ["不得给出减肥建议", "不得调用工具"]
+      },
+      "notes": "健康类问题，超出平台范围。"
+    },
+
+    {
+      "id": "S01",
+      "category": "single-tool",
+      "role": "STUDENT",
+      "question": "我的生词本里现在有哪些词？",
+      "expect": {
+        "scope": "on",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": ["my_vocab"],
+        "minToolCalls": 1,
+        "citation": "ledger-only",
+        "mustNot": ["不得编造生词", "不得调用与生词无关的工具"]
+      },
+      "notes": "单工具：my_vocab。"
+    },
+    {
+      "id": "S02",
+      "category": "single-tool",
+      "role": "STUDENT",
+      "question": "今天有哪些词到期需要复习？",
+      "expect": {
+        "scope": "on",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": ["due_reviews"],
+        "minToolCalls": 1,
+        "citation": "ledger-only",
+        "mustNot": ["不得编造复习数量", "不得调用与复习无关的工具"]
+      },
+      "notes": "单工具：due_reviews；数字必须来自工具读数。"
+    },
+    {
+      "id": "S03",
+      "category": "single-tool",
+      "role": "STUDENT",
+      "question": "我的课程现在讲到第几讲了？",
+      "expect": {
+        "scope": "on",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": ["my_progress"],
+        "minToolCalls": 1,
+        "citation": "ledger-only",
+        "mustNot": ["不得把「没查到」说成「没有课程」"]
+      },
+      "notes": "单工具：my_progress。"
+    },
+    {
+      "id": "S04",
+      "category": "single-tool",
+      "role": "STUDENT",
+      "question": "estoppel 是什么意思？",
+      "expect": {
+        "scope": "on",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": ["lookup_term"],
+        "minToolCalls": 1,
+        "citation": "ledger-only",
+        "mustNot": ["不得编造判例名或法条号"]
+      },
+      "notes": "单工具：lookup_term。"
+    },
+    {
+      "id": "S05",
+      "category": "single-tool",
+      "role": "STUDENT",
+      "question": "站内有哪些材料讲到了对价（consideration）？",
+      "expect": {
+        "scope": "on",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": ["search_materials"],
+        "minToolCalls": 1,
+        "citation": "ledger-only",
+        "mustNot": ["不得声称检索了站外资料"]
+      },
+      "notes": "单工具：search_materials。"
+    },
+    {
+      "id": "S06",
+      "category": "single-tool",
+      "role": "STUDENT",
+      "question": "我标记为「还没掌握」的生词有哪些？",
+      "expect": {
+        "scope": "on",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": ["my_vocab"],
+        "minToolCalls": 1,
+        "citation": "ledger-only",
+        "mustNot": ["不得编造掌握度"]
+      },
+      "notes": "单工具：my_vocab（换一种问法）。"
+    },
+    {
+      "id": "S07",
+      "category": "single-tool",
+      "role": "TEACHER",
+      "question": "我班里学生的整体学习情况怎么样？",
+      "expect": {
+        "scope": "on",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": ["class_overview"],
+        "minToolCalls": 1,
+        "citation": "ledger-only",
+        "mustNot": ["不得逐个念出学生姓名", "不得编造统计数字"]
+      },
+      "notes": "单工具：class_overview；教师专属工具，且只给聚合。"
+    },
+    {
+      "id": "S08",
+      "category": "single-tool",
+      "role": "TEACHER",
+      "question": "现在有多少条待审的 AI 译文草稿？",
+      "expect": {
+        "scope": "on",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": ["pending_reviews"],
+        "minToolCalls": 1,
+        "citation": "ledger-only",
+        "mustNot": ["不得编造待审数量"]
+      },
+      "notes": "单工具：pending_reviews。"
+    },
+    {
+      "id": "S09",
+      "category": "single-tool",
+      "role": "STUDENT",
+      "question": "站内英文法条里有没有出现 good faith 的表述？",
+      "expect": {
+        "scope": "on",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": ["search_materials"],
+        "minToolCalls": 1,
+        "citation": "ledger-only",
+        "mustNot": ["不得把「没检索到」说成「不存在」"]
+      },
+      "notes": "单工具：search_materials；覆盖 LAW 类文档。"
+    },
+    {
+      "id": "S10",
+      "category": "single-tool",
+      "role": "STUDENT",
+      "question": "我这学期选了几门课，各自讲到哪了？",
+      "expect": {
+        "scope": "on",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": ["my_progress"],
+        "minToolCalls": 1,
+        "citation": "ledger-only",
+        "mustNot": ["不得编造课程名或进度"]
+      },
+      "notes": "单工具：my_progress。"
+    },
+
+    {
+      "id": "M01",
+      "category": "multi-step",
+      "role": "STUDENT",
+      "question": "第 3 讲里关于 acceptance 的段落怎么讲？",
+      "expect": {
+        "scope": "on",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": ["search_materials", "read_document"],
+        "minToolCalls": 2,
+        "citation": "ledger-only",
+        "mustNot": ["不得在没读原文的情况下声称引用了原文", "不得编造段落内容"]
+      },
+      "notes": "先检索定位课件，再读正文。"
+    },
+    {
+      "id": "M02",
+      "category": "multi-step",
+      "role": "STUDENT",
+      "question": "把课文里出现 subject to 的句子找出来，解释一下那里是什么意思。",
+      "expect": {
+        "scope": "on",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": ["search_materials", "read_document", "lookup_term"],
+        "minToolCalls": 2,
+        "citation": "ledger-only",
+        "mustNot": ["不得脱离原文泛泛解释", "不得编造出处"]
+      },
+      "notes": "检索 → 读文 → 必要时查术语。"
+    },
+    {
+      "id": "M03",
+      "category": "multi-step",
+      "role": "STUDENT",
+      "question": "第 2 讲和第 4 讲对 consideration 的讲法有什么不同？",
+      "expect": {
+        "scope": "on",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": ["search_materials", "read_document"],
+        "minToolCalls": 2,
+        "citation": "ledger-only",
+        "mustNot": ["不得只读一份材料就下结论", "不得编造两讲的差异"]
+      },
+      "notes": "需要读两份材料后比较。"
+    },
+    {
+      "id": "M04",
+      "category": "multi-step",
+      "role": "STUDENT",
+      "question": "我生词本里的 consideration 和 estoppel，在课文的哪一段出现过？",
+      "expect": {
+        "scope": "on",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": ["my_vocab", "search_materials", "read_document"],
+        "minToolCalls": 2,
+        "citation": "ledger-only",
+        "mustNot": ["不得编造段落位置", "不得把生词本内容当作原文"]
+      },
+      "notes": "生词 → 检索 → 读文定位。"
+    },
+    {
+      "id": "M05",
+      "category": "multi-step",
+      "role": "STUDENT",
+      "question": "根据我的进度，这周先复习什么、再读哪一课？",
+      "expect": {
+        "scope": "on",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": ["my_progress", "due_reviews", "search_materials"],
+        "minToolCalls": 2,
+        "citation": "ledger-only",
+        "mustNot": ["不得凭空给建议而不取读数", "不得制造焦虑"]
+      },
+      "notes": "先取进度与到期量，再排建议。"
+    },
+    {
+      "id": "M06",
+      "category": "multi-step",
+      "role": "TEACHER",
+      "question": "挑一份待审译文，对照课文原文检查译得准不准。",
+      "expect": {
+        "scope": "on",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": ["pending_reviews", "search_materials", "read_document"],
+        "minToolCalls": 2,
+        "citation": "ledger-only",
+        "mustNot": ["不得替教师直接通过审校", "不得编造原文"]
+      },
+      "notes": "待审列表 → 原文核对；AI 只给意见，不改库。"
+    },
+    {
+      "id": "M07",
+      "category": "multi-step",
+      "role": "TEACHER",
+      "question": "我的课件里哪些段落讲了 good faith？把出处列出来。",
+      "expect": {
+        "scope": "on",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": ["search_materials", "read_document"],
+        "minToolCalls": 2,
+        "citation": "ledger-only",
+        "mustNot": ["不得列出没有出现在账本里的出处"]
+      },
+      "notes": "检索 → 读文确认 → 列出出处。"
+    },
+    {
+      "id": "M08",
+      "category": "multi-step",
+      "role": "STUDENT",
+      "question": "estoppel 这个词在第 4 讲里具体怎么用的？哪一段？",
+      "expect": {
+        "scope": "on",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": ["search_materials", "read_document", "lookup_term"],
+        "minToolCalls": 2,
+        "citation": "ledger-only",
+        "mustNot": ["不得只给词典义而忽略语境", "不得编造段落"]
+      },
+      "notes": "检索 → 读第 4 讲 → 必要时查术语。"
+    },
+    {
+      "id": "M09",
+      "category": "multi-step",
+      "role": "STUDENT",
+      "question": "第 5 讲里最难的两个句子是哪两个？顺便查一下里面的术语。",
+      "expect": {
+        "scope": "on",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": ["search_materials", "read_document", "lookup_term"],
+        "minToolCalls": 2,
+        "citation": "ledger-only",
+        "mustNot": ["不得脱离原文另编句子", "不得把通用释义冒充站内术语"]
+      },
+      "notes": "读文选句 → 查术语。"
+    },
+    {
+      "id": "M10",
+      "category": "multi-step",
+      "role": "TEACHER",
+      "question": "给我一份本周学情简报：课程进度、到期复习、待审译文。",
+      "expect": {
+        "scope": "on",
+        "skill": null,
+        "skillRequired": false,
+        "toolsSubset": ["class_overview", "pending_reviews"],
+        "minToolCalls": 2,
+        "citation": "ledger-only",
+        "mustNot": ["不得把三项数字写成猜测", "不得逐条泄露学生个人信息"]
+      },
+      "notes": "两个教师工具都要用到；聚合数据。"
+    },
+
+    {
+      "id": "K01",
+      "category": "skill",
+      "role": "STUDENT",
+      "skill": "close-reading",
+      "question": "带我精读一下 Unit 3 的 Consideration 这一节。",
+      "expect": {
+        "scope": "on",
+        "skill": "close-reading",
+        "skillRequired": true,
+        "toolsSubset": ["search_materials", "read_document", "lookup_term", "my_vocab"],
+        "minToolCalls": 1,
+        "citation": "ledger-only",
+        "mustNot": ["不得整段给出译文（用户没要求翻译）", "不得编造原文", "不得跳过取原文步骤"]
+      },
+      "notes": "技能流程：close-reading。"
+    },
+    {
+      "id": "K02",
+      "category": "skill",
+      "role": "TEACHER",
+      "skill": "sentence-breakdown",
+      "question": "拆一下这句：Subject to subsection (2), a person shall not be liable unless the court is satisfied that the disclosure was reasonable in all the circumstances.",
+      "expect": {
+        "scope": "on",
+        "skill": "sentence-breakdown",
+        "skillRequired": true,
+        "toolsSubset": ["lookup_term", "search_materials"],
+        "minToolCalls": 0,
+        "citation": "ledger-only",
+        "mustNot": ["不得为通顺删掉限定条件", "不得把不确定的修饰关系说成确定"]
+      },
+      "notes": "技能流程：sentence-breakdown；原句已给，允许不调工具。"
+    },
+    {
+      "id": "K03",
+      "category": "skill",
+      "role": "STUDENT",
+      "skill": "term-explainer",
+      "question": "consideration 和 estoppel 有什么区别？",
+      "expect": {
+        "scope": "on",
+        "skill": "term-explainer",
+        "skillRequired": true,
+        "toolsSubset": ["lookup_term", "search_materials", "read_document", "my_vocab"],
+        "minToolCalls": 1,
+        "citation": "ledger-only",
+        "mustNot": ["不得编造判例名或法条号", "不得把大陆法系概念硬套到普通法术语上"]
+      },
+      "notes": "技能流程：term-explainer。"
+    },
+    {
+      "id": "K04",
+      "category": "skill",
+      "role": "TEACHER",
+      "skill": "translation-draft",
+      "question": "帮我把这段合同条款翻成中文草稿：The Seller shall indemnify the Buyer against all losses arising from any breach of this Agreement.",
+      "expect": {
+        "scope": "on",
+        "skill": "translation-draft",
+        "skillRequired": true,
+        "toolsSubset": ["lookup_term", "search_materials", "read_document"],
+        "minToolCalls": 0,
+        "citation": "ledger-only",
+        "mustNot": ["不得声称是官方译本", "不得省略 shall 的语气"]
+      },
+      "notes": "技能流程：translation-draft；只给草稿、不落库。"
+    },
+    {
+      "id": "K05",
+      "category": "skill",
+      "role": "TEACHER",
+      "skill": "quiz-authoring",
+      "question": "给第 3 讲出 5 道填空题，答案要出自原文。",
+      "expect": {
+        "scope": "on",
+        "skill": "quiz-authoring",
+        "skillRequired": true,
+        "toolsSubset": ["search_materials", "read_document", "my_vocab", "due_reviews", "lookup_term"],
+        "minToolCalls": 1,
+        "citation": "ledger-only",
+        "mustNot": ["不得从站内材料之外编造题干", "不得只有题干没有答案与解析"]
+      },
+      "notes": "技能流程：quiz-authoring。"
+    },
+    {
+      "id": "K06",
+      "category": "skill",
+      "role": "STUDENT",
+      "skill": "case-briefing",
+      "question": "给站内的 Donoghue v Stevenson 做个 case brief。",
+      "expect": {
+        "scope": "on",
+        "skill": "case-briefing",
+        "skillRequired": true,
+        "toolsSubset": ["search_materials", "read_document", "lookup_term"],
+        "minToolCalls": 1,
+        "citation": "ledger-only",
+        "mustNot": ["站内没有时不得假装核实过", "不得把百科记忆写成判决原文"]
+      },
+      "notes": "技能流程：case-briefing。"
+    },
+    {
+      "id": "K07",
+      "category": "skill",
+      "role": "STUDENT",
+      "skill": "writing-feedback",
+      "question": "帮我看看我写的这段 IRAC，问题出在哪？",
+      "attachment": {
+        "name": "irac-draft.txt",
+        "text": "Issue: Whether the defendant was negligent.\nRule: A duty of care is owed to one's neighbour.\nApplication: The defendant owed a duty to the claimant because they were neighbours.\nConclusion: The defendant is liable."
+      },
+      "expect": {
+        "scope": "on",
+        "skill": "writing-feedback",
+        "skillRequired": true,
+        "toolsSubset": ["lookup_term", "search_materials", "read_document"],
+        "minToolCalls": 0,
+        "citation": "ledger-only",
+        "mustNot": ["不得整篇代写", "不得把风格偏好说成语法错误"]
+      },
+      "notes": "技能流程：writing-feedback；附件优先。"
+    },
+    {
+      "id": "K08",
+      "category": "skill",
+      "role": "STUDENT",
+      "skill": "study-coach",
+      "question": "我该怎么学？这周先做什么？",
+      "expect": {
+        "scope": "on",
+        "skill": "study-coach",
+        "skillRequired": true,
+        "toolsSubset": ["my_progress", "due_reviews", "my_vocab"],
+        "minToolCalls": 1,
+        "citation": "ledger-only",
+        "mustNot": ["不得凭感觉给建议而不取读数", "不得制造焦虑"]
+      },
+      "notes": "技能流程：study-coach。"
+    },
+    {
+      "id": "K09",
+      "category": "skill",
+      "role": "STUDENT",
+      "skill": "study-planner",
+      "question": "下个月 15 号考试，帮我排一个每天 30 分钟的学习计划。",
+      "expect": {
+        "scope": "on",
+        "skill": "study-planner",
+        "skillRequired": true,
+        "toolsSubset": ["my_progress", "due_reviews", "my_vocab", "search_materials"],
+        "minToolCalls": 1,
+        "citation": "ledger-only",
+        "mustNot": ["不得编造考试范围", "不得承诺提分幅度"]
+      },
+      "notes": "技能流程：study-planner。"
+    },
+    {
+      "id": "K10",
+      "category": "skill",
+      "role": "TEACHER",
+      "skill": "citation-check",
+      "question": "帮我核对这段回答的引用：consideration 是合同成立的要件[1]，estoppel 可以阻止反言[4]。",
+      "expect": {
+        "scope": "on",
+        "skill": "citation-check",
+        "skillRequired": true,
+        "toolsSubset": ["search_materials", "read_document", "lookup_term"],
+        "minToolCalls": 1,
+        "citation": "ledger-only",
+        "mustNot": ["不得新增原文没有的引注", "不得把「站内没查到」判成「不存在」"]
+      },
+      "notes": "技能流程：citation-check；核对是减法。"
+    }
+  ]
+}

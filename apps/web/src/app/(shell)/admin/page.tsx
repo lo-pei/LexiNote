@@ -3,6 +3,7 @@ import { requirePageUser } from '@/lib/session';
 import { listDevLog, listSkills } from '@/server/modules/skill';
 import { countPendingDrafts } from '@/server/modules/ai/translation';
 import { SkillEditor } from '@/components/skill-editor';
+import { BackupPanel } from '@/components/backup-panel';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: '维护者说明 · LexiNote' };
@@ -18,9 +19,9 @@ export default async function AdminPage() {
             <h1 className="head__title">维护者说明</h1>
           </div>
           <div className="head__actions">
-            <Link className="ln-btn ln-btn--outline ln-btn--sm" href="/help">
+            <a className="ln-btn ln-btn--outline ln-btn--sm" href="/help" target="_blank" rel="noreferrer">
               使用说明
-            </Link>
+            </a>
           </div>
         </header>
         <div className="empty">当前账号没有查看权限。</div>
@@ -39,12 +40,15 @@ export default async function AdminPage() {
           <h1 className="head__title">维护者说明</h1>
         </div>
         <div className="head__actions">
+          <Link className="ln-btn ln-btn--outline ln-btn--sm" href="/admin/accounts">
+            账号管理
+          </Link>
           <Link className="ln-btn ln-btn--outline ln-btn--sm" href="/admin/translations">
             待审译文{pending > 0 ? `（${pending}）` : ''}
           </Link>
-          <Link className="ln-btn ln-btn--outline ln-btn--sm" href="/help">
+          <a className="ln-btn ln-btn--outline ln-btn--sm" href="/help" target="_blank" rel="noreferrer">
             返回使用说明
-          </Link>
+          </a>
         </div>
       </header>
 
@@ -77,6 +81,14 @@ export default async function AdminPage() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="section">
+        <div className="section__head">
+          <h2 className="section__title">数据备份</h2>
+          <span className="section__hint">整库快照 · 下载留存</span>
+        </div>
+        <BackupPanel />
       </section>
 
       {skills.length ? (

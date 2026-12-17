@@ -303,12 +303,19 @@ let indexChecked = false;
  * 索引为空时懒建一次。
  * 源码包不含 data/，新库靠 db:seed 建；若不加这一步，搜索会一直是空的，
  * 看起来像功能坏了。只在「文档有索无」时补，不做一致性修复（那交给 CLI）。
+ *
+ * 顺手清掉孤儿索引行：doc_id 在 documents 里找不到对应记录的行不会参与检索
+ * （ftsSearch 走 JOIN），但会让维护页的「已索引 N 份 / 共 M 份」出现 N > M 的怪象。
  */
 function ensureIndexed(): void {
   if (indexChecked) return;
   indexChecked = true;
   try {
     const db = getDb();
+    db.run(
+      `DELETE FROM doc_fts
+        WHERE doc_id NOT IN (SELECT id FROM documents WHERE deleted_at IS NULL)`,
+    );
     const indexed = db.get<{ c: number }>(`SELECT count(*) AS c FROM doc_fts`)?.c ?? 0;
     if (indexed > 0) return;
     const total = db.get<{ c: number }>(`SELECT count(*) AS c FROM documents WHERE deleted_at IS NULL`)?.c ?? 0;
@@ -350,10 +357,19 @@ export function indexDocument(docId: string): void {
   }
 }
 
+/**
+ * 清理一条文档的索引。
+ *
+ * 不能只按 rowid 删：硬删除的文档在 documents 里已经查不到 rowid，
+ * 那时 rowidOf 返回 undefined，索引行就永远留了下来（实测出现过 223 条索引对 222 篇文档）。
+ * 所以先用 doc_id 兜底删一遍——FTS 表里存了 doc_id 列，按它定位别人的行不会误伤。
+ */
 export function dropDocument(docId: string): void {
   try {
+    const db = getDb();
     const rid = rowidOf(docId);
-    if (rid !== undefined) getDb().run(`DELETE FROM doc_fts WHERE rowid = ?`, rid);
+    if (rid !== undefined) db.run(`DELETE FROM doc_fts WHERE rowid = ?`, rid);
+    db.run(`DELETE FROM doc_fts WHERE doc_id = ?`, docId);
   } catch (cause) {
     console.warn('[search] 索引清理失败', docId, cause);
   }

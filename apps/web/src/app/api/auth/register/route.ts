@@ -11,6 +11,10 @@ const schema = z.object({
   password: z.string().min(8, '密码至少 8 位。').max(64, '密码不要超过 64 位。'),
   classCode: z.string().trim().max(12).optional().nullable(),
   inviteToken: z.string().trim().max(80).optional().nullable(),
+  // 显式同意隐私政策与使用条款：注册界面必须勾选，服务端同样拒收未同意的请求
+  agreeTerms: z.literal(true, {
+    errorMap: () => ({ message: '请先阅读并同意《隐私政策》与《使用条款》。' }),
+  }),
 });
 
 export async function POST(request: Request) {

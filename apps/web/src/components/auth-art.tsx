@@ -4,30 +4,22 @@ import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 /**
- * 登录 / 注册页共用的左侧画面：四组照片 + 四句关于「词语与法律」的引文，逐页轮播。
+ * 登录 / 注册页共用的左侧画面：四张新闻照片 + 四句关于「词语与法律」的引文，逐页轮播。
  *
- * 设计取舍：
- * 1) 每句引文配一张新闻摄影，文字的落点由照片本身的明暗决定——四张图各自
- *    给了不同的 align / 遮罩方向，不套同一个模板，避免压在人脸和主体上。
- * 2) 每 3 秒自动前进一页，鼠标移入或聚焦即暂停；页码点与键盘左右键都能手动翻页。
- *    不放左右箭头按钮，底部只留圆点，画面更干净。
- * 3) 窄屏（≤860px）画面整体隐藏，表单自己撑满，这几张图不进首屏下载。
+ * 视觉已整体转为白色调（2026-12）：左栏不再是深色满版底图，
+ * 而是「白纸上的印张」——照片按自身比例挂在留白里，引文用墨色排在下方。
+ *
+ * 为什么不用 cover 铺满：四张图比例差得很远（1.91 / 1.50 / 0.79 / 0.80），
+ * 统一裁成竖版会把杂志封面那页的刊头与标题切掉。改为**按原比例完整呈现**，
+ * 每张图的 aspect-ratio 由上一点给出，尺寸由 max-width / max-height 双向约束。
  */
 interface Slide {
-  /** 图片文件（4:5，已按主体裁切） */
+  /** 图片文件 */
   photo: string;
   /** 引文正文 */
   quote: string;
-  /** 出处 */
+  /** 署名 */
   by: string;
-  /** 原文（西文作者给英文，中文作者留空） */
-  original?: string;
-  /** 文字块垂直位置 */
-  align: 'top' | 'bottom';
-  /** 暗角方向：决定遮罩从哪一侧压下来 */
-  veil: 'top' | 'bottom' | 'left' | 'right';
-  /** 图片焦点，窄屏裁切时保住主体 */
-  focus?: string;
 }
 
 const SLIDES: Slide[] = [
@@ -35,44 +27,46 @@ const SLIDES: Slide[] = [
     photo: '/photos/gate-01.jpg',
     quote: '语言的界限意味着世界的界限。',
     by: '维特根斯坦',
-    original: 'Die Grenzen meiner Sprache bedeuten die Grenzen meiner Welt.',
-    // 黑白群像，人脸集中在中下部：文字压顶部，遮罩自上而下
-    align: 'top',
-    veil: 'top',
-    focus: '50% 42%',
   },
   {
     photo: '/photos/gate-02.jpg',
     quote: '词语终究是符号，符号的意义随接受者心智中的知识与经验而变化。',
     by: '卡多佐',
-    original: 'Words are symbols, and their meaning varies with the knowledge and experience of the mind that receives them.',
-    // 法庭内景，被告偏左、法官在右：文字压左下，遮罩自左自下
-    align: 'bottom',
-    veil: 'left',
-    focus: '46% 40%',
   },
   {
     photo: '/photos/gate-03.jpg',
     quote: '一个词并非水晶，透明且一成不变；它是活生生思想的外皮，其色彩与内容会随使用时的情境与时间而发生巨大变化。',
     by: '霍姆斯',
-    original: 'A word is not a crystal, transparent and unchanged; it is the skin of a living thought.',
-    // 大幅暗部在左下与顶部：文字压左下角，遮罩自左
-    align: 'bottom',
-    veil: 'left',
-    focus: '52% 45%',
   },
   {
     photo: '/photos/gate-04.jpg',
     quote: '法律之明了，不尽在其条文之详尽，乃在其用意之明显，而民得其喻也。',
     by: '霍布斯',
-    // 人群上部为亮天光，下部为深色衣影：文字压底部，遮罩自下
-    align: 'bottom',
-    veil: 'bottom',
-    focus: '48% 40%',
   },
 ];
 
 const INTERVAL = 3000;
+
+/**
+ * 登录 / 注册页的品牌标识，排在右侧白区的表单上方。
+ *
+ * 原先压在左侧照片上，无论用白字、深字还是垫一块白衬都不成立：
+ * 四张新闻图明暗差得远，同一种处理在亮处和暗处必有一边读不清，
+ * 垫底衬又像贴上去的卡片。挪到白区之后照片保持纯粹，标识也不必再「打补丁」。
+ */
+export function GateBrand() {
+  return (
+    <Link href="/login" className="gate__brand">
+      <span className="gate__brand-mark" aria-hidden="true">
+        L
+      </span>
+      <span>
+        <span className="gate__brand-name">LexiNote</span>
+        <span className="gate__brand-sub">法律英语精读</span>
+      </span>
+    </Link>
+  );
+}
 
 export function AuthArt({ footer = 'LAW 2103 · 2026 秋季学期' }: { footer?: string }) {
   const [index, setIndex] = useState(0);
@@ -85,9 +79,15 @@ export function AuthArt({ footer = 'LAW 2103 · 2026 秋季学期' }: { footer?:
     [total],
   );
 
-  // 每 3 秒自动前进；鼠标移入、聚焦或切到后台即停
+  // 每 3 秒自动前进；鼠标移入、聚焦或切到后台即停。
+  // 系统里开了「减少动态效果」就不再自动翻页：CSS 的 prefers-reduced-motion
+  // 只管得到 transition / animation，管不到 setInterval；
+  // 不加这一句，前庭敏感的用户仍然每三秒被换一屏图。
+  // 圆点与左右键手动翻页保留 —— 那是用户主动发起的。
   useEffect(() => {
     if (paused) return;
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (media.matches) return;
     const id = window.setInterval(() => setIndex((current) => (current + 1) % total), INTERVAL);
     return () => window.clearInterval(id);
   }, [paused, total]);
@@ -115,45 +115,34 @@ export function AuthArt({ footer = 'LAW 2103 · 2026 秋季学期' }: { footer?:
       aria-roledescription="轮播"
       aria-label="关于词语与法律的四则引文"
     >
-      {/* 底图：四张常驻图层叠放，靠 opacity 交叉淡入，避免切图闪白 */}
+      {/* 品牌不放在照片上：四张新闻图明暗各异，白字压亮处、深字压暗处都会翻车，
+          垫一块白衬又像贴上去的卡片。移到右侧白区（见 <GateBrand />）后，
+          左栏就纯粹是一张照片，不再需要在图上挤任何东西。 */}
+
+      {/* 满版底图：四张常驻图层叠放，靠 opacity 交叉淡入，避免切图闪白。
+          图片按 cover 铺满整块左栏，上面再垫一层白纱，
+          让深色文字在白纸上读得清，同时整页仍是白色调。 */}
       <div className="gate__art-media" aria-hidden="true">
         {SLIDES.map((slide, i) => (
           <div
             key={slide.photo}
             className="gate__art-photo"
             data-on={i === index ? 'true' : 'false'}
-            style={{
-              backgroundImage: `url("${slide.photo}")`,
-              backgroundPosition: slide.focus ?? '50% 50%',
-            }}
-          />
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={slide.photo} alt="" loading={i === 0 ? 'eager' : 'lazy'} />
+          </div>
         ))}
-        <div className="gate__art-veil" data-veil={SLIDES[index]!.veil} />
-        <div className="gate__art-grain" />
+        <div className="gate__art-veil" />
       </div>
 
-      <Link href="/login" className="rail__brand gate__art-brand">
-        <span className="rail__mark" aria-hidden="true">
-          L
-        </span>
-        <span>
-          <span className="rail__name" style={{ color: 'var(--color-paper)' }}>
-            LexiNote
-          </span>
-          <span className="rail__sub" style={{ color: 'color-mix(in oklab, var(--color-paper) 60%, transparent)' }}>
-            法律英语精读
-          </span>
-        </span>
-      </Link>
-
-      <div className="gate__art-stage" data-align={SLIDES[index]!.align}>
+      <div className="gate__art-stage">
         <div className="gate__art-slide" key={index}>
           <p className="gate__quote">{SLIDES[index]!.quote}</p>
+          {/* 只署名，不附原文：这段是视觉引文不是文献引用，
+              中英对照会把视线从照片和引文本身拉走。 */}
           <p className="gate__cite">
             <span className="gate__cite-by">{SLIDES[index]!.by}</span>
-            {SLIDES[index]!.original ? (
-              <span className="gate__cite-orig">{SLIDES[index]!.original}</span>
-            ) : null}
           </p>
         </div>
       </div>

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import type { SessionUser } from '@ln/types';
 import { api, errorMessage } from '@/lib/client';
 
 const LAST_ACCOUNT_KEY = 'ln:lastAccount';
@@ -38,12 +39,13 @@ export function LoginForm({ next, presetAccount }: { next: string | null; preset
     setBusy(true);
     setError(null);
     try {
-      await api('/api/auth/login', {
+      const user = await api<SessionUser>('/api/auth/login', {
         method: 'POST',
         body: JSON.stringify({ account: accountNo.trim(), password: pass, remember }),
       });
       window.localStorage.setItem(LAST_ACCOUNT_KEY, accountNo.trim());
-      router.replace(next ?? '/');
+      // 临时口令（教师重置后）先落到首页并直接打开设置的「账号」一节改密码
+      router.replace(user.mustChangePassword ? '/?settings=pref-account' : (next ?? '/'));
       router.refresh();
     } catch (cause) {
       setError(errorMessage(cause));

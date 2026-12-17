@@ -6,7 +6,7 @@
  * 只有固定七类，读 content/legal-library.ts 即可，见 modules/laws.ts 的说明。
  *
  * 运行：npx tsx tooling/scripts/import-laws.mts
- *      npx tsx tooling/scripts/import-laws.mts "D:/A项目/npc-laws-en" --no-terms
+ *      npx tsx tooling/scripts/import-laws.mts "sources/npc-laws-en" --no-terms
  *      npx tsx tooling/scripts/import-laws.mts --only 02
  *
  * 正文来自全国人大官网英文版（Translation for Reference Only），已公开可访问；
@@ -16,6 +16,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import type { TiptapDoc, TiptapNode } from '@ln/types';
 import { countWords, textOf } from '@ln/utils';
@@ -23,7 +24,8 @@ import { Db, DB_PATH } from '../../apps/web/src/server/db';
 import { doc, h, p } from '../content/builder';
 import { annotateTerms, buildTermMatcher } from './import-textbook.mts';
 
-const DEFAULT_DIR = 'D:/A项目/npc-laws-en';
+/** 归档目录相对仓库根解析，换机器只要保持 `sources/npc-laws-en` 这个位置即可 */
+const DEFAULT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../sources/npc-laws-en');
 
 /* ── 标题清洗 ───────────────────────────────────────────── */
 

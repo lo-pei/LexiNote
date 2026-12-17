@@ -4,3 +4,6 @@ export * from './text';
 export * from './doc';
 export * from './markdown';
 export * from './sm2';
+export * from './citation';
+export * from './chat-query';
+export * from './chat-needs';

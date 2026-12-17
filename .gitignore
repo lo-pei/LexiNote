@@ -2,8 +2,15 @@
 node_modules/
 apps/web/.next*
 out/
-dist/
 *.tsbuildinfo
+
+# ── 桌面安装包（只在本机生成，不入库）────────────────────────
+# build/desktop 约 95 MB（含 72 MB 数据库），dist/ 里是 win-unpacked 与
+# LexiNote-x.y.z-setup.exe 成品（约 150 MB），两者都是可复现的派生物：
+# `npm run desktop:dist` 一条命令重出。
+build/
+dist/
+release/
 
 # ── 本机数据（不进仓库）────────────────────────────────────
 # data/ 里有数据库、本校课表、术语表导出与日志：含教师姓名、教室、
@@ -17,6 +24,12 @@ data/
 # 其中的 LexiNote-源代码.zip 是本仓库自身的快照，入库即冗余且立刻过期。
 # 需要推某一份 PDF 时用 `git add -f 提交包/xxx.pdf` 单独加。
 提交包/
+
+# ── 素材归档（不进仓库）──────────────────────────────────────
+# sources/ 放外部抓取来的原始语料，目前只有 npc-laws-en（全国人大英文
+# 法律库归档，24 MB，含两份官网 PDF）。仓库只留可复现的解析脚本，
+# 语料留在本机；换机器需自备并放回 sources/npc-laws-en。
+sources/
 
 # ── 环境变量 ────────────────────────────────────────────────
 .env

@@ -14,7 +14,6 @@ export interface LegalSection {
  * 目录由同一份 sections 派生，标题改了目录不会漏。
  */
 export function LegalDoc({
-  kicker,
   title,
   meta,
   summary,
@@ -22,7 +21,6 @@ export function LegalDoc({
   end,
   titleAs: TitleTag = 'h1',
 }: {
-  kicker: string;
   title: string;
   meta: string;
   summary: ReactNode;
@@ -33,7 +31,9 @@ export function LegalDoc({
 }) {
   return (
     <article className="legal">
-      <p className="legal__kicker">{kicker}</p>
+      {/* 原先标题上方还有一行「隐私政策 · Privacy Policy」的小标（kicker）。
+          它把标题重复一遍、中间还夹一个中点，读者要多读一行才知道自己在哪页；
+          法律文本靠 h1 定位就够了，这行已删。 */}
       <TitleTag className="legal__title">{title}</TitleTag>
       <p className="legal__meta">{meta}</p>
 

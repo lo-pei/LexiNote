@@ -25,11 +25,14 @@ export interface ShelfGroup {
 const digitsOf = (value: string): string => value.replace(/[^0-9xX]/g, '').toLowerCase();
 
 /**
- * 推荐阅读：书单式列表，不用卡片。
+ * 推荐阅读：书目式列表。
  *
- * 卡片把每本书压成等高的方块，说明文字只能截断成三四行，长书名还会挤成两行；
- * 书目本身是「按用途找一本」的场景，行式列表更能一眼扫过作者、版次与 ISBN，
- * 说明也能完整铺开。分组标题之间用细线分隔，不再有边框与投影。
+ * 这里只回答「有哪些书、谁写的、哪一版」。内容简介与分组说明都不写：
+ * 简介把每行撑成三四行，十本书要滚两屏才看得完，真正选书时看的是书名与版次；
+ * 分组名本身（精读教材／翻译与写作／听说训练／应试真题／工具书）已经说明用途。
+ *
+ * 目录做成一行横排的分组链接，而不是原先悬停才显形的圆点：
+ * 圆点要先猜、再悬停，等于把目录藏起来了。
  */
 export function ReadingShelf({
   books,
@@ -67,35 +70,54 @@ export function ReadingShelf({
 
   return (
     <section className={`shelf${variant === 'page' ? ' shelf--page' : ''}`} aria-label="推荐阅读">
-      <div className="shelf__head">
-        {/* 独立成页时页面没有别的标题，这里就用 h1，读屏不会缺一级标题 */}
-        {variant === 'page' ? (
-          <h1 className="shelf__title">推荐阅读</h1>
-        ) : (
+      {/* 独立成页时标题与总数由页面头（.head）负责，这里不再重复一遍 */}
+      {variant === 'page' ? null : (
+        <div className="shelf__head">
           <h2 className="shelf__title">推荐阅读</h2>
-        )}
-        <span className="shelf__count">
-          {raw ? `${list.length} / ${books.length} 种` : `${books.length} 种`}
-        </span>
+          <span className="shelf__count">
+            {raw ? `${list.length} / ${books.length} 种` : `${books.length} 种`}
+          </span>
+        </div>
+      )}
+
+      <div className="shelf__top">
+        <div className="shelf__search">
+          <input
+            className="ln-input shelf__input"
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="书名 / 作者 / 出版社 / ISBN（可省连字符）"
+            aria-label="按书名、作者、出版社或 ISBN 检索推荐读物"
+            spellCheck={false}
+          />
+          {query ? (
+            <button type="button" className="shelf__clear" onClick={() => setQuery('')} aria-label="清除检索">
+              ×
+            </button>
+          ) : null}
+        </div>
+
+        {/* 目录：五组一览，点一下跳到该组。分组名本身就是内容，不再是圆点提示 */}
+        <nav className="shelf__toc" aria-label="书单目录">
+          {groups.map((group) => {
+            const total = books.filter((book) => book.group === group.key).length;
+            return (
+              <a key={group.key} href={`#rg-${group.key}`} className="shelf__toclink">
+                {group.title}
+                <span className="shelf__toccount">{total}</span>
+              </a>
+            );
+          })}
+        </nav>
       </div>
 
-      <div className="shelf__search">
-        <input
-          className="ln-input shelf__input"
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="书名 / 作者 / 出版社 / ISBN"
-          aria-label="按书名、作者、出版社或 ISBN 检索推荐读物"
-          spellCheck={false}
-        />
-        {query ? (
-          <button type="button" className="shelf__clear" onClick={() => setQuery('')} aria-label="清除检索">
-            ×
-          </button>
-        ) : null}
-      </div>
-      <p className="shelf__hint">ISBN 可省略连字符，直接输 9787301272695 也能查到。</p>
+      {/* 页头只报总数；正在检索时把命中数放在书单上方，改一个字都能看到变化 */}
+      {raw ? (
+        <p className="shelf__filtered" role="status">
+          筛选出 {list.length} / {books.length} 种
+        </p>
+      ) : null}
 
       {sections.length ? (
         sections.map((group) => (
@@ -105,7 +127,6 @@ export function ReadingShelf({
                 {group.title}
               </h2>
               <span className="shelf__groupcount">{group.items.length} 种</span>
-              <p className="shelf__grouplead">{group.lead}</p>
             </div>
 
             <ol className="shelf__list">
@@ -118,21 +139,15 @@ export function ReadingShelf({
                     </span>
                     <div className="shelf__main">
                       <h3 className="shelf__name">{book.title}</h3>
-                      <p className="shelf__meta">
-                        {book.author} · {book.publisher} · {book.year}
+                      {/* 作者·出版社·年份改用间距分列，不再用中点串起来：
+                          中点把三项糊成一句，读者得逐字断开才找得到作者。 */}
+                      <p className="shelf__meta meta-set">
+                        <span>{book.author}</span>
+                        <span>{book.publisher}</span>
+                        <span>{book.year}</span>
                       </p>
-                      <p className="shelf__note">{book.note}</p>
                     </div>
-                    <div className="shelf__side">
-                      <span className="shelf__isbn">ISBN {book.isbn}</span>
-                      <span className="shelf__tagrow">
-                        {book.tags.map((tag) => (
-                          <span className="shelf__tag" key={tag}>
-                            {tag}
-                          </span>
-                        ))}
-                      </span>
-                    </div>
+                    <span className="shelf__isbn">{book.isbn}</span>
                   </li>
                 );
               })}

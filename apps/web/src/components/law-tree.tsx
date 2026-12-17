@@ -11,12 +11,13 @@ import type { LawLibrary } from '@ln/types';
  * 改成树：根节点是「中国现行法律」，七个部门法是第一层分支，各部门法下的
  * 单行法挂在自己那根树枝上，层级与连线都在，法律体系的结构一眼能顺下来。
  *
- * 默认只展开根与分支（先看骨架），点开某个部门法才铺开它下面的篇目；
+ * 默认七个分支全部展开，一屏就能扫到所有篇目；需要收敛时点「全部收起」。
  * 检索时强制展开命中的分支，避免「搜到了但被收起」。
  */
 export function LawTree({ library }: { library: LawLibrary }) {
   const [query, setQuery] = useState('');
-  const [open, setOpen] = useState<string[]>([]);
+  // 默认全展开：这棵树总共七个分支，收起时反而要挨个点开才知道有什么
+  const [open, setOpen] = useState<string[]>(() => library.categories.map((cat) => cat.code));
 
   const raw = query.trim().toLowerCase();
 

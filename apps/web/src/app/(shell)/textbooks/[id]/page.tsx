@@ -65,16 +65,9 @@ export default async function TextbookPage({ params }: { params: { id: string } 
         </div>
       </header>
 
-      {book.description ? (
-        <p className="shelf__hint" style={{ marginBottom: 14 }}>
-          {book.description}
-        </p>
-      ) : null}
-
       <section className="section">
         <div className="section__head">
           <h2 className="section__title">目录</h2>
-          <span className="section__hint">点开即进阅读页，可标生词、对照译文</span>
         </div>
 
         {book.chapters.length ? (

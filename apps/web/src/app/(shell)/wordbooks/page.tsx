@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { formatDate } from '@ln/utils';
 import { requirePageUser } from '@/lib/session';
 import { glossaryIndex, listWordbooks, pageItems } from '@/server/modules/vocabulary';
-import { AddTerm, DeleteWordbook, MasteryDots, NewWordbook, Pronounce, RemoveItem } from '@/components/wordbook-controls';
+import { AddTerm, DeleteWordbook, ExportMenu, MasteryDots, NewWordbook, Pronounce, RemoveItem } from '@/components/wordbook-controls';
 
 export const dynamic = 'force-dynamic';
 
@@ -59,7 +59,7 @@ export default async function WordbooksPage({
               scroll={false}
             >
               {book.name}
-              <span style={{ opacity: 0.6 }}>{book.itemCount ?? 0}</span>
+              <span className="chip__count">{book.itemCount ?? 0}</span>
             </Link>
           ))}
         </nav>
@@ -67,26 +67,13 @@ export default async function WordbooksPage({
 
       {active ? (
         <>
-          <div className="notice" style={{ marginBottom: 6 }}>
-            <span>
+          <div className="notice wb-bar">
+            <span className="wb-bar__title">
               {active.name}
-              {active.description ? ` · ${active.description}` : ''}
+              {active.description ? <em className="wb-bar__desc">{active.description}</em> : null}
             </span>
-            <span style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-              <a className="ln-btn ln-btn--outline ln-btn--sm" href={`/api/wordbooks/${active.id}/export?format=xlsx`}>
-                导出 Excel
-              </a>
-              <a className="ln-btn ln-btn--outline ln-btn--sm" href={`/api/wordbooks/${active.id}/export?format=docx`}>
-                导出 Word
-              </a>
-              <a
-                className="ln-btn ln-btn--outline ln-btn--sm"
-                href={`/api/wordbooks/${active.id}/export?format=pdf`}
-                target="_blank"
-                rel="noreferrer"
-              >
-                打印 / PDF
-              </a>
+            <span className="notice__actions">
+              <ExportMenu wordbookId={active.id} />
               {/* 内置词库（法律英语单词本）不可删，只允许移除词条 */}
               {isGlossary ? null : <DeleteWordbook wordbookId={active.id} name={active.name} />}
             </span>
@@ -130,9 +117,10 @@ export default async function WordbooksPage({
           <section className="section">
             <div className="section__head">
               <h2 className="section__title">词条</h2>
-              <span className="section__hint">
-                {q ? `匹配 ${total} 条` : starts ? `${starts} 开头 · ${total} 条` : isGlossary ? '按字母序' : '按收录时间倒序'}
-                {pages > 1 ? ` · 第 ${page} / ${pages} 页` : ''}
+              <span className="section__hint meta-set">
+                <span>{q ? `匹配 ${total} 条` : starts ? `${starts} 开头` : isGlossary ? '按字母序' : '按收录时间倒序'}</span>
+                {starts ? <span>{total} 条</span> : null}
+                {pages > 1 ? <span>第 {page} / {pages} 页</span> : null}
               </span>
             </div>
 
@@ -140,7 +128,7 @@ export default async function WordbooksPage({
               <div className="wb-list">
                 {items.map((item) => (
                   <div className="wb-item" key={item.id}>
-                    <div style={{ flex: 1, minWidth: 0 }}>
+                    <div className="wb-item__main">
                       <div>
                         <span className="wb-term">{item.entry.term}</span>
                         <Pronounce term={item.entry.term} />
@@ -150,12 +138,17 @@ export default async function WordbooksPage({
                       {item.sourceContext ? <p className="wb-ctx">{item.sourceContext}</p> : null}
                       {/* 内置词库的来源已在顶部说明里写过，逐条再标一次反而占地方 */}
                       {isGlossary ? null : (
-                        <p className="row__meta" style={{ marginTop: 6 }}>
+                        <p className="row__meta wb-item__src">
                           <span>
                             {item.sourceDocId && item.sourceDocTitle ? (
-                              <Link href={`/docs/${item.sourceDocId}`} style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>
-                                {item.sourceType === 'COURSE' ? '课件' : '笔记'} · {item.sourceDocTitle}
-                              </Link>
+                              <>
+                                <span className="wb-item__srctag">
+                                  {item.sourceType === 'COURSE' ? '课件' : '笔记'}
+                                </span>
+                                <Link className="wb-item__link" href={`/docs/${item.sourceDocId}`}>
+                                  {item.sourceDocTitle}
+                                </Link>
+                              </>
                             ) : item.sourceType === 'MANUAL' ? (
                               '手动添加'
                             ) : (
@@ -167,7 +160,7 @@ export default async function WordbooksPage({
                       )}
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 14, flex: 'none' }}>
+                    <div className="wb-item__actions">
                       <MasteryDots itemId={item.id} level={item.masteryLevel} />
                       <RemoveItem itemId={item.id} />
                     </div>
@@ -175,7 +168,7 @@ export default async function WordbooksPage({
                 ))}
               </div>
             ) : (
-              <div className="empty" style={{ marginTop: 14 }}>
+              <div className="empty wb-empty">
                 {q
                   ? `没有匹配「${q}」的词条。`
                   : starts
@@ -194,7 +187,7 @@ export default async function WordbooksPage({
                   上一页
                 </Link>
               ) : (
-                <span className="ln-btn ln-btn--outline ln-btn--sm" aria-disabled="true" style={{ opacity: 0.4 }}>
+                <span className="ln-btn ln-btn--outline ln-btn--sm" aria-disabled="true">
                   上一页
                 </span>
               )}
@@ -206,7 +199,7 @@ export default async function WordbooksPage({
                   下一页
                 </Link>
               ) : (
-                <span className="ln-btn ln-btn--outline ln-btn--sm" aria-disabled="true" style={{ opacity: 0.4 }}>
+                <span className="ln-btn ln-btn--outline ln-btn--sm" aria-disabled="true">
                   下一页
                 </span>
               )}

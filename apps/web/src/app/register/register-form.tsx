@@ -29,12 +29,17 @@ export function RegisterForm({
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
   const [classCode, setClassCode] = useState(presetCode);
+  const [accepted, setAccepted] = useState(false);
   const [agree, setAgree] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (!accepted) {
+      setError('请先阅读并勾选同意《隐私政策》与《使用条款》。');
+      return;
+    }
     if (!agree) {
       setError('请先确认你已了解密码安全提示。');
       return;
@@ -50,13 +55,14 @@ export function RegisterForm({
           password,
           classCode: inviteToken ? null : classCode.trim() || null,
           inviteToken,
+          agreeTerms: accepted,
         }),
       });
       window.localStorage.setItem('ln:lastAccount', loginNo.trim());
       if (result.classId) {
         router.replace(`/classes/${result.classId}`);
       } else if (result.joinWarning) {
-        router.replace('/?joinFailed=1');
+        router.replace('/courses?joinFailed=1');
       } else {
         router.replace(next ?? '/');
       }
@@ -168,6 +174,25 @@ export function RegisterForm({
           </span>
         </div>
       )}
+
+      <label className="ln-check">
+        <input
+          type="checkbox"
+          checked={accepted}
+          onChange={(event) => setAccepted(event.target.checked)}
+        />
+        <span>
+          我已阅读并同意
+          <Link href="/privacy" target="_blank" rel="noreferrer">
+            《隐私政策》
+          </Link>
+          与
+          <Link href="/terms" target="_blank" rel="noreferrer">
+            《使用条款》
+          </Link>
+          ，知悉本平台由课程维护者独立部署、并非学校官方系统。
+        </span>
+      </label>
 
       <label className="ln-check">
         <input type="checkbox" checked={agree} onChange={(event) => setAgree(event.target.checked)} />

@@ -7,14 +7,13 @@ export type ThemeMode = 'light' | 'dark' | 'system';
 export const THEME_KEY = 'ln:theme';
 
 /**
- * 主题切换：日间 / 夜间 / 跟随系统。
- *
- * 三态而不是两态——「跟随系统」必须能被重新选回来，
- * 否则用户在夜里切一次日间，就再也回不到自动。
+ * 外观只有一根轴：明暗。
+ * 「跟随系统」必须能被重新选回来，否则用户在夜里切一次日间，就再也回不到自动。
  *
  * 首屏防闪由 layout 里的内联脚本负责（在 React 水合前就把 data-theme 写好），
  * 这里只处理交互与系统偏好变化。
  */
+
 function resolve(mode: ThemeMode): 'light' | 'dark' {
   if (mode === 'system') {
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -31,10 +30,32 @@ function apply(mode: ThemeMode) {
   root.style.colorScheme = theme;
 }
 
-const OPTIONS: { value: ThemeMode; label: string; hint: string }[] = [
-  { value: 'light', label: '日间', hint: '日间模式' },
-  { value: 'dark', label: '夜间', hint: '夜间模式' },
-  { value: 'system', label: '系统', hint: '跟随系统' },
+export function readTheme(): ThemeMode {
+  const saved = window.localStorage.getItem(THEME_KEY) as ThemeMode | null;
+  return saved === 'light' || saved === 'dark' ? saved : 'system';
+}
+
+export function applyTheme(mode: ThemeMode) {
+  window.localStorage.setItem(THEME_KEY, mode);
+  apply(mode);
+}
+
+/** 订阅系统配色变化：只有当前是「跟随系统」时才跟着变 */
+export function useSystemThemeSync() {
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = () => {
+      if (readTheme() === 'system') apply('system');
+    };
+    media.addEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
+  }, []);
+}
+
+const OPTIONS: { value: ThemeMode; label: string }[] = [
+  { value: 'light', label: '日间' },
+  { value: 'dark', label: '夜间' },
+  { value: 'system', label: '系统' },
 ];
 
 function Icon({ mode }: { mode: ThemeMode }) {
@@ -72,53 +93,50 @@ function Icon({ mode }: { mode: ThemeMode }) {
   );
 }
 
-export function ThemeToggle({ compact = false }: { compact?: boolean }) {
+/**
+ * 明暗选择器：横向分段控件 + 一句说明。
+ * 全站唯一的明暗入口——右侧栏原来的三态切换已经收掉，避免同一个开关散在多处。
+ */
+export function ThemeChoice() {
   const [mode, setMode] = useState<ThemeMode>('system');
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const saved = (window.localStorage.getItem(THEME_KEY) as ThemeMode | null) ?? 'system';
-    const initial: ThemeMode = saved === 'light' || saved === 'dark' ? saved : 'system';
-    setMode(initial);
+    setMode(readTheme());
     setReady(true);
-    apply(initial);
-
-    // 跟随系统时，系统配色变了要立刻跟上
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = () => {
-      const current = (window.localStorage.getItem(THEME_KEY) as ThemeMode | null) ?? 'system';
-      if (current === 'system') apply('system');
-    };
-    media.addEventListener('change', onChange);
-    return () => media.removeEventListener('change', onChange);
   }, []);
+
+  useSystemThemeSync();
 
   const choose = (next: ThemeMode) => {
     setMode(next);
-    window.localStorage.setItem(THEME_KEY, next);
-    apply(next);
+    applyTheme(next);
   };
 
   return (
-    <div
-      className={`theme${compact ? ' theme--compact' : ''}`}
-      role="group"
-      aria-label="外观"
-      data-ready={ready ? 'true' : 'false'}
-    >
-      {OPTIONS.map((option) => (
-        <button
-          key={option.value}
-          type="button"
-          className={`theme__btn${mode === option.value ? ' theme__btn--on' : ''}`}
-          onClick={() => choose(option.value)}
-          aria-pressed={mode === option.value}
-          title={option.hint}
-        >
-          <Icon mode={option.value} />
-          <span className="theme__label">{option.label}</span>
-        </button>
-      ))}
+    <div className="pref" data-ready={ready ? 'true' : 'false'}>
+      <div className="pref__seg" role="radiogroup" aria-label="明暗">
+        {OPTIONS.map((option) => (
+          <button
+            key={option.value}
+            type="button"
+            role="radio"
+            aria-checked={mode === option.value}
+            className={`pref__segbtn${mode === option.value ? ' pref__segbtn--on' : ''}`}
+            onClick={() => choose(option.value)}
+          >
+            <Icon mode={option.value} />
+            <span>{option.label}</span>
+          </button>
+        ))}
+      </div>
+      <p className="pref__note">
+        {mode === 'system'
+          ? '跟随系统的深色模式自动切换，系统改了你这里也改。'
+          : mode === 'dark'
+            ? '固定夜间，忽略系统设置。'
+            : '固定日间，忽略系统设置。'}
+      </p>
     </div>
   );
 }

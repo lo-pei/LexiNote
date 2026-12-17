@@ -29,20 +29,25 @@ export default async function TopicPage({ params }: { params: { id: string } }) 
     <div className="wrap" style={{ maxWidth: 900 }}>
       <div style={{ marginBottom: 18 }}>
         <Link className="section__hint" href={`/forum?courseId=${topic.courseId}`}>
-          ← {topic.courseTitle} · 讨论区
+          {/* 不用「·」把课程名和「讨论区」串起来：那是一个句子里的两个信息，
+              换成箭头更省一次解码 */}
+          ← 返回 {topic.courseTitle} 讨论区
         </Link>
       </div>
 
-      <header style={{ marginBottom: 8 }}>
-        <div className="doc__eyebrow">
+      {/* 标题在前，元信息在后。
+          原来的顺序是「徽标 + 作者 + 日期 + 截止」压在标题上方，
+          读者先读四个标签才看到主题是什么——讨论页的目的恰恰是先看主题。 */}
+      <header style={{ marginBottom: 18 }}>
+        <h1 className="head__title" style={{ maxWidth: '28ch' }}>
+          {topic.title}
+        </h1>
+        <div className="doc__meta">
           <span className="ln-badge ln-badge--required">{topic.type === 'ASSIGNMENT' ? '作业' : '课堂提问'}</span>
           <span>{topic.authorName}</span>
           <span>发布于 {formatDate(topic.createdAt)}</span>
           {topic.dueAt ? <span>截止 {formatDate(topic.dueAt)}</span> : null}
         </div>
-        <h1 className="head__title" style={{ maxWidth: '28ch' }}>
-          {topic.title}
-        </h1>
       </header>
 
       <article className="card" style={{ marginTop: 18, padding: '22px 26px' }}>

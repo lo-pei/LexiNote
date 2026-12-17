@@ -22,21 +22,46 @@ function findRepoRoot(): string {
 }
 
 export const REPO_ROOT = findRepoRoot();
+
+/**
+ * 素材目录：数据库与几份 json（课表、术语表、教材词表）所在处。
+ *
+ * 桌面版把程序装在 Program Files、数据放在安装目录的 data/，此时进程 cwd 在
+ * standalone 的 server 目录里，靠 REPO_ROOT 找不到素材，必须由 LN_ASSET_DIR 指过去。
+ * Web 版不设这个变量，行为与从前完全一致。
+ */
+export const ASSET_DIR = process.env.LN_ASSET_DIR
+  ? path.resolve(process.env.LN_ASSET_DIR)
+  : path.join(REPO_ROOT, 'data');
+
 export const DB_PATH = process.env.LN_DB_PATH
   ? path.resolve(REPO_ROOT, process.env.LN_DB_PATH)
-  : path.join(REPO_ROOT, 'data', 'lexinote.db');
+  : path.join(ASSET_DIR, 'lexinote.db');
+
+/**
+ * schema.sql 的位置。打包后它不在 REPO_ROOT 下，由 LN_SCHEMA_PATH 指到随包素材里；
+ * 没设就先看 ASSET_DIR，再退回仓库结构，兼容本地开发与 CI。
+ */
+const SCHEMA_FILE = (() => {
+  if (process.env.LN_SCHEMA_PATH) return path.resolve(process.env.LN_SCHEMA_PATH);
+  const besideAssets = path.join(ASSET_DIR, 'schema.sql');
+  if (fs.existsSync(besideAssets)) return besideAssets;
+  return path.join(REPO_ROOT, 'packages', 'db', 'schema.sql');
+})();
 
 type Param = string | number | null;
 
 export class Db {
   private readonly db: DatabaseSync;
+  private readonly file: string;
 
   constructor(file: string) {
     fs.mkdirSync(path.dirname(file), { recursive: true });
+    this.file = file;
     this.db = new DatabaseSync(file);
     this.db.exec('PRAGMA journal_mode = WAL;');
     this.db.exec('PRAGMA foreign_keys = ON;');
-    const schema = fs.readFileSync(path.join(REPO_ROOT, 'packages', 'db', 'schema.sql'), 'utf8');
+    const schema = fs.readFileSync(SCHEMA_FILE, 'utf8');
     this.db.exec(schema);
     this.migrate();
   }
@@ -88,6 +113,21 @@ export class Db {
       }
     }
 
+    // 账号运维：最近登录、口令变更时间（用于收回旧会话）、临时口令标记、
+    // 头像（256×256 的 data URL）。都是新增列，老库靠 ALTER 补齐；新库由 schema.sql 直接建出。
+    const accountCols = this.columns('users');
+    const accountColumns: [string, string][] = [
+      ['last_login_at', 'TEXT'],
+      ['password_changed_at', 'TEXT'],
+      ['must_change_password', 'INTEGER NOT NULL DEFAULT 0'],
+      ['avatar', 'TEXT'],
+    ];
+    for (const [name, ddl] of accountColumns) {
+      if (!accountCols.some((c) => c.name === name)) {
+        this.db.exec(`ALTER TABLE users ADD COLUMN ${name} ${ddl}`);
+      }
+    }
+
     if (!this.columns('courses').some((c) => c.name === 'class_id')) {
       this.db.exec('ALTER TABLE courses ADD COLUMN class_id TEXT REFERENCES classes(id)');
     }
@@ -105,6 +145,148 @@ export class Db {
     this.migrateDocuments();
     this.migrateAi();
     this.migrateSearch();
+    this.migrateChat();
+    this.migrateSkills();
+  }
+
+  /**
+   * 技能表迁移：由「每个名字一行」扩成「按 (owner_id, name) 唯一」的两层技能。
+   *
+   * 老库只有一份内容生产 YAML（legal-english-note-editing）。它既不属于内置
+   * 对话技能，也不属于任何个人，因此重建时落成 kind='CONFIG'、owner='system'，
+   * 与原读取路径（按 name 查）保持兼容；unique(name) 换成 unique(owner_id, name)，
+   * 个人技能和内置技能才能同名而不互相覆盖。
+   *
+   * 与 users / documents 两次重建同一套做法：关外键、事务、失败回滚。
+   */
+  private migrateSkills(): void {
+    // 打包版的 schema.sql 可能还是旧的：user_prefs 在这里兜底建一次
+    this.db.exec(`
+      CREATE TABLE IF NOT EXISTS user_prefs (
+        user_id    TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+        json       TEXT NOT NULL,
+        updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+      )`);
+
+    const exists = this.db
+      .prepare(`SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'skill_configs'`)
+      .get() as { sql: string } | undefined;
+    if (!exists) return;
+
+    const cols = this.columns('skill_configs');
+    const hasOwner = cols.some((c) => c.name === 'owner_id');
+    const hasKind = cols.some((c) => c.name === 'kind');
+    const hasEnabled = cols.some((c) => c.name === 'enabled');
+    const hasDescription = cols.some((c) => c.name === 'description');
+    const hasSource = cols.some((c) => c.name === 'source');
+    const oldUniqueName = exists.sql.includes('name       TEXT NOT NULL UNIQUE') || exists.sql.includes('name TEXT NOT NULL UNIQUE');
+
+    if (!hasOwner || !hasKind || !hasEnabled || !hasDescription || !hasSource || oldUniqueName) {
+      const pick = (name: string, fallback: string) => (cols.some((c) => c.name === name) ? name : fallback);
+      this.db.exec('PRAGMA foreign_keys = OFF');
+      try {
+        this.db.exec('BEGIN');
+        this.db.exec(`
+          CREATE TABLE skill_configs__rebuild (
+            id          TEXT PRIMARY KEY,
+            name        TEXT NOT NULL,
+            kind        TEXT NOT NULL DEFAULT 'CONFIG',
+            owner_id    TEXT NOT NULL DEFAULT 'system',
+            yaml        TEXT NOT NULL,
+            version     INTEGER NOT NULL DEFAULT 1,
+            enabled     INTEGER NOT NULL DEFAULT 1,
+            description TEXT,
+            source      TEXT NOT NULL DEFAULT 'SEED',
+            updated_at  TEXT NOT NULL DEFAULT (datetime('now')),
+            UNIQUE (owner_id, name)
+          )`);
+        this.db.exec(`
+          INSERT INTO skill_configs__rebuild
+            (id, name, kind, owner_id, yaml, version, enabled, description, source, updated_at)
+          SELECT id, name,
+                 ${pick('kind', `'CONFIG'`)},
+                 ${pick('owner_id', `'system'`)},
+                 yaml,
+                 ${pick('version', '1')},
+                 ${pick('enabled', '1')},
+                 ${pick('description', 'NULL')},
+                 ${pick('source', `'LEGACY'`)},
+                 ${pick('updated_at', `datetime('now')`)}
+          FROM skill_configs`);
+        this.db.exec('DROP TABLE skill_configs');
+        this.db.exec('ALTER TABLE skill_configs__rebuild RENAME TO skill_configs');
+        this.db.exec('COMMIT');
+        console.warn('[db] skill_configs 已迁移：支持内置 / 个人两层技能，唯一键改为 (owner_id, name)。');
+      } catch (error) {
+        this.db.exec('ROLLBACK');
+        throw error;
+      } finally {
+        this.db.exec('PRAGMA foreign_keys = ON');
+      }
+    }
+
+    this.db.exec('CREATE INDEX IF NOT EXISTS idx_skill_owner ON skill_configs(owner_id, kind, enabled)');
+  }
+
+  /**
+   * 对话首页与会话级配置的表。
+   *
+   * 为什么四张表全放这里、不进 `schema.sql`：schema.sql 的 `exec` 是整段执行的，
+   * 任何一条语句在老库上失败，后面的建表就全不执行（documents 加索引那次踩过）。
+   * 这里的语句全部是 `IF NOT EXISTS`，放迁移里既幂等，也不必担心打包时漏拷 schema.sql。
+   *
+   * 会话按用户隔离；消息随会话级联删除；附件只存解析后的纯文本——
+   * 原始文件不落盘，省掉一套文件生命周期管理，教学场景也不需要回下载原件。
+   */
+  private migrateChat(): void {
+    this.db.exec(`
+      CREATE TABLE IF NOT EXISTS chat_threads (
+        id         TEXT PRIMARY KEY,
+        user_id    TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        title      TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      )`);
+    this.db.exec('CREATE INDEX IF NOT EXISTS idx_chat_threads_user ON chat_threads(user_id, updated_at DESC)');
+
+    this.db.exec(`
+      CREATE TABLE IF NOT EXISTS chat_messages (
+        id          TEXT PRIMARY KEY,
+        thread_id   TEXT NOT NULL REFERENCES chat_threads(id) ON DELETE CASCADE,
+        role        TEXT NOT NULL,
+        content     TEXT NOT NULL,
+        sources     TEXT,
+        engine      TEXT,
+        scope       TEXT,
+        attachments TEXT,
+        created_at  TEXT NOT NULL
+      )`);
+    this.db.exec('CREATE INDEX IF NOT EXISTS idx_chat_messages_thread ON chat_messages(thread_id, created_at)');
+
+    // 轨迹：这一轮调了几次模型、命中哪个技能、用过哪些工具、各花多久。
+    // 只存结构化摘要（工具名、参数摘要、耗时、命中数），**不存材料正文**。
+    if (!this.columns('chat_messages').some((c) => c.name === 'trace')) {
+      this.db.exec('ALTER TABLE chat_messages ADD COLUMN trace TEXT');
+    }
+
+    this.db.exec(`
+      CREATE TABLE IF NOT EXISTS chat_attachments (
+        id         TEXT PRIMARY KEY,
+        user_id    TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        name       TEXT NOT NULL,
+        ext        TEXT NOT NULL,
+        size       INTEGER NOT NULL,
+        chars      INTEGER NOT NULL,
+        text       TEXT NOT NULL,
+        created_at TEXT NOT NULL
+      )`);
+
+    this.db.exec(`
+      CREATE TABLE IF NOT EXISTS app_settings (
+        key        TEXT PRIMARY KEY,
+        value      TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      )`);
   }
 
   /**
@@ -228,6 +410,14 @@ export class Db {
     add('reviewed_at', 'reviewed_at TEXT');
 
     this.db.exec('CREATE INDEX IF NOT EXISTS idx_translation_status ON translation_templates(status)');
+
+    // 对话链路的观测字段（方案 §观测）。
+    // 只有任务名、耗时、字符数的话，「为什么它没查资料」「检索是空结果还是报错」
+    // 在日志里完全看不见——这两件事恰恰是排查首页 agent 的全部内容。
+    // 存的是结构化摘要（scope/needs/queries/命中数/越界引用数），**不存提问原文**。
+    if (!this.columns('ai_task_log').some((c) => c.name === 'detail')) {
+      this.db.exec('ALTER TABLE ai_task_log ADD COLUMN detail TEXT');
+    }
   }
 
   /**
@@ -300,6 +490,24 @@ export class Db {
       this.db.exec('ROLLBACK');
       throw error;
     }
+  }
+
+  /**
+   * 在线备份：把当前库完整写一份到 dest。
+   *
+   * Node 23.8+ 用内置的 `backup()`（WAL 模式下也安全，不用停服务）；
+   * Node 22 没有这个方法，退化为「先 checkpoint 把 WAL 收进主库，再复制文件」——
+   * 单进程下一旦 checkpoint 完成就没有并发写入，复制是安全的。
+   */
+  async backupTo(dest: string): Promise<void> {
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    const candidate = this.db as unknown as { backup?: (target: string) => Promise<void> };
+    if (typeof candidate.backup === 'function') {
+      await candidate.backup(dest);
+      return;
+    }
+    this.db.exec('PRAGMA wal_checkpoint(TRUNCATE);');
+    fs.copyFileSync(this.file, dest);
   }
 }
 

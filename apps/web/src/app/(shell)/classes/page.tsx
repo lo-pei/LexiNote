@@ -5,5 +5,5 @@ import { redirect } from 'next/navigation';
  * 都在课程页里。旧地址留着跳转，注册、入班、邀请链接落地的流程不受影响。
  */
 export default function ClassesPage() {
-  redirect('/');
+  redirect('/courses');
 }
