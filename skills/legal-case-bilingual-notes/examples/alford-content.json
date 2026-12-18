@@ -1,0 +1,1011 @@
+{
+ "meta": {
+  "header_text": "NORTH CAROLINA v. ALFORD · 400 U.S. 25 (1970)　|　英汉对照 · 刑诉术语详注",
+  "cover": {
+   "eyebrow": "U.S. REPORTS · VOLUME 400",
+   "title_en": "NORTH CAROLINA v. ALFORD",
+   "title_zh": "北卡罗来纳州诉阿尔福德案",
+   "citation_line": "400 U.S. 25 (1970)　·　OCTOBER TERM, 1970",
+   "tagline": "英汉对照 · 一段一译 · 刑事诉讼术语详注",
+   "source_line": "源文本：U.S. Reports, Vol. 400, pp. 25–40",
+   "note_line": "英文原文据 U.S. Reports 影印本重排；中文译文供学习与研究参考",
+   "date": "2026 年 12 月"
+  },
+  "legend": {
+   "title": "图例",
+   "items": [
+    [
+     "■  蓝色：术语",
+     "1F4E79"
+    ],
+    [
+     "■  浅红：语法／难句",
+     "C00000"
+    ],
+    [
+     "■  浅绿：词汇",
+     "2E7D32"
+    ],
+    [
+     "■  深红：[1] 脚注",
+     "8B1A1A"
+    ]
+   ],
+   "caption": "术语、语法、词汇均在对应段落后以同色块解释；脚注为页底中文译文。"
+  }
+ },
+ "items": [
+  {
+   "en": "¶  1　Appellee was indicted for the capital crime① of first-degree murder. At that time North Carolina law provided for the penalty of life imprisonment② when a plea of guilty was accepted to a first-degree murder charge; for the death penalty③ following a jury verdict of guilty, unless the jury recommended life imprisonment; and for a penalty of from two to 30 years’ imprisonment for second-degree murder. Appellee’s attorney, in the face of strong evidence of guilt, recommended a guilty plea④, but left the decision to appellee. The prosecutor agreed to accept a plea of guilty to second-degree murder. The trial court⑤ heard damaging evidence from certain witnesses before accepting a plea. Appellee pleaded guilty, although disclaiming guilt, because of the threat of the death penalty, and was sentenced to 30 years’ imprisonment. The Court of Appeals, on an appeal from a denial of a writ of habeas corpus⑥, found that appellee’s guilty plea was involuntary because it was motivated principally by fear of the death penalty. Held: The trial judge did not commit constitutional error in accepting appellee’s guilty plea. Pp. 31-39.",
+   "zh": "被上诉人因一级谋杀这一**死罪**⟦S1⟧被起诉。当时，北卡罗来纳州法律规定：对一级谋杀指控接受**有罪答辩**⟦S4⟧的，判处**终身监禁**⟦S2⟧；陪审团作出有罪裁决后，判处**死刑**⟦S3⟧，除非陪审团建议判处终身监禁；对二级谋杀，判处二至三十年监禁。面对有罪的有力证据，被上诉人的律师建议其作有罪答辩，但将最终决定留给被上诉人本人。检察官同意接受对二级谋杀的有罪答辩。**初审法院**⟦S5⟧在接受答辩前，听取了若干证人提供的不利证据。被上诉人虽声称自己无罪，却因面临死刑威胁而作出有罪答辩，被判处三十年监禁。上诉法院在审理**人身保护令状**⟦S6⟧申请被驳回后的上诉时认定：被上诉人的有罪答辩非出于自愿，因为其主要动机是恐惧死刑。裁定：初审法官接受被上诉人（的）有罪答辩，未犯宪法错误。见第 31–39 页。",
+   "green": [
+    "① indict / indicted /ɪnˈdaɪt/ v. 起诉；对……提起公诉；用法：be indicted for first-degree murder 因一级谋杀被起诉。",
+    "② prosecutor /ˈprɒsɪkjuːtə/ n. 检察官；公诉人；用法：the prosecutor agreed to accept a plea 检察官同意接受答辩。",
+    "③ disclaim / disclaiming /dɪsˈkleɪm/ v. 否认（有罪）；放弃；用法：disclaiming guilt 声称自己无罪。"
+   ],
+   "blue": [
+    "① 死罪（capital crime / capital offense）：指依法可判处死刑的犯罪；capital crime 与 capital offense 在本判例中互用。",
+    "② 终身监禁（life imprisonment）：以终身剥夺自由为内容的刑罚。",
+    "③ 死刑（death penalty）：剥夺生命的刑罚；本案背景是死罪指控下的答辩交易。",
+    "④ 有罪答辩（guilty plea）：被告在法庭上承认犯罪、通常换取较轻指控或较轻刑罚的答辩；宪法要求其自愿且明智。",
+    "⑤ 初审法院（trial court）：对案件进行第一审的法院。",
+    "⑥ 人身保护令状（writ of habeas corpus）：被拘禁者请求法院审查拘禁合法性的令状；联邦法院据此审查州法院定罪。"
+   ],
+   "red": [
+    "①难句：“At that time North Carolina law provided for the penalty of life imprisonment when a plea of guilty was accepted to a first-degree murder charge; for the death penalty following a jury verdict of guilty, unless the jury recommended life imprisonment; and for a penalty of from two to 30 years’ imprisonment for second-degree murder.” 语法：主句 provided for 后接三个并列宾语，以分号分隔，后两项承前省略 provided for；第一项内嵌 when 引导的时间状语从句，第二项内嵌 unless 引导的例外条件，第三项为 from…to… 的幅度结构。翻译须保留三个并列层级及 unless 的排除关系。"
+   ]
+  },
+  {
+   "en": "¶  2　(a) A guilty plea that represents a voluntary and intelligent choice① among the alternatives available to a defendant, especially one represented by competent counsel②, is not compelled within the meaning of the Fifth Amendment③ because it was entered to avoid the possibility of the death penalty. Brady v. United States, 397 U. S. 742. P. 31.",
+   "zh": "（a）**有罪答辩**若体现被告在现有可选方案中作出**自愿且明智的选择**⟦S1⟧——尤其是在由合格律师⟦S2⟧代理的情况下——即使该答辩是为避免可能的死刑而作出，也不属于**第五修正案**⟦S3⟧意义上的“受强迫”。布雷迪诉美国案，397 U. S. 742。见第 31 页。",
+   "green": [
+    "① represent / represented /ˌreprɪˈzent/ v. 代理；辩护；用法：represented by competent counsel 由合格律师代理。",
+    "② compel / compelled /kəmˈpel/ v. 强迫；迫使；用法：compelled within the meaning of the Fifth Amendment 第五修正案意义上的受强迫。",
+    "③ enter / entered /ˈentə/ v. （答辩）被作出；被记录在案；用法：a plea entered to avoid the death penalty 为避免死刑而作出的答辩。"
+   ],
+   "blue": [
+    "① 自愿且明智的选择（voluntary and intelligent choice）：有罪答辩合宪性的核心标准：被告须自愿作出，且明知答辩的后果与所放弃的权利。",
+    "② 合格律师（competent counsel）：达到合理职业水准的辩护律师；其建议影响答辩自愿性的判断。",
+    "③ 第五修正案（Fifth Amendment）：美国宪法修正案，含不得强迫自证其罪等保障；本案用以审查答辩是否“受强迫”。"
+   ],
+   "red": [
+    "①难句：“A guilty plea that represents a voluntary and intelligent choice among the alternatives available to a defendant, especially one represented by competent counsel, is not compelled within the meaning of the Fifth Amendment because it was entered to avoid the possibility of the death penalty.” 语法：主干 A guilty plea … is not compelled；that 引导定语从句修饰 plea，插入语 especially one represented by competent counsel 补充说明 defendant；because 从句说明“不构成受强迫”的理由。翻译时插入语用破折号处理，避免长定语堆叠。"
+   ]
+  },
+  {
+   "en": "¶  3　(b) Hudson v. United States, 272 U. S. 451, which held that a federal court may impose a prison sentence② after accepting a plea of nolo contendere①, implicitly recognized that there is no constitutional bar to imposing a prison sentence upon an accused who is unwilling to admit guilt but who is willing to waive trial and accept the sentence. Pp. 35-36.",
+   "zh": "（b）哈德森诉美国案，272 U. S. 451，该案裁定联邦法院在接受**不争辩答辩**⟦S2⟧后可以判处**监禁刑**⟦S1⟧；该案隐含承认，对于不愿承认有罪、但愿意放弃审判并接受刑罚的被告，判处监禁刑不存在宪法障碍。见第 35–36 页。",
+   "green": [
+    "① hold / held /həʊld/ v. 裁定；认定；用法：the Court held that… 法院裁定……",
+    "② waive / willing to waive /weɪv/ v. 放弃；用法：waive trial 放弃审判；waive constitutional rights 放弃宪法权利。"
+   ],
+   "blue": [
+    "① 监禁刑（prison sentence）：以剥夺自由为内容的刑罚；区别于罚金、缓刑等。",
+    "② 不争辩答辩（nolo contendere）：被告不承认有罪，但同意法院按有罪处理并接受刑罚的答辩；须经法院许可。"
+   ],
+   "red": [
+    "①难句：“Hudson v. United States, 272 U. S. 451, which held that a federal court may impose a prison sentence after accepting a plea of nolo contendere, implicitly recognized that there is no constitutional bar to imposing a prison sentence upon an accused who is unwilling to admit guilt but who is willing to waive trial and accept the sentence.” 语法：主干 Hudson …, implicitly recognized that…；which 定语从句修饰 Hudson，内含 after 引导的时间状语；that 宾语从句中又含两个 who 定语从句并列修饰 an accused。翻译时将 which 从句独立成句，两个 who 从句用“但”衔接。"
+   ]
+  },
+  {
+   "en": "¶  4　(c) An accused may voluntarily, knowingly, and understandingly consent to the imposition of a prison sentence even though he is unwilling to admit participation in the crime, or even if his guilty plea contains a protestation of innocence①, when, as here, he intelligently concludes that his interests require a guilty plea and the record strongly evidences guilt. Pp. 37-38.",
+   "zh": "（c）被告即使不愿承认参与犯罪，或者即使其有罪答辩中包含**无罪声明**⟦S2⟧，只要其明智地认定自己的利益要求作出有罪答辩，且案卷强烈显示其有罪，仍可自愿、明知且理解后果地同意接受监禁刑⟦S1⟧。见第 37–38 页。",
+   "green": [
+    "① consent / consent to /kənˈsent/ v. 同意；用法：consent to the imposition of a prison sentence 同意接受监禁刑。",
+    "② imposition /ˌɪmpəˈzɪʃn/ n. 判处；施加；用法：the imposition of a prison sentence 判处监禁刑。"
+   ],
+   "blue": [
+    "① 监禁刑（prison sentence）：以剥夺自由为内容的刑罚。",
+    "② 无罪声明（protestation of innocence）：被告在作出有罪答辩的同时声称自己无罪；本案确立：案卷有罪证据强烈时可接受此类答辩。"
+   ],
+   "red": [
+    "①难句：“An accused may voluntarily, knowingly, and understandingly consent to the imposition of a prison sentence even though he is unwilling to admit participation in the crime, or even if his guilty plea contains a protestation of innocence, when, as here, he intelligently concludes that his interests require a guilty plea and the record strongly evidences guilt.” 语法：主干 An accused may … consent to …；even though 与 even if 引导两个让步状语并列；when 引导条件状语，内含 that 宾语从句。翻译时用“即使……或者即使……只要……”保留三层让步—条件关系。"
+   ]
+  },
+  {
+   "en": "¶  5　(d) The Fourteenth Amendment① and the Bill of Rights② do not prohibit the States from accepting pleas to lesser included offenses③. P. 39.",
+   "zh": "（d）**第十四修正案**⟦S1⟧和**《权利法案》**⟦S2⟧并不禁止各州接受对**较轻的包含罪**⟦S3⟧的答辩。见第 39 页。",
+   "green": [
+    "① prohibit / prohibited /prəˈhɪbɪt/ v. 禁止；用法：do not prohibit the States from accepting… 不禁止各州接受……",
+    "② accept / accepting /əkˈsept/ v. 接受；用法：accepting pleas to lesser included offenses 接受对较轻包含罪的答辩。"
+   ],
+   "blue": [
+    "① 第十四修正案（Fourteenth Amendment）：将正当程序、平等保护等保障适用于各州；其正当程序条款是本案审查州刑事程序的基础。",
+    "② 《权利法案》（Bill of Rights）：美国宪法前十条修正案，规定联邦层面的基本权利保障。",
+    "③ 较轻的包含罪（lesser included offense）：构成要件被较重罪名完全包含的较轻犯罪，如二级谋杀之于一级谋杀。"
+   ],
+   "red": [
+    "①难句：“The Fourteenth Amendment and the Bill of Rights do not prohibit the States from accepting pleas to lesser included offenses.” 语法：主语为并列的两个宪法文本；prohibit … from doing 表示“禁止……做……”；宾语为动名词短语。翻译时保留“并不禁止各州……”的否定直陈，不要意译为“允许”。"
+   ]
+  },
+  {
+   "en": "¶  6　405 F. 2d 340, vacated and remanded①.",
+   "zh": "405 F. 2d 340，**撤销并发回重审**⟦S1⟧。",
+   "green": [],
+   "blue": [
+    "① 撤销并发回重审（vacate and remand）：上诉法院撤销下级法院的判决，并将案件发回下级法院依上诉意见进一步审理；“vacate”是撤销判决，“remand”是发回。"
+   ],
+   "red": []
+  },
+  {
+   "en": "¶  7　WHITE, J., delivered the opinion of the Court, in which BURGER, C. J., and HARLAN, STEWART, and BLACKMUN, JJ., joined. BLACK, J., filed a statement concurring① in the judgment, post, p. 39. BRENNAN, J., filed a dissenting② opinion, in which DOUGLAS and MARSHALL, JJ., joined, post, p. 39.",
+   "zh": "怀特大法官发表法院意见，伯格首席大法官以及哈伦、斯图尔特、布莱克门大法官加入。布莱克大法官发表**协同**⟦S1⟧判决声明，见后文第 39 页。布伦南大法官发表**异议意见**⟦S2⟧，道格拉斯和马歇尔大法官加入，见后文第 39 页。",
+   "green": [
+    "① file / filed /faɪl/ v. 提交；提出；用法：file a statement 提交声明；file a motion 提出动议。"
+   ],
+   "blue": [
+    "① 协同意见（concurring opinion）：同意多数意见结论但理由不同的法官所撰写的单独意见；其理由部分无拘束力。",
+    "② 异议意见（dissenting opinion）：不同意多数意见的法官所撰写的意见；不具拘束力，但对后续判例与学理影响重大。"
+   ],
+   "red": [
+    "①难句：“WHITE, J., delivered the opinion of the Court, in which BURGER, C. J., and HARLAN, STEWART, and BLACKMUN, JJ., joined.” 语法：主干 WHITE, J., delivered the opinion；in which 引导定语从句修饰 opinion，主语为并列的五位法官。翻译时“加入”的对象是“法院意见”，不是“怀特大法官”；案头缩写 J./C. J./JJ. 分别对应大法官/首席大法官/大法官（复数）。"
+   ]
+  },
+  {
+   "en": "¶  8　Jacob L. Safron reargued the cause for appellant. With him on the briefs were Robert Morgan, Attorney General① of North Carolina, and Andrew A. Vanore, Jr., joined in and adopted by the Attorneys General for their respective States as follows: Joe Purcell of Arkansas, David P. Buckson of Delaware, William J. Scott of Illinois, John B. Breckinridge of Kentucky, Joe T. Patterson of Mississippi, and Robert L. Woodahl of Montana; by the Government of the Virgin Islands; and by the National District Attorneys Association.",
+   "zh": "雅各布·L·萨夫龙（Jacob L. Safron）再次出庭为上诉人辩论。与之一同提交辩护状的有北卡罗来纳州**总检察长**⟦S1⟧罗伯特·摩根（Robert Morgan）以及安德鲁·A·瓦诺（Andrew A. Vanore, Jr.）；下列各州总检察长加入并采纳其主张：阿肯色州的乔·珀塞尔、特拉华州的大卫·P·巴克森、伊利诺伊州的威廉·J·斯科特、肯塔基州的约翰·B·布雷肯里奇、密西西比州的乔·T·帕特森和蒙大拿州的罗伯特·L·伍达尔；此外还有维尔京群岛政府和全国地区检察官协会。",
+   "green": [],
+   "blue": [
+    "① 总检察长（Attorney General）：美国州一级的首席法律官，代表州政府处理法律事务并在刑事上诉中代表州出庭；联邦层面为美国司法部长（U.S. Attorney General）。"
+   ],
+   "red": []
+  },
+  {
+   "en": "¶  9　Doris R. Bray, by appointment of the Court, 394 U. S. 1010, reargued the cause and filed briefs for appellee.",
+   "zh": "多丽丝·R·布雷（Doris R. Bray）经法院指定（394 U. S. 1010），再次出庭辩论本案，并为被上诉人提交辩护状。",
+   "green": [],
+   "blue": [],
+   "red": []
+  },
+  {
+   "en": "¶  10　Jack Greenberg, James M. Nabrit III, Michael Meltsner, Norman C. Amaker, Charles Stephen Ralston, Anthony G. Amsterdam, J. LeVonne Chambers, and James E. Ferguson II filed a brief for Albert Bobby Childs et al. as amici curiae①.",
+   "zh": "杰克·格林伯格（Jack Greenberg）、詹姆斯·M·纳布里特三世（James M. Nabrit III）、迈克尔·梅尔茨纳（Michael Meltsner）、诺曼·C·阿梅克（Norman C. Amaker）、查尔斯·斯蒂芬·拉尔斯顿（Charles Stephen Ralston）、安东尼·G·阿姆斯特丹（Anthony G. Amsterdam）、J·勒沃恩·钱伯斯（J. LeVonne Chambers）和詹姆斯·E·弗格森二世（James E. Ferguson II）为艾伯特·博比·蔡尔兹（Albert Bobby Childs）等人作为**法庭之友**⟦S1⟧提交辩护状。",
+   "green": [
+    "① brief / briefs /briːf/ n. 辩护状；用法：file a brief 提交辩护状；with him on the briefs 与之一同提交辩护状。"
+   ],
+   "blue": [
+    "① 法庭之友（amicus curiae /əˈmiːkəs ˈkjʊəri.aɪ/，复数 amici curiae）：向法院提交书面意见或参加口头辩论、但并非案件当事人的个人或组织。"
+   ],
+   "red": []
+  },
+  {
+   "en": "MR. JUSTICE WHITE delivered the opinion of the Court.",
+   "zh": "怀特大法官发表法院意见。",
+   "green": [],
+   "blue": [],
+   "red": []
+  },
+  {
+   "en": "¶  12　On December 2, 1963, Alford was indicted for first-degree murder, a capital offense under North Carolina law.1 The court appointed an attorney to represent him, and this attorney questioned all but one of the various witnesses who appellee said would substantiate his claim of innocence. The witnesses, however, did not support Alford’s story but gave statements that strongly indicated his guilt. Faced with strong evidence of guilt and no substantial evidentiary support for the claim of innocence, Alford’s attorney recommended that he plead guilty, but left the ultimate decision to Alford himself. The prosecutor agreed to accept a plea of guilty to a charge of second-degree murder, and on December 10, 1963, Alford pleaded guilty to the reduced charge①.",
+   "zh": "1963年12月2日，阿尔福德因一级谋杀被起诉，该罪在北卡罗来纳州属于**死罪**⟦S1⟧。⟦N1⟧法院指定一名律师为其辩护。该律师询问了被上诉人声称能够证明其无罪的所有证人，仅一人未问。然而，这些证人并未支持阿尔福德的说法，反而提供了强烈表明其有罪的陈述。面对有罪的有力证据，且对无罪主张没有实质性的证据支持，阿尔福德的律师建议其作有罪答辩，但将最终决定留给阿尔福德本人。检察官同意接受对二级谋杀指控的有罪答辩；1963年12月10日，阿尔福德对**降格指控**⟦S2⟧作出有罪答辩。",
+   "green": [
+    "① indict / indicted /ɪnˈdaɪt/ v. 起诉；对……提起公诉；用法：be indicted for first-degree murder 因一级谋杀被起诉。",
+    "② substantiate /səbˈstænʃieɪt/ v. 证实；支持（主张）；用法：substantiate his claim of innocence 支持其无罪主张。",
+    "③ indicate / indicated /ˈɪndɪkeɪt/ v. 表明；显示；用法：statements that strongly indicated his guilt 强烈表明其有罪的陈述。"
+   ],
+   "blue": [
+    "① 死罪（capital offense）：依法可判处死刑的犯罪；本句指一级谋杀。",
+    "② 降格指控（reduced charge）：通过答辩协商，将较重指控降为较轻指控（如一级谋杀降为二级谋杀）。"
+   ],
+   "red": [
+    "①难句：“Faced with strong evidence of guilt and no substantial evidentiary support for the claim of innocence, Alford’s attorney recommended that he plead guilty, but left the ultimate decision to Alford himself.” 语法：句首 Faced with… 为过去分词短语作状语，内含两个由 and 并列的名词性宾语；主句两个谓语 recommended 与 left 以 but 转折；recommended 后的 that 从句用虚拟语气（plead）。翻译时状语前置保留“面对……且……（的情况下）”。"
+   ]
+  },
+  {
+   "en": "¶  13　Before the plea was finally accepted by the trial court, the court heard the sworn testimony① of a police officer who summarized the State’s case②. Two other witnesses besides Alford were also heard. Although there was no eyewitness to the crime, the testimony indicated that shortly before the killing Alford took his gun from his house, stated his intention to kill the victim, and returned home with the declaration that he had carried out the killing. After the summary presentation of the State’s case, Alford took the stand and testified that he had not committed the murder but that he was pleading guilty because he faced the threat of the death penalty if he did not do so.2 In response to the questions of his counsel, he acknowledged that his counsel had informed him of the difference between second- and first-degree murder and of his rights in case he chose to go to trial.3 The trial court then asked appellee if, in light of his denial of guilt, he still desired to plead guilty to second-degree murder and appellee answered, “Yes, sir. I plead guilty on—from the circumstances that he [Alford’s attorney] told me.” After eliciting information about Alford’s prior criminal record③, which was a long one,4 the trial court sentenced him to 30 years’ imprisonment, the maximum penalty④ for second-degree murder.5",
+   "zh": "在初审法院最终接受答辩之前，法院听取了一名警官的**宣誓证言**⟦S1⟧，该警官概述了**控方案情**⟦S2⟧。除阿尔福德外，还听取了两名证人的证言。尽管没有目击证人，但证言显示：在杀人前不久，阿尔福德从家中取走枪支，声称要杀死被害人，回家后又宣称已实施杀害。控方案情摘要呈示后，阿尔福德站上证人席作证称，他并未实施谋杀，但之所以作有罪答辩，是因为若不作此答辩便面临死刑威胁。⟦N2⟧在回答其律师的提问时，他确认律师已告知其二级谋杀与一级谋杀的区别，以及其若选择接受审判所享有的权利。⟦N3⟧初审法院随后询问被上诉人：鉴于其否认有罪，是否仍希望对二级谋杀作出有罪答辩？被上诉人回答：“是的，法官。我认罪——基于他〔阿尔福德的律师〕告诉我的情况。”在问明阿尔福德的**犯罪前科**⟦S3⟧（其记录很长）⟦N4⟧之后，初审法院判处其三十年监禁，即二级谋杀的**最高刑罚**⟦S4⟧。⟦N5⟧",
+   "green": [
+    "① eyewitness /ˈaɪwɪtnəs/ n. 目击证人；用法：no eyewitness to the crime 没有犯罪目击证人。",
+    "② indicate / indicated /ˈɪndɪkeɪt/ v. 表明；显示；用法：the testimony indicated that… 证言表明……",
+    "③ declaration /ˌdekləˈreɪʃn/ n. 声称；宣告；用法：returned home with the declaration that… 回家后声称……"
+   ],
+   "blue": [
+    "① 宣誓证言（sworn testimony）：证人在宣誓或具结后提供的证言；虚假陈述可能构成伪证。",
+    "② 控方案情（State’s case）：控方在庭审中提出的证据与论证整体；又称“州方案情”。",
+    "③ 犯罪前科（criminal record）：被告既往被定罪的记录；量刑时法院可予考量。",
+    "④ 最高刑罚（maximum penalty）：法定刑的上限；二级谋杀的最高刑罚为三十年监禁。"
+   ],
+   "red": [
+    "①难句：“Although there was no eyewitness to the crime, the testimony indicated that shortly before the killing Alford took his gun from his house, stated his intention to kill the victim, and returned home with the declaration that he had carried out the killing.” 语法：Although 引导让步状语从句；主句 the testimony indicated that… 中，that 从句含三个并列谓语 took / stated / returned；shortly before the killing 为时间状语；with the declaration that… 为伴随状语，内含同位语从句说明 declaration。翻译时三个动作按时间顺序直译，同位语从句用“宣称已……”处理。"
+   ]
+  },
+  {
+   "para": "14",
+   "part": 1,
+   "en": "¶  14　Alford sought post-conviction relief① in the state court. Among the claims raised was the claim that his plea of guilty was invalid because it was the product of fear and coercion. After a hearing, the state court in 1965 found that the plea was “willingly, knowingly, and understandingly” made on the advice of competent counsel and in the face of a strong prosecution case. Subsequently, Alford petitioned for a writ of habeas corpus②, first in the United States District Court for the Middle District of North Carolina, and then in the Court of Appeals for the Fourth Circuit. Both courts denied the writ on the basis of the state court’s findings that Alford voluntarily and knowingly agreed to plead guilty. In 1967, Alford again petitioned for a writ of habeas corpus in the District Court for the Middle District of North Carolina. That court, without an evidentiary hearing③, again denied relief on the grounds that the guilty plea was voluntary and waived all defenses and nonjurisdictional defects④ in any prior stage of the proceedings, and that the findings of the state court in 1965 clearly required rejection of Alford’s claim that he was denied effective assistance of counsel⑤ prior to pleading guilty.",
+   "zh": "阿尔福德向州法院寻求**定罪后救济**⟦S1⟧。所提主张之一是：其有罪答辩因系恐惧与胁迫的产物而无效。听证后，州法院于1965年认定，该答辩系在合格律师的建议下、面对控方强有力的案情而“自愿、明知且理解后果地”作出。此后，阿尔福德申请人身保护令状，先向美国北卡罗来纳州中区联邦地区法院提出，后又诉至第四巡回上诉法院。两级法院均基于州法院的认定——阿尔福德系自愿且明知地同意认罪——驳回了申请。1967年，阿尔福德再次向北卡罗来纳州中区联邦地区法院申请人身保护令状。该院未经**证据听证**⟦S2⟧，再次驳回救济，理由是该有罪答辩系自愿作出，放弃了一切抗辩及先前程序中的**非管辖性瑕疵**⟦S3⟧，且州法院1965年的认定清楚表明，必须驳回阿尔福德关于认罪前被剥夺**有效律师帮助**⟦S4⟧的主张。",
+   "green": [
+    "① coercion /kəʊˈɜːʃn/ n. 胁迫；强制；用法：the product of fear and coercion 恐惧与胁迫的产物。",
+    "② petition / petitioned /pəˈtɪʃn/ v. 申请；请求；用法：petition for a writ of habeas corpus 申请人身保护令状。",
+    "③ waive / waived /weɪv/ v. 放弃；用法：waived all defenses 放弃一切抗辩。"
+   ],
+   "blue": [
+    "① 定罪后救济（post-conviction relief）：判决生效后，被告针对定罪或量刑寻求的救济程序，包括人身保护令等。",
+    "② 证据听证（evidentiary hearing）：法院就事实争议听取证据的听证程序。",
+    "③ 非管辖性瑕疵（nonjurisdictional defects）：不涉及法院管辖权的程序瑕疵；有罪答辩通常视为予以放弃。",
+    "④ 有效律师帮助（effective assistance of counsel）：第六修正案保障的辩护质量底线；判断标准含“表现欠缺”与“结果受损”两要件。"
+   ],
+   "red": [
+    "①难句：“That court, without an evidentiary hearing, again denied relief on the grounds that the guilty plea was voluntary and waived all defenses and nonjurisdictional defects in any prior stage of the proceedings, and that the findings of the state court in 1965 clearly required rejection of Alford’s claim that he was denied effective assistance of counsel prior to pleading guilty.” 语法：主句 That court … denied relief；插入语 without an evidentiary hearing 说明程序状态；on the grounds that A and that B 两个 that 从句并列作理由；B 从句中又含 claim that… 同位语从句。翻译时两个理由用“且”并列，同位语从句提前处理为“关于……的主张”。"
+   ]
+  },
+  {
+   "para": "14",
+   "part": 2,
+   "en": "On appeal, a divided panel of the Court of Appeals for the Fourth Circuit reversed on the ground that Alford’s guilty plea was made involuntarily. 405 F. 2d 340 (1968). In reaching its conclusion, the Court of Appeals relied heavily on United States v. Jackson, 390 U. S. 570 (1968), which the court read to require invalidation of the North Carolina statutory framework for the imposition of the death penalty because North Carolina statutes encouraged defendants to waive constitutional rights by the promise of no more than life imprisonment if a guilty plea was offered and accepted. Conceding that Jackson did not require the automatic invalidation of pleas of guilty entered under the North Carolina statutes, the Court of Appeals ruled that Alford’s guilty plea was involuntary because its principal motivation was fear of the death penalty. By this standard, even if both the judge and the jury had possessed the power to impose the death penalty for first-degree murder or if guilty pleas to capital charges had not been permitted, Alford’s plea of guilty to second-degree murder should still have been rejected because impermissibly induced by his desire to eliminate the possibility of a death sentence.6 We noted probable jurisdiction. 394 U. S. 956 (1969). We vacate the judgment of the Court of Appeals and remand the case for further proceedings.",
+   "zh": "上诉后，第四巡回上诉法院的一个意见分歧的**合议庭**以阿尔福德的有罪答辩非自愿为由，推翻原裁定。405 F. 2d 340 (1968)。在得出该结论时，上诉法院主要依据美国诉杰克逊案，390 U. S. 570 (1968)；该院将其解读为：应使北卡罗来纳州判处死刑的**制定法框架**⟦S1⟧无效，因为北卡罗来纳州法律以“若提出并接受有罪答辩则至多判处终身监禁”的承诺，鼓励被告放弃宪法权利。上诉法院承认，杰克逊案并未要求自动使依北卡罗来纳州法律作出的有罪答辩无效；但它仍裁定，阿尔福德的有罪答辩非出于自愿，因为其主要动机是恐惧死刑。按此标准，即使法官与陪审团均有权对一级谋杀判处死刑，或者不允许对死罪指控作有罪答辩，阿尔福德对二级谋杀的有罪答辩仍应被驳回，因为其系为消除死刑可能性的愿望所**不当诱致**⟦S2⟧。⟦N6⟧法院**裁定受理该上诉**⟦S3⟧。394 U. S. 956 (1969)。本院撤销上诉法院的判决，并发回进一步审理。",
+   "green": [
+    "① panel /ˈpænl/ n. 合议庭；用法：a divided panel of the Court of Appeals 意见分歧的合议庭。",
+    "② reverse / reversed /rɪˈvɜːs/ v. 推翻（原判）；用法：reversed on the ground that… 以……为由推翻。",
+    "③ invalidate / invalidation /ɪnˈvælɪdeɪt/ v. 使无效；用法：require invalidation of the statutory framework 使制定法框架无效。",
+    "④ enter / entered /ˈentə/ v. （答辩）被作出；被记录在案；用法：pleas of guilty entered under the statutes 依制定法作出的有罪答辩。"
+   ],
+   "blue": [
+    "① 制定法框架（statutory framework）：州法中就某事项（此处为死刑判处）设定的成文规则体系。",
+    "② 不当诱致（impermissibly induced）：以宪法不容许的方式诱使（答辩）；上诉法院据此认定答辩非自愿。",
+    "③ 裁定受理该上诉（probable jurisdiction）：美国最高法院对直接上诉（如州法院合宪性裁定）的受理方式；“noted probable jurisdiction”即裁定受理。"
+   ],
+   "red": [
+    "①难句：“By this standard, even if both the judge and the jury had possessed the power to impose the death penalty for first-degree murder or if guilty pleas to capital charges had not been permitted, Alford’s plea of guilty to second-degree murder should still have been rejected because impermissibly induced by his desire to eliminate the possibility of a death sentence.” 语法：By this standard 状语前置；even if A or if B 两个假设条件并列；主句 should still have been rejected 为虚拟推论；because 引出过去分词短语说明原因。翻译时“即使……或者……”保留双重假设，结论用“仍应被驳回”。"
+   ]
+  },
+  {
+   "en": "¶  15　We held in Brady v. United States, 397 U. S. 742 (1970), that a plea of guilty which would not have been entered except for the defendant’s desire to avoid a possible death penalty and to limit the maximum penalty to life imprisonment or a term of years was not for that reason compelled within the meaning of the Fifth Amendment. Jackson established no new test for determining the validity of guilty pleas. The standard was and remains whether the plea represents a voluntary and intelligent choice among the alternative courses of action open to the defendant. See Boykin v. Alabama, 395 U. S. 238, 242 (1969); Machibroda v. United States, 368 U. S. 487, 493 (1962); Kercheval v. United States, 274 U. S. 220, 223 (1927). That he would not have pleaded except for the opportunity to limit the possible penalty does not necessarily demonstrate that the plea of guilty was not the product of a free and rational choice, especially where the defendant was represented by competent counsel whose advice was that the plea would be to the defendant’s advantage. The standard fashioned and applied by the Court of Appeals was therefore erroneous and we would, without more, vacate and remand the case for further proceedings with respect to any other claims of Alford which are properly before that court, if it were not for other circumstances appearing in the record which might seem to warrant an affirmance of the Court of Appeals.",
+   "zh": "本院在布雷迪诉美国案，397 U. S. 742 (1970) 中裁定：有罪答辩若非因被告希望避免可能的死刑、并将最高刑罚限制为终身监禁或有期监禁便不会作出，并不因此属于第五修正案意义上的“受强迫”。杰克逊案并未确立判断有罪答辩有效性的新标准。该标准过去是、现在仍然是：答辩是否体现被告在现有可选方案中作出的自愿且明智的选择。见博伊金诉阿拉巴马州案，395 U. S. 238, 242 (1969)；马奇布罗达诉美国案，368 U. S. 487, 493 (1962)；克切瓦尔诉美国案，274 U. S. 220, 223 (1927)。“若非有机会限制可能的刑罚便不会认罪”这一事实，并不必然表明有罪答辩不是自由且理性选择的产物——尤其当被告由合格律师代理、而律师的建议是认罪对被告有利时。因此，上诉法院所塑造并适用的标准是错误的；若非案卷中还有其他看似支持维持上诉法院裁定之情节，本院本应径行撤销并发回，就阿尔福德在该院适当提出的其他主张进一步审理。",
+   "green": [
+    "① enter / entered /ˈentə/ v. （答辩）被作出；用法：a plea which would not have been entered 若非……便不会作出的答辩。",
+    "② fashion / fashioned /ˈfæʃn/ v. 塑造；制定；用法：the standard fashioned and applied by the Court of Appeals 上诉法院塑造并适用的标准。",
+    "③ remand / remanded /rɪˈmɑːnd/ v. 发回（重审）；用法：vacate and remand the case 撤销并发回案件。"
+   ],
+   "blue": [],
+   "red": [
+    "①难句：“That he would not have pleaded except for the opportunity to limit the possible penalty does not necessarily demonstrate that the plea of guilty was not the product of a free and rational choice, especially where the defendant was represented by competent counsel whose advice was that the plea would be to the defendant’s advantage.” 语法：That 引导主语从句作全句主语；except for 引出反事实条件；not necessarily 为部分否定；especially where 从句补充说明情形，内含 whose 定语从句与 that 表语从句。翻译时主语从句用“「若非……便不会认罪」这一事实”外置，避免头重。"
+   ]
+  },
+  {
+   "en": "¶  16　As previously recounted, after Alford’s plea of guilty was offered and the State’s case was placed before the judge, Alford denied that he had committed the murder, but reaffirmed his desire to plead guilty to avoid a possible death sentence and to limit the penalty to the 30-year maximum provided for second-degree murder.",
+   "zh": "如前所述，在阿尔福德提出有罪答辩、控方案情呈于法官面前之后，阿尔福德否认自己实施了谋杀，但仍重申希望作有罪答辩，以避免可能的死刑，并将刑罚限制在二级谋杀三十年监禁的最高刑罚之内。",
+   "green": [],
+   "blue": [],
+   "red": [
+    "①难句：“As previously recounted, after Alford’s plea of guilty was offered and the State’s case was placed before the judge, Alford denied that he had committed the murder, but reaffirmed his desire to plead guilty to avoid a possible death sentence and to limit the penalty to the 30-year maximum provided for second-degree murder.” 语法：As previously recounted 为插入性状语；after 引导时间状语从句（含并列被动结构）；主句 Alford denied that… but reaffirmed…；to avoid 与 to limit 两个不定式并列作 reaffirmed 的目的状语；provided for 过去分词修饰 maximum。"
+   ]
+  },
+  {
+   "en": "¶  17　Ordinarily, a judgment of conviction① resting on a plea of guilty is justified by the defendant’s admission② that he committed the crime charged against him and his consent that judgment be entered without a trial of any kind. The plea usually subsumes both elements, and justifiably so, even though there is no separate, express admission by the defendant that he committed the particular acts claimed to constitute the crime charged in the indictment. See Brady v. United States, supra, at 748; McCarthy v. United States, 394 U. S. 459, 466 (1969). Here Alford entered his plea but accompanied it with the statement that he had not shot the victim.",
+   "zh": "通常，基于有罪答辩的**有罪判决**⟦S1⟧，其正当性来自被告**承认**⟦S2⟧自己实施了所指控的犯罪，并同意不经任何审判即作出判决。有罪答辩通常同时包含这两个要素，而且理应如此——即使被告没有另行明确承认实施了据以构成起诉书所指犯罪的具体行为。见布雷迪诉美国案，前引，at 748；麦卡锡诉美国案，394 U. S. 459, 466 (1969)。本案中，阿尔福德作出了答辩，但同时声明他并未开枪射击被害人。",
+   "green": [
+    "① judgment /ˈdʒʌdʒmənt/ n. 判决；用法：judgment of conviction 定罪判决；judgment be entered 作出判决。",
+    "② admission /ədˈmɪʃn/ n. 承认；用法：admission of guilt 有罪承认；an express admission 明确承认。",
+    "③ enter / entered /ˈentə/ v. （判决）被作出；用法：judgment be entered without a trial 不经审判作出判决。"
+   ],
+   "blue": [
+    "① 有罪判决（judgment of conviction）：法院根据有罪裁决或有罪答辩作出的定罪判决；是上诉与定罪后救济的对象。",
+    "② 有罪承认（admission of guilt）：被告对实施犯罪行为的承认；通常被理解为有罪答辩的组成部分。"
+   ],
+   "red": [
+    "①难句：“The plea usually subsumes both elements, and justifiably so, even though there is no separate, express admission by the defendant that he committed the particular acts claimed to constitute the crime charged in the indictment.” 语法：主句 The plea … subsumes both elements；and justifiably so 为省略式补充；even though 让步从句中，that 从句修饰 admission，内含 claimed to constitute 过去分词短语修饰 acts。翻译时“即使……没有另行明确承认……”用破折号与主句衔接。"
+   ]
+  },
+  {
+   "en": "¶  18　If Alford’s statements were to be credited as sincere assertions of his innocence, there obviously existed a factual and legal dispute between him and the State. Without more, it might be argued that the conviction entered on his guilty plea was invalid, since his assertion of innocence① negatived any admission of guilt, which, as we observed last Term in Brady, is normally “[c]entral to the plea and the foundation for entering judgment against the defendant . . . .” 397 U. S., at 748.",
+   "zh": "如果阿尔福德的陈述应被视为其真诚的**无罪主张**⟦S1⟧，那么他与州之间显然存在事实和法律上的争议。仅就此而言，或许可以主张：基于其有罪答辩作出的有罪判决无效，因为其无罪主张否定了任何有罪承认；而正如本院上个开庭期在布雷迪案中所指出的，有罪承认通常是“答辩的核心，也是对被告作出判决的基础……”。397 U. S., at 748。",
+   "green": [
+    "① entered / entering /ˈentəd/ v. （定罪）被作出；用法：the conviction entered on his guilty plea 基于其有罪答辩作出的定罪；entering judgment 作出判决。"
+   ],
+   "blue": [
+    "① 无罪主张（assertion of innocence）：被告声称自己未实施犯罪的主张；与有罪答辩并存时形成所谓“阿尔福德式”问题。"
+   ],
+   "red": [
+    "①难句：“Without more, it might be argued that the conviction entered on his guilty plea was invalid, since his assertion of innocence negatived any admission of guilt, which, as we observed last Term in Brady, is normally ‘[c]entral to the plea and the foundation for entering judgment against the defendant . . . .’” 语法：Without more 条件状语；主句 it might be argued that… 为被动句式；since 原因从句；which 非限制性定语从句修饰 admission of guilt，内含插入语 as we observed last Term in Brady。翻译时“仅就此而言”保留条件语气，插入语以“正如本院……所指出的”体现。"
+   ]
+  },
+  {
+   "en": "¶  19　In addition to Alford’s statement, however, the court had heard an account of the events on the night of the murder, including information from Alford’s acquaintances that he had departed from his home with his gun stating his intention to kill and that he had later declared that he had carried out his intention. Nor had Alford wavered in his desire to have the trial court determine his guilt without a jury trial①. Although denying the charge against him, he nevertheless preferred the dispute between him and the State to be settled by the judge in the context of a guilty plea proceeding② rather than by a formal trial③. Thereupon, with the State’s telling evidence and Alford’s denial before it, the trial court proceeded to convict and sentence Alford for second-degree murder.",
+   "zh": "然而，除阿尔福德的陈述外，法院还听取了案发当晚事件的陈述，包括阿尔福德的熟人提供的情况：他曾携带枪支离开家，表示要杀人，后来又声称已实施该意图。阿尔福德也从未动摇过由初审法院在不经**陪审团审判**⟦S1⟧的情况下认定其罪责的意愿。尽管否认对自己的指控，他仍宁愿由法官在**有罪答辩程序**⟦S2⟧中解决他与州之间的争议，而非经由**正式审判**⟦S3⟧。于是，面对控方有力的证据与阿尔福德的否认，初审法院着手对阿尔福德作出二级谋杀的有罪判决并量刑。",
+   "green": [
+    "① waver / wavered /ˈweɪvə/ v. 动摇；犹豫；用法：Nor had Alford wavered in his desire… 阿尔福德也从未动摇过……的意愿。",
+    "② convict / convicted /kənˈvɪkt/ v. 定罪；用法：proceeded to convict and sentence 着手定罪并量刑。"
+   ],
+   "blue": [
+    "① 陪审团审判（jury trial）：由陪审团认定事实并作出裁决的审判；刑事被告享有由公正陪审团审判的宪法权利，但可放弃。",
+    "② 有罪答辩程序（guilty plea proceeding）：以接受有罪答辩为核心的简易程序；不经完整庭审即作出定罪。",
+    "③ 正式审判（formal trial）：含完整的举证、质证与裁判环节的审判程序。"
+   ],
+   "red": [
+    "①难句：“Although denying the charge against him, he nevertheless preferred the dispute between him and the State to be settled by the judge in the context of a guilty plea proceeding rather than by a formal trial.” 语法：Although denying… 为让步状语（分词短语，逻辑主语为 he）；主句谓语 preferred，宾语为 the dispute … to be settled（被动不定式复合结构）；in the context of 与 rather than by 对照两个程序场景。翻译时“宁愿……而非……”保留对比。"
+   ]
+  },
+  {
+   "para": "20",
+   "part": 1,
+   "en": "¶  20　State and lower federal courts are divided upon whether a guilty plea can be accepted when it is accompanied by protestations of innocence and hence contains only a waiver of trial but no admission of guilt. Some courts, giving expression to the principle that “[o]ur law only authorizes a conviction where guilt is shown,” Harris v. State, 76 Tex. Cr. R. 126, 131, 172 S. W. 975, 977 (1915), require that trial judges reject such pleas. See, e. g., Hulsey v. United States, 369 F. 2d 284, 287 (CA5 1966); United States ex rel. Elksnis v. Gilligan, 256 F. Supp. 244, 255-257 (SDNY 1966); People v. Morrison, 348 Mich. 88, 81 N. W. 2d 667 (1957); State v. Reali, 26 N. J. 222, 139 A. 2d 300 (1958); State v. Leyba, 80 N. M. 190, 193, 453 P. 2d 211, 214 (1969); State v. Stacy, 43 Wash. 2d 358, 361-364, 261 P. 2d 400, 402-403 (1953).",
+   "zh": "州法院与下级联邦法院对于以下问题存在分歧：当有罪答辩伴随无罪声明、因而仅包含放弃审判而无有罪承认时，是否可以接受。一些法院依据“我国法律仅在证明有罪时才授权定罪”这一原则，要求初审法官拒绝此类答辩。见，例如，赫尔西诉美国案，369 F. 2d 284, 287 (CA5 1966)；美国联邦政府依职诉埃尔克斯尼斯诉吉利根案，256 F. Supp. 244, 255-257 (SDNY 1966)；莫里森案，348 Mich. 88, 81 N. W. 2d 667 (1957)；雷亚利案，26 N. J. 222, 139 A. 2d 300 (1958)；莱巴案，80 N. M. 190, 193, 453 P. 2d 211, 214 (1969)；斯泰西案，43 Wash. 2d 358, 361-364, 261 P. 2d 400, 402-403 (1953)。",
+   "green": [],
+   "blue": [],
+   "red": [
+    "①难句：“State and lower federal courts are divided upon whether a guilty plea can be accepted when it is accompanied by protestations of innocence and hence contains only a waiver of trial but no admission of guilt.” 语法：be divided upon 后接 whether 宾语从句；该从句内含 when 时间/条件从句，其中 accompanied by 与 contains 通过 hence 构成因果链。翻译时“伴随……因而仅包含……”保留因果衔接。"
+   ]
+  },
+  {
+   "para": "20",
+   "part": 2,
+   "en": "But others have concluded that they should not “force any defense on a defendant in a criminal case,” particularly when advancement of the defense might “end in disaster . . . .” Tremblay v. Overholser, 199 F. Supp. 569, 570 (DC 1961). They have argued that, since “guilt, or the degree of guilt, is at times uncertain and elusive,” “[a]n accused, though believing in or entertaining doubts respecting his innocence, might reasonably conclude a jury would be convinced of his guilt and that he would fare better in the sentence by pleading guilty . . . .” McCoy v. United States, 124 U. S. App. D. C. 177, 179, 363 F. 2d 306, 308 (1966). As one state court observed, nearly a century ago, “[r]easons other than the fact that he is guilty may induce a defendant to so plead, . . . [and] [h]e must be permitted to judge for himself in this respect.” State v. Kaufman, 51 Iowa 578, 580, 2 N. W. 275, 276 (1879) (dictum). Accord, e. g., Griffin v. United States, 132 U. S. App. D. C. 108, 405 F. 2d 1378 (1968); Bruce v. United States, 126 U. S. App. D. C. 336, 342-343, 379 F. 2d 113, 119-120 (1967); City of Burbank v. General Electric Co., 329 F. 2d 825, 835 (CA9 1964) (dictum); State v. Martinez, 89 Idaho 129, 138, 403 P. 2d 597, 602-603 (1965); People v. Hetherington, 379 Ill. 71, 39 N. E. 2d 361 (1942); State ex rel. Crossley v. Tahash, 263 Minn. 299, 307-308, 116 N. W. 2d 666, 672 (1962); Commonwealth v. Cottrell, 433 Pa. 177, 249 A. 2d 294 (1969). Cf. United States ex rel. Brown v. LaVallee, 424 F. 2d 457 (CA2 1970).7",
+   "zh": "但其他法院则认为，不应“将任何辩护强加于刑事被告”，尤其当推进该辩护可能“以灾难告终……”时。特伦布莱诉奥弗霍尔瑟案，199 F. Supp. 569, 570 (DC 1961)。它们论证道：既然“有罪与否、罪责轻重有时并不确定、难以捉摸”，“被告即使相信或怀疑自己无罪，也可能合理判断陪审团会被说服认定其有罪，从而认为认罪后在量刑上处境更好……”。麦科伊诉美国案，124 U. S. App. D. C. 177, 179, 363 F. 2d 306, 308 (1966)。正如一个州法院近一个世纪前所指出的：“使被告作此答辩的，可能是除其有罪之外的其他理由……［并且］在这方面必须允许他自行判断。”考夫曼案，51 Iowa 578, 580, 2 N. W. 275, 276 (1879)（附带意见）。同旨，见，例如，格里芬诉美国案，132 U. S. App. D. C. 108, 405 F. 2d 1378 (1968)；布鲁斯诉美国案，126 U. S. App. D. C. 336, 342-343, 379 F. 2d 113, 119-120 (1967)；伯班克市诉通用电气公司案，329 F. 2d 825, 835 (CA9 1964)（附带意见）；马丁内斯案，89 Idaho 129, 138, 403 P. 2d 597, 602-603 (1965)；赫瑟林顿案，379 Ill. 71, 39 N. E. 2d 361 (1942)；克罗斯利诉塔哈什案，263 Minn. 299, 307-308, 116 N. W. 2d 666, 672 (1962)；科特雷尔案，433 Pa. 177, 249 A. 2d 294 (1969)。参较美国联邦政府依职布朗诉拉瓦利案，424 F. 2d 457 (CA2 1970)。⟦N7⟧",
+   "green": [
+    "① induce / induced /ɪnˈdjuːs/ v. 诱使；激发；用法：induce a defendant to so plead 促使被告作此答辩。",
+    "② dictum /ˈdɪktəm/ n. 附带意见；用法：(dictum) 附带意见；不具拘束力。"
+   ],
+   "blue": [],
+   "red": [
+    "①难句：“They have argued that, since ‘guilt, or the degree of guilt, is at times uncertain and elusive,’ ‘[a]n accused, though believing in or entertaining doubts respecting his innocence, might reasonably conclude a jury would be convinced of his guilt and that he would fare better in the sentence by pleading guilty . . . .’” 语法：主句 They have argued that…；since 原因从句；引语内主句 An accused might reasonably conclude；conclude 后接两个宾语从句（a jury would be convinced… 与 that he would fare better…）；though believing or entertaining 为让步分词结构。翻译保留双层引语与“即使……也可能合理判断……”。"
+   ]
+  },
+  {
+   "en": "¶  21　This Court has not confronted this precise issue, but prior decisions do yield relevant principles. In Lynch v. Overholser, 369 U. S. 705 (1962), Lynch, who had been charged in the Municipal Court of the District of Columbia with drawing and negotiating bad checks, a misdemeanor punishable by a maximum of one year in jail, sought to enter a plea of guilty, but the trial judge refused to accept the plea since a psychiatric report in the judge’s possession indicated that Lynch had been suffering from “a manic depressive psychosis, at the time of the crime charged,” and hence might have been not guilty by reason of insanity. Although at the subsequent trial Lynch did not rely on the insanity defense①, he was found not guilty by reason of insanity and committed for an indeterminate period to a mental institution. On habeas corpus, the Court ordered his release, construing the congressional legislation seemingly authorizing the commitment as not reaching a case where the accused preferred a guilty plea to a plea of insanity. The Court expressly refused to rule that Lynch had an absolute right② to have his guilty plea accepted, see id., at 719, but implied that there would have been no constitutional error had his plea been accepted even though evidence before the judge indicated that there was a valid defense.",
+   "zh": "本院尚未处理这一具体问题，但先前的判例确实提供了相关原则。在林奇诉奥弗霍尔瑟案，369 U. S. 705 (1962) 中，林奇在哥伦比亚特区市法院被控开具并流通空头支票——该**轻罪**最高可判处一年监禁——他试图作有罪答辩，但初审法官拒绝接受，因为其掌握的精神病学报告显示，林奇“在实施被控犯罪时患有躁狂抑郁性精神病”，因而可能因**精神失常**⟦S1⟧而不负刑事责任。尽管在此后的审判中林奇并未依赖精神失常抗辩，他仍被认定因精神失常而不负刑事责任，并被无期限收容于精神病院。在人身保护令审查中，本院命令将其释放，将看似授权收容的国会立法解释为不适用于被告宁愿作有罪答辩而非作精神失常答辩的情形。本院明确拒绝裁定林奇享有要求其有罪答辩被接受的**绝对权利**⟦S2⟧，见同上，at 719；但本院暗示，即使法官面前的证据表明存在有效抗辩，接受其答辩也不存在宪法错误。",
+   "green": [
+    "① misdemeanor /ˌmɪsdɪˈmiːnə/ n. 轻罪；用法：a misdemeanor punishable by one year in jail 可判处一年监禁的轻罪。",
+    "② enter / entered /ˈentə/ v. （答辩）提出；用法：sought to enter a plea of guilty 试图作有罪答辩。",
+    "③ commit / committed /kəˈmɪt/ v. 收容；监禁；用法：committed for an indeterminate period 被无期限收容。"
+   ],
+   "blue": [
+    "① 精神失常抗辩（insanity defense）：被告主张因精神疾病或缺陷而不负刑事责任的抗辩。",
+    "② 绝对权利（absolute right）：不受条件限制的权利；本案中法院拒绝承认被告有要求法院接受其有罪答辩的绝对权利。"
+   ],
+   "red": [
+    "①难句：“In Lynch v. Overholser, 369 U. S. 705 (1962), Lynch, who had been charged in the Municipal Court of the District of Columbia with drawing and negotiating bad checks, a misdemeanor punishable by a maximum of one year in jail, sought to enter a plea of guilty, but the trial judge refused to accept the plea since a psychiatric report in the judge’s possession indicated that Lynch had been suffering from ‘a manic depressive psychosis, at the time of the crime charged,’ and hence might have been not guilty by reason of insanity.” 语法：主干 Lynch … sought to enter a plea, but the trial judge refused…；who 定语从句与同位语 a misdemeanor… 说明林奇及其所涉罪名；since 原因从句中 indicated that… 内引述精神病学意见，hence 引出结论。翻译时同位语用破折号插入。"
+   ]
+  },
+  {
+   "en": "¶  22　The issue in Hudson v. United States, 272 U. S. 451 (1926), was whether a federal court has power to impose a prison sentence after accepting a plea of nolo contendere, a plea by which a defendant does not expressly admit his guilt, but nonetheless waives his right to a trial and authorizes the court for purposes of the case to treat him as if he were guilty.8 The Court held that a trial court does have such power, and, except for the cases which were rejected in Hudson,9 the federal courts have uniformly followed this rule, even in cases involving moral turpitude①. Bruce v. United States, supra, at 343 n. 20, 379 F. 2d, at 120 n. 20 (dictum). See, e. g., Lott v. United States, 367 U. S. 421 (1961) (fraudulent evasion of income tax); Sullivan v. United States, 348 U. S. 170 (1954) (ibid.); Farnsworth v. Zerbst, 98 F. 2d 541 (CA5 1938) (espionage); Pharr v. United States, 48 F. 2d 767 (CA6 1931) (misapplication of bank funds); United States v. Bagliore, 182 F. Supp. 714 (EDNY 1960) (receiving stolen property). Implicit in the nolo contendere cases is a recognition that the Constitution does not bar imposition of a prison sentence upon an accused who is unwilling expressly to admit his guilt but who, faced with grim alternatives, is willing to waive his trial and accept the sentence.",
+   "zh": "哈德森诉美国案，272 U. S. 451 (1926) 的问题是：联邦法院在接受不争辩答辩后，是否有权判处监禁刑。不争辩答辩是被告不明确承认有罪、但放弃审判权并授权法院在本案中将其按有罪对待的答辩。⟦N8⟧本院裁定，初审法院确有此权；除哈德森案所拒绝的判例之外，⟦N9⟧联邦法院一律遵循这一规则，即使案件涉及**道德败坏**⟦S1⟧。布鲁斯诉美国案，前引，at 343 n. 20, 379 F. 2d, at 120 n. 20（附带意见）。见，例如，洛特诉美国案，367 U. S. 421 (1961)（欺诈性逃税）；沙利文诉美国案，348 U. S. 170 (1954)（同上）；法恩斯沃思诉泽布斯特案，98 F. 2d 541 (CA5 1938)（间谍活动）；法尔诉美国案，48 F. 2d 767 (CA6 1931)（挪用银行资金）；美国诉巴利奥雷案，182 F. Supp. 714 (EDNY 1960)（收受赃物）。不争辩答辩诸判例中隐含着一项承认：对于不愿明确承认有罪、但面对严峻选择愿意放弃审判并接受刑罚的被告，宪法不禁止对其判处监禁刑。",
+   "green": [
+    "① fraudulent /ˈfrɔːdjʊlənt/ adj. 欺诈性的；用法：fraudulent evasion of income tax 欺诈性逃税。",
+    "② espionage /ˈespɪənɑːʒ/ n. 间谍活动；用法：convicted of espionage 被判间谍罪。"
+   ],
+   "blue": [
+    "① 道德败坏（moral turpitude /ˌmɒrəl ˈtɜːpɪtjuːd/）：违背社会正义、诚实或善良风俗的行为；常用于弹劾证人、移民法与律师惩戒。"
+   ],
+   "red": [
+    "①难句：“Implicit in the nolo contendere cases is a recognition that the Constitution does not bar imposition of a prison sentence upon an accused who is unwilling expressly to admit his guilt but who, faced with grim alternatives, is willing to waive his trial and accept the sentence.” 语法：全句为倒装——表语 Implicit in the nolo contendere cases 前置，主语 a recognition 后置；that 同位语从句说明 recognition；从句中两个 who 定语从句并列修饰 accused，第二个内含 faced with grim alternatives 过去分词状语。翻译时按汉语语序还原为“不争辩答辩诸判例中隐含着……”。"
+   ]
+  },
+  {
+   "en": "¶  23　These cases would be directly in point if Alford had simply insisted on his plea but refused to admit the crime. The fact that his plea was denominated a plea of guilty rather than a plea of nolo contendere is of no constitutional significance with respect to the issue now before us, for the Constitution is concerned with the practical consequences, not the formal categorizations, of state law. See Smith v. Bennett, 365 U. S. 708, 712 (1961); Jones v. United States, 362 U. S. 257, 266 (1960). Cf. Kermarec v. Compagnie Generale Transatlantique, 358 U. S. 625, 630-632 (1959). Thus, while most pleas of guilty consist of both a waiver of trial and an express admission of guilt, the latter element is not a constitutional requisite① to the imposition of criminal penalty. An individual accused of crime may voluntarily, knowingly, and understandingly consent to the imposition of a prison sentence even if he is unwilling or unable to admit his participation in the acts constituting the crime.",
+   "zh": "如果阿尔福德只是坚持其答辩而拒绝承认犯罪，这些判例本可直接适用。其答辩被称为有罪答辩而非不争辩答辩，这一事实对当前问题并无宪法意义，因为宪法关注的是州法的实际后果，而非形式分类。见史密斯诉贝内特案，365 U. S. 708, 712 (1961)；琼斯诉美国案，362 U. S. 257, 266 (1960)。参较凯尔马雷克诉大西洋通用海运公司案，358 U. S. 625, 630-632 (1959)。因此，尽管多数有罪答辩同时包含放弃审判与明确承认有罪，后一要素并非判处刑事刑罚的**宪法要件**⟦S1⟧。被控犯罪的个人即使不愿或不能承认自己参与了构成犯罪的行为，也可以自愿、明知且理解后果地同意接受监禁刑。",
+   "green": [
+    "① denominate / denominated /dɪˈnɒmɪneɪt/ v. 把……称为；命名；用法：his plea was denominated a plea of guilty 其答辩被称为有罪答辩。",
+    "② waive / waiver /weɪv/ v. 放弃；用法：a waiver of trial and an express admission of guilt 放弃审判与明确承认有罪。"
+   ],
+   "blue": [
+    "① 宪法要件（constitutional requisite）：宪法所要求的要件；本案指明确承认有罪并非判处刑罚的宪法要件。"
+   ],
+   "red": [
+    "①难句：“Thus, while most pleas of guilty consist of both a waiver of trial and an express admission of guilt, the latter element is not a constitutional requisite to the imposition of criminal penalty.” 语法：while 引导让步状语从句（“尽管”），主句 the latter element is not a constitutional requisite；to the imposition 为后置定语。翻译时“尽管……后一要素并非……”的让步转折须保留，不要把 while 误读为“当……时”。"
+   ]
+  },
+  {
+   "para": "24",
+   "part": 1,
+   "en": "¶  24　Nor can we perceive any material difference between a plea that refuses to admit commission of the criminal act and a plea containing a protestation of innocence when, as in the instant case, a defendant intelligently concludes that his interests require entry of a guilty plea and the record before the judge contains strong evidence of actual guilt①. Here the State had a strong case of first-degree murder against Alford. Whether he realized or disbelieved his guilt, he insisted on his plea because in his view he had absolutely nothing to gain by a trial and much to gain by pleading. Because of the overwhelming evidence against him, a trial was precisely what neither Alford nor his attorney desired.",
+   "zh": "本院也看不出以下两种答辩之间有何实质区别：一种拒绝承认实施犯罪行为，另一种包含无罪声明；只要像本案一样，被告明智地认定其利益要求作出有罪答辩，且法官面前的案卷包含证明**实际有罪**⟦S1⟧的有力证据。本案中，州针对阿尔福德的一级谋杀案情很有力。无论他是否认识到或是否相信自己的罪责，他坚持认罪，因为在他看来，接受审判有百害而无一利，而认罪则获益良多。由于针对他的证据压倒性，审判恰恰是阿尔福德与其律师都不愿要的。",
+   "green": [
+    "① perceive /pəˈsiːv/ v. 察觉；认为；用法：Nor can we perceive any material difference 本院也看不出任何实质区别。",
+    "② entry /ˈentri/ n. 作出；登记；用法：entry of a guilty plea 作出有罪答辩；entry of judgment 作出判决。"
+   ],
+   "blue": [
+    "① 实际有罪（actual guilt）：被告事实上实施了犯罪；与程序上的有罪认定相对。"
+   ],
+   "red": [
+    "①难句：“Nor can we perceive any material difference between a plea that refuses to admit commission of the criminal act and a plea containing a protestation of innocence when, as in the instant case, a defendant intelligently concludes that his interests require entry of a guilty plea and the record before the judge contains strong evidence of actual guilt.” 语法：Nor 置于句首引起部分倒装（can we perceive）；between A and B 说明两种答辩；when 条件状语从句内含 as in the instant case 插入语与 that 宾语从句，该从句中 interests require 后接虚拟含义的 entry。否定前置在译文中保留“也看不出”。"
+   ]
+  },
+  {
+   "para": "24",
+   "part": 2,
+   "en": "Confronted with the choice between a trial for first-degree murder, on the one hand, and a plea of guilty to second-degree murder, on the other, Alford quite reasonably chose the latter and thereby limited the maximum penalty to a 30-year term. When his plea is viewed in light of the evidence against him, which substantially negated his claim of innocence and which further provided a means by which the judge could test whether the plea was being intelligently entered, see McCarthy v. United States, supra, at 466-467 (1969),10 its validity cannot be seriously questioned. In view of the strong factual basis② for the plea demonstrated by the State and Alford’s clearly expressed desire to enter it despite his professed belief in his innocence, we hold that the trial judge did not commit constitutional error③ in accepting it.11",
+   "zh": "面对一级谋杀审判与二级谋杀有罪答辩之间的选择，阿尔福德相当合理地选择了后者，从而将最高刑罚限制为三十年监禁。结合针对他的证据来看——这些证据实质上否定了其无罪主张，并进一步为法官提供了检验其答辩是否明智作出的手段——其答辩的有效性无法被认真质疑。见麦卡锡诉美国案，前引，at 466-467 (1969)。⟦N10⟧鉴于州所证明的答辩的强有力**事实基础**⟦S1⟧，以及阿尔福德虽声称相信自身无辜却清楚表达的认罪意愿，本院裁定：初审法官接受该答辩未犯宪法错误。⟦N11⟧",
+   "green": [
+    "① negate / negated /nɪˈɡeɪt/ v. 否定；使无效；用法：substantially negated his claim of innocence 实质上否定了其无罪主张。",
+    "② enter / entered /ˈentə/ v. （答辩）被作出；用法：whether the plea was being intelligently entered 答辩是否系明智作出。"
+   ],
+   "blue": [
+    "① 事实基础（factual basis）：法院在接受有罪答辩前须确认案卷中存在支持该答辩的事实依据（Fed. R. Crim. P. 11）；其功能是防止无罪者被错误定罪。"
+   ],
+   "red": [
+    "①难句：“When his plea is viewed in light of the evidence against him, which substantially negated his claim of innocence and which further provided a means by which the judge could test whether the plea was being intelligently entered, see McCarthy v. United States, supra, at 466-467 (1969), its validity cannot be seriously questioned.” 语法：When 引导状语从句，两个 which 定语从句并列修饰 evidence；第二个 which 内含 by which 与 whether 从句；see… 为插入的引证；主句 its validity cannot be seriously questioned。翻译时插入引证置于括号内，避免打断“结合证据看……其有效性”的主干。"
+   ]
+  },
+  {
+   "en": "¶  25　Relying on United States v. Jackson, supra, Alford now argues in effect that the State should not have allowed him this choice but should have insisted on proving him guilty of murder in the first degree. The States in their wisdom may take this course by statute or otherwise and may prohibit the practice of accepting pleas to lesser included offenses under any circumstances.12 But this is not the mandate of the Fourteenth Amendment and the Bill of Rights. The prohibitions against involuntary or unintelligent pleas should not be relaxed, but neither should an exercise in arid logic render those constitutional guarantees counterproductive and put in jeopardy the very human values they were meant to preserve.",
+   "zh": "阿尔福德现依据美国诉杰克逊案，前引，主张：州本不应允许他作此选择，而应坚持证明其犯有一级谋杀罪。各州可依其智慧通过制定法或其他方式采取这种做法，并可禁止在任何情况下接受对较轻的包含罪的答辩。⟦N12⟧但这并非第十四修正案与《权利法案》的要求。对非自愿或不明智答辩的禁止不应放松，但同样不应让一场**枯燥逻辑**⟦S2⟧的推演使这些宪法保障**适得其反**⟦S3⟧，并危及其本欲维护的人性价值。",
+   "green": [
+    "① statute / statutes /ˈstætʃuːt/ n. 制定法；成文法；用法：by statute 依制定法；North Carolina statutes 北卡罗来纳州制定法。",
+    "② arid /ˈærɪd/ adj. 枯燥的；干瘪的；用法：an exercise in arid logic 枯燥逻辑的推演。",
+    "③ counterproductive /ˌkaʊntəprəˈdʌktɪv/ adj. 适得其反的；用法：render those constitutional guarantees counterproductive 使那些宪法保障适得其反。"
+   ],
+   "blue": [],
+   "red": [
+    "①难句：“The prohibitions against involuntary or unintelligent pleas should not be relaxed, but neither should an exercise in arid logic render those constitutional guarantees counterproductive and put in jeopardy the very human values they were meant to preserve.” 语法：由 but 连接两个分句；第二分句以 neither 前置引起部分倒装（should an exercise … render … and put …）；they were meant to preserve 为省略关系代词 that 的定语从句修饰 values。翻译时保留“不应放松……但同样不应……”的双重否定结构。"
+   ]
+  },
+  {
+   "en": "¶  26　The Court of Appeals for the Fourth Circuit was in error to find Alford’s plea of guilty invalid because it was made to avoid the possibility of the death penalty. That court’s judgment directing the issuance of the writ of habeas corpus is vacated and the case is remanded to the Court of Appeals for further proceedings consistent with this opinion.",
+   "zh": "第四巡回上诉法院以阿尔福德的有罪答辩系为避免死刑可能性而作出为由，认定其无效，这是错误的。本院撤销该院指示签发人身保护令状的判决，并将案件发回上诉法院，依本意见进一步审理。",
+   "green": [],
+   "blue": [],
+   "red": [
+    "①难句：“The Court of Appeals for the Fourth Circuit was in error to find Alford’s plea of guilty invalid because it was made to avoid the possibility of the death penalty.” 语法：主干 … was in error to find … invalid 为“认定……错误”的固定表达；because 从句说明“错在哪里”——上诉法院的错误不在于事实判断，而在于法律标准。翻译时“认定其无效，这是错误的”把评判焦点放在“认定”这一行为上。"
+   ]
+  },
+  {
+   "en": "¶  27　It is so ordered.",
+   "zh": "特此裁定。",
+   "green": [],
+   "blue": [],
+   "red": []
+  },
+  {
+   "en": "¶  28　MR. JUSTICE BLACK, while adhering to his belief that United States v. Jackson, 390 U. S. 570, was wrongly decided, concurs in the judgment and in substantially all of the opinion in this case.",
+   "zh": "布莱克大法官虽然坚持认为美国诉杰克逊案，390 U. S. 570，判决有误，但对本案判决持协同意见，并基本同意本案法院意见的全部内容。",
+   "green": [],
+   "blue": [],
+   "red": [
+    "①难句：“MR. JUSTICE BLACK, while adhering to his belief that United States v. Jackson, 390 U. S. 570, was wrongly decided, concurs in the judgment and in substantially all of the opinion in this case.” 语法：while adhering to… 为让步状语，说明“虽不同意该先例、仍同意本案结论”；主句 concurs in the judgment and in substantially all of the opinion 中两个 in 的宾语不同——判决与意见分开表述。翻译时“坚持认为……但对本案判决持协同意见”保留这层区分。"
+   ]
+  },
+  {
+   "en": "MR. JUSTICE BRENNAN, with whom MR. JUSTICE DOUGLAS and MR. JUSTICE MARSHALL join, dissenting.",
+   "zh": "布伦南大法官发表异议意见，道格拉斯大法官和马歇尔大法官加入。",
+   "green": [],
+   "blue": [],
+   "red": []
+  },
+  {
+   "en": "¶  30　Last Term①, this Court held, over my dissent, that a plea of guilty may validly be induced by an unconstitutional threat② to subject the defendant to the risk of death, so long as the plea is entered in open court and the defendant is represented by competent counsel who is aware of the threat, albeit not of its unconstitutionality. Brady v. United States, 397 U. S. 742, 745-758 (1970); Parker v. North Carolina, 397 U. S. 790, 795 (1970). Today the Court makes clear that its previous holding was intended to apply even when the record demonstrates that the actual effect of the unconstitutional threat was to induce a guilty plea from a defendant who was unwilling to admit his guilt.",
+   "zh": "上个**开庭期**⟦S1⟧，本院不顾我的异议，裁定：只要被告在公开法庭作出答辩，且由知悉该威胁（尽管不知其违宪）的合格律师代理，即使有罪答辩是因使被告面临死刑风险的**违宪威胁**⟦S2⟧而诱发，该答辩仍可有效。布雷迪诉美国案，397 U. S. 742, 745-758 (1970)；帕克诉北卡罗来纳州案，397 U. S. 790, 795 (1970)。今日，本院明确：其先前的裁定意在适用于以下情形——即使案卷表明该违宪威胁的实际效果，是诱使一名不愿承认有罪的被告作出有罪答辩。",
+   "green": [
+    "① induced /ɪnˈdjuːst/ v. 诱发；促使；用法：a plea of guilty may validly be induced by a threat 有罪答辩可因威胁而有效诱发。",
+    "② enter / entered /ˈentə/ v. （答辩）被作出；用法：so long as the plea is entered in open court 只要答辩在公开法庭作出。",
+    "③ albeit /ɔːlˈbiːt/ conj. 尽管；虽然；用法：aware of the threat, albeit not of its unconstitutionality 知悉该威胁，尽管不知其违宪。"
+   ],
+   "blue": [
+    "① 开庭期（Term (of Court)）：美国最高法院一年一度的开庭期，通常自 10 月持续至次年 6 月；“October Term, 1970”指 1970 年开庭期。",
+    "② 违宪威胁（unconstitutional threat）：以违反宪法的方式施加的威胁；此处指以死刑风险迫使被告认罪。"
+   ],
+   "red": [
+    "①难句：“Last Term, this Court held, over my dissent, that a plea of guilty may validly be induced by an unconstitutional threat to subject the defendant to the risk of death, so long as the plea is entered in open court and the defendant is represented by competent counsel who is aware of the threat, albeit not of its unconstitutionality.” 语法：主句 this Court held that…；over my dissent 插入语表明异议立场；that 从句中 may be induced by… 被动结构后接 to subject… 不定式说明威胁内容；so long as 条件从句并列两个条件（公开法庭作出答辩；由合格律师代理）；albeit 短语作让步。翻译时“尽管我的异议”与“只要……且……”两层让步须保留。"
+   ]
+  },
+  {
+   "en": "¶  31　I adhere to the view that, in any given case, the influence of such an unconstitutional threat “must necessarily be given weight in determining the voluntariness of a plea.” Parker v. North Carolina, 397 U. S., at 805 (dissent). And, without reaching the question whether due process① permits the entry of judgment upon a plea of guilty accompanied by a contemporaneous denial of acts constituting the crime,13 I believe that at the very least such a denial of guilt is also a relevant factor in determining whether the plea was voluntarily and intelligently made. With these factors in mind, it is sufficient in my view to state that the facts set out in the majority opinion demonstrate that Alford was “so gripped by fear of the death penalty”14 that his decision to plead guilty was not voluntary but was “the product of duress as much so as choice reflecting physical constraint.” Haley v. Ohio, 332 U. S. 596, 606 (1948) (opinion of Frankfurter, J.). Accordingly, I would affirm the judgment of the Court of Appeals.",
+   "zh": "我坚持认为，在任何案件中，此种违宪威胁的影响“在判断答辩是否自愿时都必须予以考虑”。帕克诉北卡罗来纳州案，397 U. S., at 805（异议意见）。并且，在不涉及**正当程序**⟦S1⟧是否允许对伴随同时否认犯罪行为的认罪答辩作出判决这一问题的前提下，⟦N13⟧我认为，至少此种否认有罪也是判断答辩是否自愿且明智作出的相关因素。综合这些因素，本人足以认定：多数意见所述事实表明，阿尔福德“被死刑恐惧牢牢攫住”，⟦N14⟧以致其认罪决定并非自愿，而是“与反映身体强制的选择同等的**胁迫**⟦S2⟧产物”。黑利诉俄亥俄州案，332 U. S. 596, 606 (1948)（弗兰克福特大法官意见）。据此，本人主张维持上诉法院的判决。",
+   "green": [
+    "① adhere /ədˈhɪə/ v. 坚持；遵守；用法：I adhere to the view that… 我坚持认为……",
+    "② entry /ˈentri/ n. 作出；登记；用法：the entry of judgment 作出判决；entry of a guilty plea 作出有罪答辩。",
+    "③ duress /djuˈres/ n. 胁迫；强制；用法：the product of duress 胁迫的产物。"
+   ],
+   "blue": [
+    "① 正当程序（due process）：美国宪法第五、第十四修正案要求的程序公正保障，包括告知、听证、公正裁判者等。"
+   ],
+   "red": [
+    "①难句：“With these factors in mind, it is sufficient in my view to state that the facts set out in the majority opinion demonstrate that Alford was ‘so gripped by fear of the death penalty’ that his decision to plead guilty was not voluntary but was ‘the product of duress as much so as choice reflecting physical constraint.’” 语法：With these factors in mind 状语前置；主句 it is sufficient … to state that…；that 从句内 facts … demonstrate that… 再套一层宾语从句；so … that 结果结构；as much so as 比较结构把 duress 与 choice reflecting physical constraint 并置。翻译时“综合这些因素，本人足以认定”保留递进语气。"
+   ]
+  }
+ ],
+ "footnotes": {
+  "1": "根据北卡罗来纳州法律，一级谋杀应处死刑，除非陪审团建议判处终身监禁：“凡以毒药、埋伏、监禁、饥饿、酷刑或任何其他故意、蓄意且预谋的方式实施杀人，或在实施或企图实施纵火、强奸、抢劫、入室盗窃或其他重罪过程中实施杀人，均视为一级谋杀，应处死刑：但若陪审团在公开宣判时如此建议，刑罚则为州监狱终身监禁，法院并应如此指示陪审团。其他一切杀人行为均视为二级谋杀，应处州监狱二年以上三十年以下监禁。”N. C. Gen. Stat. § 14-17 (1969)。在阿尔福德认罪之时，北卡罗来纳州法律还规定：若对一级谋杀指控的有罪答辩经控方与法院接受，刑罚为终身监禁而非死刑。允许在死罪案件中作有罪答辩的规定于 1969 年废止。见帕克诉北卡罗来纳州案，397 U. S. 790, 792-795 (1970)。依现行北卡罗来纳州法律，被告虽不能对死罪指控作有罪答辩，但仍似可就较轻指控作有罪答辩。",
+  "2": "在陈述案发当晚的事件经过后，阿尔福德称：“我对二级谋杀认罪，因为他们说证据太多了，但我没有开枪打人；不过我替另一个人承担责任。我们这辈子从未发生过争执，我认罪只是因为他们说如果我不认罪，他们就会用毒气处死我，仅此而已。”在回答其律师的提问时，阿尔福德确认他曾多次与律师及家人商议，并已被告知选择不认罪时享有的权利。随后阿尔福德再次确认其对二级谋杀认罪的决定：“问〔阿尔福德的律师〕：你授权我向法庭提出对二级谋杀的有罪答辩？答：是的，先生。问：这样做，你是否再次确认了你在这方面的决定？答：嗯，我还是认罪——是你们大家让我认罪的。我本来主张另一条路，即 circumstantial evidence（间接证据），由陪审团来审我——就二级谋杀。你让我认罪，对吧。我不是——我没有罪，但我认罪。”",
+  "3": "在定罪后救济的州法院听证中，证言确认阿尔福德的律师已充分告知其在不认罪答辩下的权利以及认罪答辩的后果。由于本案案卷明确表明阿尔福德知悉认罪答辩的后果及该答辩所放弃的权利，因此，即使博伊金诉阿拉巴马州案，395 U. S. 238 (1969)，被认定适用于本案所涉事件，也不会产生实质争点。",
+  "4": "在判刑前，初审法官询问了阿尔福德的犯罪前科。阿尔福德回答称，除其他事项外，他曾因谋杀罪被判处十年监禁并服刑六年，曾九次因持械抢劫被定罪，并曾因运输赃物、伪造和携带隐藏武器被定罪。App. 9-11。",
+  "5": "见前注 1。",
+  "6": "因此，如果阿尔福德在 1969 年授权对死罪作有罪答辩的法规废止后，以同样方式作出同样的答辩（见前注 1），则按照上诉法院的推理，该院本应得出相同结果。",
+  "7": "第三种做法是不明确裁定初审法官必须接受还是必须拒绝含有无罪声明的有效答辩，而是将这一决定交由法官合理裁量。见马克斯韦尔诉美国案，368 F. 2d 735, 738-739 (CA9 1966)。",
+  "8": "法院对不争辩答辩有多种不同界定：一方面称其为“实质上的有罪答辩”，美国诉食品与杂货局案，43 F. Supp. 974, 979 (SD Cal. 1942)，维持原判，139 F. 2d 973 (CA9 1943)；另一方面称其为请求法院认定被告罪责的询问，州诉霍普金斯案，27 Del. 306, 88 A. 473 (1913)。参见洛特诉美国案，367 U. S. 421, 426-427 (1961)（克拉克大法官异议意见），21 Am. Jur. 2d, Criminal Law § 497。因此，被告在作不争辩答辩时究竟承认了什么，无法以统一表述精确概括，难以为所有案件提供一致的界定。哈德森案本身亦存含糊：法院一处称该答辩为“就本案而言的有罪承认”，同上，at 455；另一处又引英国权威，将其界定为“被告在非死罪案件中并不直接自认有罪……”，同上，at 453，引 2 W. Hawkins, Pleas of the Crown 466（8th ed. 1824）。该答辩或源于中世纪早期的一种做法：不愿入狱的被告通过向国王支付一笔金钱（finem jacere）以了结案件。见 2 F. Pollock & F. Maitland, History of English Law 517（2d ed. 1909）。15 世纪早期一案例表明，被告在寻求此种和解时并不承认有罪，而只是“将自己置于我主国王的恩典之下，并请求获准缴纳罚金（petit se admittit per finem）”。Anon., Y. B. Hil. 9 Hen. 6, f. 59, pl. 8 (1431)。16 世纪一权威记载，如此答辩的被告“径将自己置于女王的恩典之下，或声明自己无罪……”，W. Lambard, Eirenarcha 427 (1581)。18 世纪一案例区分不争辩答辩与陪审团有罪裁决，指出前者被告可提出无罪证据以减轻刑罚，后者则因认定实际有罪而排除此类证据。Queen v. Templeman, 1 Salk. 55, 91 Eng. Rep. 54 (K. B. 1702)。纵观其历史，不争辩答辩一直被视为：并非明确承认有罪，而是被告同意可将其按有罪处罚的承诺以及对宽宥的请求。《联邦刑事诉讼规则》第 11 条保留了这一区分——法院须确认“答辩存在事实基础”方可接受有罪答辩；而不争辩答辩无类似要求，因为当时认为，允许被告在不被追问实际罪责的情况下作不争辩答辩是可取的。见规则 11 咨询委员会说明。",
+  "9": "布卢姆诉美国案，196 F. 269 (CA7 1912)；夏皮罗诉美国案，196 F. 268 (CA7 1912)；塔克诉美国案，196 F. 260 (CA7 1912)。",
+  "10": "由于保护无辜者以及确保有罪答辩系自由且明智选择之产物十分重要，各州和联邦法院的诸多判例恰当告诫：附有无罪主张的答辩，除非存在事实基础，否则不应接受，见，例如，格里芬诉美国案，132 U. S. App. D. C. 108, 110, 405 F. 2d 1378, 1380 (1968)；布鲁斯诉美国案，前引，at 342, 379 F. 2d, at 119 (1967)；科特雷尔案，433 Pa. 177, 249 A. 2d 294 (1969)；且在法官询问并设法解决“放弃审判”与“主张无罪”之间冲突之前，亦不应接受。见，例如，塞拉诺案，15 N. Y. 2d 304, 308-309, 206 N. E. 2d 330, 332 (1965)；布兰纳案，149 N. C. 559, 563, 63 S. E. 169, 171 (1908)。另见克罗伊特诉美国案，201 F. 2d 33, 36 (CA10 1952)。在联邦法院，《联邦刑事诉讼规则》第 11 条明确规定：除非法院确信答辩存在事实基础，否则不得基于有罪答辩作出判决。",
+  "11": "本院的裁定并不意味着，仅仅因为被告希望认罪，初审法官就必须接受每一项在宪法上有效的有罪答辩。刑事被告在宪法上并不享有要求法院接受其有罪答辩的绝对权利，见林奇诉奥弗霍尔瑟案，369 U. S., at 719（默示）；但各州可通过制定法或其他方式赋予此种权利。同样，各州亦可禁止其法院接受主张无罪的被告的有罪答辩。参较《联邦刑事诉讼规则》第 11 条，其赋予初审法官“拒绝接受有罪答辩……”的裁量权。本院现在无需界定该裁量权的范围。",
+  "12": "北卡罗来纳州不再允许对死罪作有罪答辩，但似乎仍可对较轻的包含罪作有罪答辩。见前注 1。",
+  "13": "各联邦上诉法院对这一问题意见不一。比较麦科伊诉美国案，124 U. S. App. D. C. 177, 179-180, 363 F. 2d 306, 308-309 (1966)；布鲁斯诉美国案，126 U. S. App. D. C. 336, 342 n. 17, 379 F. 2d 113, 119 n. 17 (1967)；格里芬诉美国案，132 U. S. App. D. C. 108, 109-110, 405 F. 2d 1378, 1379-1380 (1968)；马克斯韦尔诉美国案，368 F. 2d 735, 739 n. 3 (CA9 1966)（法院可接受不能或不愿承认有罪的被告的有罪答辩），与克罗斯比诉布里尔利案，404 F. 2d 790, 801-802 (CA3 1968)；贝利诉麦克杜格尔案，392 F. 2d 155, 158 n. 7 (CA4 1968)；赫尔西诉美国案，369 F. 2d 284, 287 (CA5 1966)（有罪答辩若伴随对犯罪一个或多个要素的否认，则存在瑕疵）相比。",
+  "14": "布雷迪诉美国案，397 U. S., at 750。"
+ },
+ "appendix1": {
+  "terms": [
+   [
+    "guilty plea",
+    "有罪答辩",
+    "被告在法庭上承认犯罪、通常换取较轻指控或刑罚的答辩；须自愿且明智。",
+    "全文"
+   ],
+   [
+    "nolo contendere",
+    "不争辩答辩",
+    "不承认有罪但同意法院按有罪处理并接受刑罚的答辩；须经法院许可。",
+    "¶3、¶22"
+   ],
+   [
+    "Alford plea",
+    "阿尔福德认罪",
+    "后人对“有罪答辩＋无罪声明”形态的概括；本案判决本身未使用该名称。",
+    "本案形态"
+   ],
+   [
+    "capital offense / capital crime",
+    "死罪",
+    "依法可判处死刑的犯罪；本判例中两个词互用。",
+    "¶1、¶12"
+   ],
+   [
+    "indictment",
+    "起诉书",
+    "正式指控文书；动词 indict 译“起诉、公诉”。",
+    "¶12"
+   ],
+   [
+    "factual basis",
+    "事实基础",
+    "法院接受有罪答辩前须确认的案卷事实依据。",
+    "¶24、n.10"
+   ],
+   [
+    "protestation of innocence",
+    "无罪声明",
+    "被告在作出有罪答辩的同时声称自己无罪。",
+    "¶4、¶20"
+   ],
+   [
+    "lesser included offense",
+    "较轻的包含罪",
+    "构成要件被较重罪名完全包含的较轻犯罪。",
+    "¶5、¶25"
+   ],
+   [
+    "vacate and remand",
+    "撤销并发回重审",
+    "上诉法院撤销原判决并将案件发回依上诉意见进一步审理。",
+    "¶6、¶26"
+   ],
+   [
+    "probable jurisdiction",
+    "裁定受理该上诉",
+    "美国最高法院对直接上诉的受理方式；“noted probable jurisdiction”即裁定受理。",
+    "¶14"
+   ],
+   [
+    "syllabus",
+    "判例摘要",
+    "判例汇编编者撰写的摘要，非法院意见，不具拘束力。",
+    "卷首"
+   ],
+   [
+    "post-conviction relief",
+    "定罪后救济",
+    "判决生效后针对定罪或量刑寻求的救济程序。",
+    "¶14"
+   ],
+   [
+    "habeas corpus",
+    "人身保护令（状）",
+    "审查拘禁合法性的令状；联邦法院据此审查州定罪。",
+    "¶1、¶14"
+   ],
+   [
+    "voluntary and intelligent choice",
+    "自愿且明智的选择",
+    "有罪答辩合宪性的核心标准。",
+    "¶2、¶15"
+   ],
+   [
+    "competent counsel",
+    "合格律师",
+    "达到合理职业水准的辩护律师。",
+    "¶2、¶15"
+   ],
+   [
+    "Fifth Amendment",
+    "第五修正案",
+    "含不得强迫自证其罪等保障。",
+    "¶2"
+   ],
+   [
+    "Fourteenth Amendment",
+    "第十四修正案",
+    "将正当程序、平等保护等保障适用于各州。",
+    "¶5、¶25"
+   ],
+   [
+    "Bill of Rights",
+    "《权利法案》",
+    "美国宪法前十条修正案。",
+    "¶5、¶25"
+   ],
+   [
+    "concurring opinion",
+    "协同意见",
+    "同意结论但理由不同的单独意见。",
+    "¶7、¶28"
+   ],
+   [
+    "dissenting opinion",
+    "异议意见",
+    "不同意多数意见的单独意见。",
+    "¶7、¶30"
+   ],
+   [
+    "Attorney General",
+    "总检察长",
+    "美国州一级首席法律官；联邦层面为司法部长。",
+    "¶8"
+   ],
+   [
+    "amicus curiae (amici curiae)",
+    "法庭之友",
+    "非案件当事人向法院提交意见或参加辩论者。",
+    "¶10"
+   ],
+   [
+    "trial court",
+    "初审法院",
+    "对案件进行第一审的法院。",
+    "¶1"
+   ],
+   [
+    "life imprisonment",
+    "终身监禁",
+    "终身剥夺自由的刑罚。",
+    "¶1"
+   ],
+   [
+    "death penalty",
+    "死刑",
+    "剥夺生命的刑罚。",
+    "¶1"
+   ],
+   [
+    "prosecutor",
+    "检察官；公诉人",
+    "代表控方提起公诉者。",
+    "¶1"
+   ],
+   [
+    "reduced charge",
+    "降格指控",
+    "经答辩协商降为较轻的指控。",
+    "¶12"
+   ],
+   [
+    "sworn testimony",
+    "宣誓证言",
+    "宣誓或具结后提供的证言。",
+    "¶13"
+   ],
+   [
+    "State's case",
+    "控方案情；州方案情",
+    "控方证据与论证的整体。",
+    "¶13"
+   ],
+   [
+    "criminal record",
+    "犯罪前科",
+    "既往被定罪的记录。",
+    "¶13"
+   ],
+   [
+    "maximum penalty",
+    "最高刑罚",
+    "法定刑的上限。",
+    "¶13"
+   ],
+   [
+    "evidentiary hearing",
+    "证据听证",
+    "就事实争议听取证据的听证。",
+    "¶14"
+   ],
+   [
+    "nonjurisdictional defects",
+    "非管辖性瑕疵",
+    "不涉管辖权的程序瑕疵；有罪答辩通常视为放弃。",
+    "¶14"
+   ],
+   [
+    "effective assistance of counsel",
+    "有效律师帮助",
+    "第六修正案保障的辩护质量底线。",
+    "¶14"
+   ],
+   [
+    "statutory framework",
+    "制定法框架",
+    "州法就特定事项设定的成文规则体系。",
+    "¶14"
+   ],
+   [
+    "impermissibly induced",
+    "不当诱致",
+    "以宪法不容许的方式诱使答辩。",
+    "¶14"
+   ],
+   [
+    "waiver of trial",
+    "放弃审判",
+    "放弃正式审判程序的同义词。",
+    "¶17、¶23"
+   ],
+   [
+    "admission of guilt",
+    "有罪承认",
+    "被告对实施犯罪行为的承认。",
+    "¶17"
+   ],
+   [
+    "judgment of conviction",
+    "有罪判决",
+    "法院作出的定罪判决。",
+    "¶17"
+   ],
+   [
+    "assertion of innocence",
+    "无罪主张",
+    "被告声称未实施犯罪的主张。",
+    "¶18"
+   ],
+   [
+    "jury trial",
+    "陪审团审判",
+    "由陪审团认定事实并裁决的审判。",
+    "¶19"
+   ],
+   [
+    "guilty plea proceeding",
+    "有罪答辩程序",
+    "以接受有罪答辩为核心的简易程序。",
+    "¶19"
+   ],
+   [
+    "formal trial",
+    "正式审判",
+    "含完整举证质证与裁判环节的审判。",
+    "¶19"
+   ],
+   [
+    "insanity defense",
+    "精神失常抗辩",
+    "因精神疾病或缺陷而不负刑事责任的抗辩。",
+    "¶21"
+   ],
+   [
+    "absolute right",
+    "绝对权利",
+    "不受条件限制的权利。",
+    "¶21"
+   ],
+   [
+    "moral turpitude",
+    "道德败坏",
+    "违背社会正义、诚实或善良风俗的行为。",
+    "¶22"
+   ],
+   [
+    "constitutional requisite",
+    "宪法要件",
+    "宪法所要求的要件。",
+    "¶23"
+   ],
+   [
+    "actual guilt",
+    "实际有罪",
+    "事实上实施了犯罪；与程序上的有罪认定相对。",
+    "¶24"
+   ],
+   [
+    "due process",
+    "正当程序",
+    "程序公正保障；第十四修正案将其适用于各州。",
+    "¶31"
+   ],
+   [
+    "unconstitutional threat",
+    "违宪威胁",
+    "以违宪方式施加的威胁。",
+    "¶30"
+   ],
+   [
+    "Term (of Court)",
+    "开庭期",
+    "美国最高法院一年一度的开庭期。",
+    "¶30"
+   ],
+   [
+    "duress",
+    "胁迫；强制",
+    "使行为非出于自愿的强制。",
+    "¶31"
+   ],
+   [
+    "defendant",
+    "被告",
+    "刑事被指控者。",
+    "全文"
+   ],
+   [
+    "appellee / appellant",
+    "被上诉人 / 上诉人",
+    "上诉审当事人称谓。",
+    "¶1、¶8"
+   ],
+   [
+    "vacate",
+    "撤销（原判）",
+    "上诉法院撤销下级法院判决。",
+    "¶6、¶26"
+   ],
+   [
+    "remand",
+    "发回（重审）",
+    "将案件发回下级法院进一步审理。",
+    "¶14、¶26"
+   ],
+   [
+    "sentence (v./n.)",
+    "量刑；判处刑罚",
+    "法院对被告判处刑罚。",
+    "¶13"
+   ]
+  ]
+ },
+ "appendix2": {
+  "false_friends": [
+   "· nolo contendere：词库中有“无罪申诉”的旧译，但该答辩并非主张无罪，而是不争辩、同意按有罪处理。本译锁定“不争辩答辩”。",
+   "· Alford plea：本案判决并未使用这一名称，它是后人对“有罪答辩＋无罪声明”形态的概括。术语表保留“阿尔福德认罪”，正文按原词 guilty plea 直译。",
+   "· probable jurisdiction：字面“可能管辖权”易被误解为“管辖权不确定”。本案语境中是最高法院对直接上诉的受理方式，译“裁定受理该上诉（noted probable jurisdiction）”。",
+   "· syllabus：判例汇编编者撰写的摘要，不是法院意见，不具拘束力；本译保留“判例摘要”并在卷首注明。",
+   "· Attorney General：州层面为“总检察长”，联邦层面为“司法部长”，同一英文两种译法，按主体区分。",
+   "· moral turpitude：中国法无完全对应概念，保留“道德败坏”并说明其在美国法中的功能（弹劾证人、移民、律师惩戒等）。"
+  ],
+  "modality": [
+   "· may（“An accused may voluntarily … consent”）：授予许可，译“可以/可”，不译“可能”。",
+   "· should（“should still have been rejected”）：上诉法院标准下的规范性判断，译“仍应”，不译“应该（弱建议）”。",
+   "· would（“would not have been entered except for”）：反事实条件，译“若非……便不会”，不译“将不会”。",
+   "· must（“must necessarily be given weight”）：强调必要，译“必须”。"
+  ],
+  "long_logic": [
+   "· ¶1 的三个分号并列（终身监禁／死刑／二至三十年）在译文中保留三档并列，未合并为一句概括。",
+   "· ¶24 “Nor can we perceive any material difference …”为否定前置；译文保留否定，作“也看不出……有何实质区别”。",
+   "· ¶31 “without reaching the question whether …”是保留问题、不作判断；译文用“在不涉及……的前提下”，未译成“否认……”。",
+   "· ¶23 “while most pleas of guilty consist of …”的 while 为让步（“尽管”），译文未误作“当……时”。"
+  ],
+  "plain_check": [
+   [
+    "¶1 判例摘要首段",
+    "一个长句含三档并列刑制与两个内嵌从句",
+    "译文拆为“法律规定：……；……；……”的列举",
+    "三档刑罚与例外条件完整保留，未合并任何一档"
+   ],
+   [
+    "¶14 长段（超 250 词）",
+    "单段含 412 词、五层程序事实",
+    "按句界均分为两段（201+216 词），中英同步拆分",
+    "程序链（州法院→地区法院→上诉法院→最高法院）与时间节点逐项保留"
+   ],
+   [
+    "¶31 嵌套引语",
+    "引语中再套 so…that… 与 as much so as 比较结构",
+    "引语保持完整，外围用“综合这些因素……表明……”承接",
+    "双重引语与比较结构未改写，仅调整语序"
+   ]
+  ],
+  "pending": [
+   "· probable jurisdiction：美国最高法院直接上诉程序的技术性译法，建议对照 Wright & Miller 或上诉程序教材复核。",
+   "· moral turpitude：中国法无完全对应概念；引用时建议保留英文原文。",
+   "· Alford plea：非法定术语，学界另有“阿尔福德答辩”等译法；本译统一为“阿尔福德认罪”。",
+   "· Term (of Court)：开庭期的起止月份（10 月至次年 6 月）为一般性说明，具体以法院公告为准。"
+  ]
+ },
+ "appendix3": {
+  "long_sentences": [
+   [
+    "01",
+    "¶1",
+    "At that time North Carolina law provided for the penalty of life imprisonment when a plea of guilty was accepted to a first-degree murder charge; for the death penalty following a jury verdict of guilty, unless the jury recommended life imprisonment; and for a penalty of from two to 30 years’ imprisonment for second-degree murder."
+   ],
+   [
+    "02",
+    "¶2",
+    "A guilty plea that represents a voluntary and intelligent choice among the alternatives available to a defendant, especially one represented by competent counsel, is not compelled within the meaning of the Fifth Amendment because it was entered to avoid the possibility of the death penalty."
+   ],
+   [
+    "03",
+    "¶3",
+    "Hudson v. United States, 272 U. S. 451, which held that a federal court may impose a prison sentence after accepting a plea of nolo contendere, implicitly recognized that there is no constitutional bar to imposing a prison sentence upon an accused who is unwilling to admit guilt but who is willing to waive trial and accept the sentence."
+   ],
+   [
+    "04",
+    "¶4",
+    "An accused may voluntarily, knowingly, and understandingly consent to the imposition of a prison sentence even though he is unwilling to admit participation in the crime, or even if his guilty plea contains a protestation of innocence, when, as here, he intelligently concludes that his interests require a guilty plea and the record strongly evidences guilt."
+   ],
+   [
+    "05",
+    "¶14",
+    "That court, without an evidentiary hearing, again denied relief on the grounds that the guilty plea was voluntary and waived all defenses and nonjurisdictional defects in any prior stage of the proceedings, and that the findings of the state court in 1965 clearly required rejection of Alford’s claim that he was denied effective assistance of counsel prior to pleading guilty."
+   ],
+   [
+    "06",
+    "¶14",
+    "In reaching its conclusion, the Court of Appeals relied heavily on United States v. Jackson, 390 U. S. 570 (1968), which the court read to require invalidation of the North Carolina statutory framework for the imposition of the death penalty because North Carolina statutes encouraged defendants to waive constitutional rights by the promise of no more than life imprisonment if a guilty plea was offered and accepted."
+   ],
+   [
+    "07",
+    "¶14",
+    "By this standard, even if both the judge and the jury had possessed the power to impose the death penalty for first-degree murder or if guilty pleas to capital charges had not been permitted, Alford’s plea of guilty to second-degree murder should still have been rejected because impermissibly induced by his desire to eliminate the possibility of a death sentence."
+   ],
+   [
+    "08",
+    "¶15",
+    "That he would not have pleaded except for the opportunity to limit the possible penalty does not necessarily demonstrate that the plea of guilty was not the product of a free and rational choice, especially where the defendant was represented by competent counsel whose advice was that the plea would be to the defendant’s advantage."
+   ],
+   [
+    "09",
+    "¶15",
+    "The standard fashioned and applied by the Court of Appeals was therefore erroneous and we would, without more, vacate and remand the case for further proceedings with respect to any other claims of Alford which are properly before that court, if it were not for other circumstances appearing in the record which might seem to warrant an affirmance of the Court of Appeals."
+   ],
+   [
+    "10",
+    "¶20",
+    "They have argued that, since “guilt, or the degree of guilt, is at times uncertain and elusive,” “[a]n accused, though believing in or entertaining doubts respecting his innocence, might reasonably conclude a jury would be convinced of his guilt and that he would fare better in the sentence by pleading guilty . . . .”"
+   ],
+   [
+    "11",
+    "¶21",
+    "In Lynch v. Overholser, 369 U. S. 705 (1962), Lynch, who had been charged in the Municipal Court of the District of Columbia with drawing and negotiating bad checks, a misdemeanor punishable by a maximum of one year in jail, sought to enter a plea of guilty, but the trial judge refused to accept the plea since a psychiatric report in the judge’s possession indicated that Lynch had been suffering from “a manic depressive psychosis, at the time of the crime charged,” and hence might have been not guilty by reason of insanity."
+   ],
+   [
+    "12",
+    "¶21",
+    "The Court expressly refused to rule that Lynch had an absolute right to have his guilty plea accepted, see id., at 719, but implied that there would have been no constitutional error had his plea been accepted even though evidence before the judge indicated that there was a valid defense."
+   ],
+   [
+    "13",
+    "¶22",
+    "The issue in Hudson v. United States, 272 U. S. 451 (1926), was whether a federal court has power to impose a prison sentence after accepting a plea of nolo contendere, a plea by which a defendant does not expressly admit his guilt, but nonetheless waives his right to a trial and authorizes the court for purposes of the case to treat him as if he were guilty."
+   ],
+   [
+    "14",
+    "¶22",
+    "Implicit in the nolo contendere cases is a recognition that the Constitution does not bar imposition of a prison sentence upon an accused who is unwilling expressly to admit his guilt but who, faced with grim alternatives, is willing to waive his trial and accept the sentence."
+   ],
+   [
+    "15",
+    "¶24",
+    "Nor can we perceive any material difference between a plea that refuses to admit commission of the criminal act and a plea containing a protestation of innocence when, as in the instant case, a defendant intelligently concludes that his interests require entry of a guilty plea and the record before the judge contains strong evidence of actual guilt."
+   ],
+   [
+    "16",
+    "¶24",
+    "When his plea is viewed in light of the evidence against him, which substantially negated his claim of innocence and which further provided a means by which the judge could test whether the plea was being intelligently entered, see McCarthy v. United States, supra, at 466-467 (1969), its validity cannot be seriously questioned."
+   ],
+   [
+    "17",
+    "¶25",
+    "The prohibitions against involuntary or unintelligent pleas should not be relaxed, but neither should an exercise in arid logic render those constitutional guarantees counterproductive and put in jeopardy the very human values they were meant to preserve."
+   ],
+   [
+    "18",
+    "¶30",
+    "Last Term, this Court held, over my dissent, that a plea of guilty may validly be induced by an unconstitutional threat to subject the defendant to the risk of death, so long as the plea is entered in open court and the defendant is represented by competent counsel who is aware of the threat, albeit not of its unconstitutionality."
+   ],
+   [
+    "19",
+    "¶31",
+    "And, without reaching the question whether due process permits the entry of judgment upon a plea of guilty accompanied by a contemporaneous denial of acts constituting the crime, I believe that at the very least such a denial of guilt is also a relevant factor in determining whether the plea was voluntarily and intelligently made."
+   ],
+   [
+    "20",
+    "¶31",
+    "With these factors in mind, it is sufficient in my view to state that the facts set out in the majority opinion demonstrate that Alford was “so gripped by fear of the death penalty” that his decision to plead guilty was not voluntary but was “the product of duress as much so as choice reflecting physical constraint.”"
+   ]
+  ]
+ }
+}

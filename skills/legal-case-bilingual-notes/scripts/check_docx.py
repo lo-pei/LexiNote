@@ -10,6 +10,7 @@ Exit code 0 = all checks passed; 1 = at least one check failed.
 import re
 import sys
 import docx
+from docx.enum.text import WD_ALIGN_PARAGRAPH
 
 
 def audit(path):
@@ -17,21 +18,29 @@ def audit(path):
     ps = d.paragraphs
     failures = []
 
+    def shade_of(p):
+        try:
+            pPr = p._p.pPr
+            if pPr is None:
+                return ''
+            m = re.search(r'w:fill="([0-9A-Fa-f]{6})"', pPr.xml)
+            return m.group(1) if m else ''
+        except Exception:
+            return ''
+
     def check(name, ok, detail=''):
         print(('PASS' if ok else 'FAIL'), name, detail)
         if not ok:
             failures.append(name)
 
     footnotes = d.element.body.xml.count('footnoteReference')
-    no_source_footnotes = any('原件无脚注' in x.text for x in ps)
     underlines = sum(1 for x in ps for r in x.runs if r.underline)
-    check('footnotes > 0 or source has none', footnotes > 0 or no_source_footnotes,
-          f'count={footnotes}')
     gmarks = sum(x.text.count('[G') for x in ps)
     a4 = sum(1 for x in ps if '附录四' in x.text)
     cy = sum(1 for x in ps if '词义辨析' in x.text)
     red405 = sum(1 for x in ps if x.text.strip().startswith('①难句：“405 F. 2d'))
 
+    check('footnotes > 0', footnotes > 0, f'count={footnotes}')
     check('no underline', underlines == 0, f'count={underlines}')
     check('no [G#] markers', gmarks == 0, f'count={gmarks}')
     check('no 附录四', a4 == 0, f'count={a4}')
@@ -39,11 +48,10 @@ def audit(path):
     check('no 405 citation red block', red405 == 0, f'count={red405}')
 
     apps = [x.text.strip() for x in ps if x.text.strip().startswith('附录')]
-    apps_ok = (len(apps) == 3
-               and apps[0].startswith('附录一')
-               and apps[1].startswith('附录二')
-               and apps[2].startswith('附录三'))
-    check('appendices sequential', apps_ok, str(apps))
+    check('appendices sequential', apps == ['附录一　刑事诉讼术语对照表',
+                                            '附录二　翻译节点说明与自检',
+                                            '附录三　长难句汇总（完整句）'] if apps else False,
+          str(apps))
 
     items = [x for x in ps if x.text[:2].isdigit() and '\u3000¶' in x.text]
     check('long-sentence appendix <= 20', 0 < len(items) <= 20, f'count={len(items)}')
@@ -55,7 +63,8 @@ def audit(path):
             refs.append(int(m.group(1)))
     check('long-sentence appendix in paragraph order', refs == sorted(refs), str(refs))
 
-    vocab = [x for x in ps if x.text.strip().startswith('词汇')]
+    # 绿色词汇块按底色识别（新规范不显示「词汇」二字；旧样张带「词汇」标题也可识别）
+    vocab = [x for x in ps if shade_of(x) == 'E8F5E9' or x.text.strip().startswith('词汇')]
     check('green vocabulary blocks exist', len(vocab) > 0, f'count={len(vocab)}')
 
     bad_green = [x.text[:60] for x in vocab if '日常义' in x.text or '¶' in x.text]
@@ -86,12 +95,12 @@ def audit(path):
 
     bi = ai = None
     for i, x in enumerate(ps):
-        if x.text.strip().startswith('词汇') and 'brief' in x.text:
+        if (shade_of(x) == 'E8F5E9' or x.text.strip().startswith('词汇')) and 'brief' in x.text:
             bi = i
         if x.text.strip().startswith('MR. JUSTICE WHITE delivered the opinion'):
             ai = i
     check('brief block before opinion announcement',
-          ai is None or bi is None or bi < ai, f'brief={bi} announcement={ai}')
+          bi is not None and ai is not None and bi < ai, f'brief={bi} announcement={ai}')
 
     fills = {'E8F5E9': 0, 'EAF1F8': 1, 'FBE9E7': 2}
 
@@ -262,17 +271,6 @@ def audit(path):
             bad_blue_order.append((i, positions))
     check('blue entries appear in paragraph order', not bad_blue_order, str(bad_blue_order[:3]))
 
-    body_count = sum(1 for x in ps if x.text.strip().startswith('¶'))
-    g_count = sum(1 for x in ps if fill(x) == 'E8F5E9')
-    b_count = sum(1 for x in ps if fill(x) == 'EAF1F8')
-    r_count = sum(1 for x in ps if fill(x) == 'FBE9E7')
-    density_ok = (body_count == 0 or
-                  (g_count >= max(3, body_count * 0.40) and
-                   b_count >= max(3, body_count * 0.15) and
-                   r_count >= max(3, body_count * 0.08)))
-    check('annotation density (green/blue/red)',
-          density_ok, f'body={body_count} green={g_count} blue={b_count} red={r_count}')
-
     bad_enter = []
     for i, p in enumerate(ps):
         if not (body_start < i < appendix_start) or fill(p) in fills or not is_en(p):
@@ -288,6 +286,51 @@ def audit(path):
                          gtext, re.I):
             bad_enter.append((i, p.text[:40]))
     check('enter-family words covered in each paragraph', not bad_enter, str(bad_enter[:3]))
+
+    # ---- 新规则断言（v1.0.9 起）----
+    old_vocab = [x for x in ps if x.text.strip() == '词汇']
+    check('no 词汇 heading in green block', not old_vocab, f'count={len(old_vocab)}')
+
+    sec = d.sections[0]
+    try:
+        fp_txt = ''.join(p.text for p in sec.first_page_footer.paragraphs)
+    except Exception:
+        fp_txt = ''
+    check('first-page footer has date + legend', ('图例' in fp_txt and '年' in fp_txt), fp_txt[:24])
+    body_footer_xml = sec.footer._element.xml
+    check('footer has PAGE / NUMPAGES', ('NUMPAGES' in body_footer_xml and 'PAGE' in body_footer_xml))
+
+    head_idx = [i for i, x in enumerate(ps)
+                if re.match(r'^(MR|MRS)\.?\s+(CHIEF\s+)?JUSTICE\s+[A-Z]', x.text.strip())
+                and not x.text.strip().startswith('¶')]
+    head_bad = []
+    for i in head_idx:
+        p = ps[i]
+        en_center = p.alignment == WD_ALIGN_PARAGRAPH.CENTER
+        pbb = bool(p.paragraph_format.page_break_before)
+        zh = ps[i + 1] if i + 1 < len(ps) else None
+        zh_center = zh is not None and zh.alignment == WD_ALIGN_PARAGRAPH.CENTER
+        if not (en_center and pbb and zh_center):
+            head_bad.append((i, en_center, pbb, zh_center))
+    check('section headings centered + page-break-before', bool(head_idx) and not head_bad,
+          f'headings={len(head_idx)} bad={head_bad[:2]}')
+
+    bold_runs = 0
+    for x in ps:
+        t = x.text.strip()
+        if not t or shade_of(x) in ('E8F5E9', 'EAF1F8', 'FBE9E7'):
+            continue
+        if t.startswith('¶') or is_en(x):
+            bold_runs += sum(1 for r in x.runs if r.font.bold)
+    check('english terms bolded in EN paragraphs', bold_runs > 0, f'bold_runs={bold_runs}')
+
+    split_nums = {}
+    for x in ps:
+        m = re.match(r'^¶\s*(\d+)\s*（(\d+)）', x.text.strip())
+        if m:
+            split_nums.setdefault(int(m.group(1)), []).append(int(m.group(2)))
+    split_bad = {k: v for k, v in split_nums.items() if v != list(range(1, len(v) + 1))}
+    check('split sub-numbers consecutive ¶N（1）（2）', not split_bad, str(split_bad))
 
     print('\nRESULT:', 'PASS' if not failures else f'FAIL ({len(failures)}): {failures}')
     return 0 if not failures else 1

@@ -8,7 +8,7 @@
 | 子目录 | 内容 | 说明 |
 | :--- | :--- | :--- |
 | `判例测试产物/` | 4 份判决 docx（Joyvio ×2、North Carolina ×2） | skill 升级过程中的测试产物，确认无用后可整目录删除 |
-| `skill安装包/` | `legal-translation-skill.zip`、`legal-case-bilingual-notes.zip` | 两个技能包的完整安装包原件（含语料与脚本）；产品内的「可选技能库」以 `skills/` 收录夹为准，这两份留作离线分发 |
+| `skill安装包/` | `legal-translation-skill.zip`、`legal-case-bilingual-notes.zip`（旧版）；`legal-case-sourcing_v1.5.0.zip`、`legal-case-bilingual-notes_v1.0.11.zip`、`sentence-structure-diagram_v1.8.0.zip`（判例研读技能套件，2026-12-18） | 技能包的完整安装包原件（含语料与脚本）；产品内的「可选技能库」以 `skills/` 收录夹为准，这些留作离线分发 |
 | `work_joyvio/` | Joyvio 判例翻译的 Python 脚本与中间稿 | 一次性翻译工作区，留档备查 |
 
 ## 收录规则

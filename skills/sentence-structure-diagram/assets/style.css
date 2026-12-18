@@ -1,0 +1,94 @@
+/* 句子结构拆分图 · 版面样式
+   画布固定 1240 CSS px 宽；导出靠 device-scale-factor 放大，不改版式。 */
+
+:root{
+  --ink:#14171A;        /* 正文、下划线 */
+  --ink2:#4A5057;       /* 次级文字 */
+  --ink3:#8C9199;       /* 注释、页脚 */
+  --rule:#DDDAD1;       /* 层级竖线、分隔线 */
+  --line:#C6C2B7;       /* 标签边框、引线 */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  width:1240px;
+  padding:40px 52px 28px;
+  background:#fff;
+  color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC","Source Han Sans SC","Noto Sans CJK SC",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:geometricPrecision;
+}
+
+/* ---------- 页眉 ---------- */
+.hd{display:flex;justify-content:space-between;align-items:flex-end;
+    border-bottom:1.5px solid var(--ink);padding-bottom:10px}
+.hd h1{font-size:26px;font-weight:700;letter-spacing:0.4px}
+.hd h1 span{font-weight:400;color:var(--ink2);font-size:19px;letter-spacing:0}
+.hd .r{font-size:11.5px;letter-spacing:2.2px;color:var(--ink3)}
+
+/* ---------- 分区标题 ---------- */
+.zone{margin-top:13px;display:flex;align-items:center;gap:12px}
+.zone b{font-size:11.5px;letter-spacing:2.4px;color:var(--ink3);font-weight:700}
+.zone s{flex:1;height:1px;background:var(--rule);text-decoration:none}
+
+/* ---------- 原句总览 ---------- */
+.ov{margin-top:10px;font-family:Georgia,"Times New Roman",serif;
+    font-size:14px;line-height:1.72;color:#5A6068}
+.ov i{font-style:italic}
+.ov b{font-weight:400;color:#33383E}
+.mk{font-family:"Microsoft YaHei",sans-serif;font-size:10.5px;color:#fff;background:#5E646B;
+    border-radius:50%;display:inline-block;width:14px;height:14px;line-height:14px;
+    text-align:center;margin-right:4px;vertical-align:1.5px}
+
+/* ---------- 树 ---------- */
+.tree{margin-top:12px}
+.tree > .node + .node{margin-top:14px}
+.node{position:relative}
+
+.tab{display:flex;align-items:baseline;gap:9px;margin-bottom:7px;position:relative}
+.tab .no{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;
+         border:1px solid var(--ink);border-radius:50%;font-size:11.5px;font-weight:700;
+         position:relative;top:2px;flex:none}
+.tab b{font-size:15px;font-weight:700;letter-spacing:0.3px;
+       flex:none;white-space:nowrap}
+.tab em{font-style:normal;font-size:12px;color:var(--ink3);letter-spacing:0.2px}
+.tab.plain{padding-left:28px}
+
+.ln{position:relative;padding-bottom:56px;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:20px;line-height:1.36;letter-spacing:0.1px}
+
+/* 单词块：下方一条细线 */
+.s{position:relative;display:inline-block;padding:0 2px 3px;
+   border-bottom:1.2px solid var(--ink);margin-right:.30em;vertical-align:baseline}
+.s i{font-style:italic}
+
+/* 引线：长度随悬挂深度 --d 变化 */
+.s .t{position:absolute;left:50%;top:100%;width:1px;
+      height:calc(6px + var(--d,0) * 22px);background:var(--line);display:block}
+
+/* 成分标签 */
+.s .l{position:absolute;left:50%;top:calc(100% + 6px + var(--d,0) * 22px);
+      transform:translateX(-50%);white-space:nowrap;z-index:2;
+      border:1px solid var(--line);border-radius:4px;background:#fff;
+      padding:0 6px;font-size:11.5px;color:#3A3F45;
+      font-family:"Microsoft YaHei",sans-serif;font-weight:400;line-height:1.3}
+.s .l.lft{left:0;transform:none}
+
+/* 层级：缩进 + 竖线，天然形成树形 */
+.ln.flat{padding-bottom:34px}
+
+.ch{margin-left:22px;padding-left:20px;border-left:1px solid var(--rule);margin-top:6px}
+.ch > .tab::before{content:"";position:absolute;left:-20px;top:12px;
+                   width:20px;height:1px;background:var(--rule)}
+
+/* ---------- 页脚 ---------- */
+.ft{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);
+    font-size:12px;color:var(--ink3);line-height:1.9}
+.ft b{color:var(--ink2);font-weight:700;letter-spacing:1px;margin-right:6px}
+
+/* ---------- 调试：看标签盒与基线 ---------- */
+body.debug .s .l{outline:1px solid #E24B4A}
+body.debug .ln{background:linear-gradient(#F4F9FF,#F4F9FF)}
+body.debug .s{background:#FFF6DA}

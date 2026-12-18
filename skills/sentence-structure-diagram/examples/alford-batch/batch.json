@@ -1,0 +1,250 @@
+{
+  "name": "alford-long-sentences",
+  "items": [
+    {
+      "slug": "24-validity",
+      "source": "When his plea is viewed in light of the evidence against him, which substantially negated his claim of innocence and which further provided a means by which the judge could test whether the plea was being intelligently entered, see McCarthy v. United States, supra, at 466-467 (1969), its validity cannot be seriously questioned.",
+      "header": { "title": "长难句结构拆分", "subtitle": "· 状语从句 + 双层定语 + 宾语从句", "right": "SENTENCE STRUCTURE" },
+      "overview": "<span class=\"mk\">1</span><b>When his plea is viewed in light of the evidence against him,</b> <span class=\"mk\">2</span><b>which substantially negated his claim of innocence</b> <span class=\"mk\">3</span><b>and which further provided a means</b> <span class=\"mk\">4</span><b>by which the judge could test</b> <span class=\"mk\">5</span><b>whether the plea was being intelligently entered,</b> <b>see McCarthy v. United States, supra, at 466-467 (1969),</b> <span class=\"mk\">6</span><b>its validity cannot be seriously questioned.</b>",
+      "tree": [
+        {
+          "no": "1",
+          "label": "时间状语从句",
+          "note": "由 when 引导，修饰整个主句——说明“在什么情况下其有效性不容置疑”",
+          "lines": [
+            [
+              { "text": "When", "label": "从属连词", "lft": true },
+              { "text": "his plea", "label": "主语" },
+              { "text": "is viewed", "label": "谓语（被动）" },
+              { "text": "in light of the evidence against him,", "label": "状语（in light of + 名词）" }
+            ],
+            [
+              { "text": "see McCarthy v. United States, supra, at 466-467 (1969),", "label": "引证（插入语）" }
+            ]
+          ],
+          "children": [
+            {
+              "no": "2",
+              "label": "定语从句",
+              "note": "由 which 引导，修饰 the evidence——说明证据的作用之一",
+              "lines": [
+                [
+                  { "text": "which", "label": "主语（指 evidence）", "lft": true },
+                  { "text": "substantially negated", "label": "谓语" },
+                  { "text": "his claim of innocence", "label": "宾语" }
+                ]
+              ]
+            },
+            {
+              "no": "3",
+              "label": "定语从句（并列）",
+              "note": "由 and which 引导，与 ② 并列，仍修饰 the evidence",
+              "lines": [
+                [
+                  { "text": "and which", "label": "主语（指 evidence）", "lft": true },
+                  { "text": "further provided", "label": "谓语" },
+                  { "text": "a means", "label": "宾语" }
+                ]
+              ],
+              "children": [
+                {
+                  "no": "4",
+                  "label": "定语从句",
+                  "note": "由 by which 引导，修饰 a means——说明“用什么手段”",
+                  "lines": [
+                    [
+                      { "text": "by which", "label": "方式状语（指 means）", "lft": true },
+                      { "text": "the judge", "label": "主语" },
+                      { "text": "could test", "label": "谓语" }
+                    ]
+                  ],
+                  "children": [
+                    {
+                      "no": "5",
+                      "label": "宾语从句",
+                      "note": "由 whether 引导，作 test 的宾语——检验的内容",
+                      "lines": [
+                        [
+                          { "text": "whether", "label": "从属连词", "lft": true },
+                          { "text": "the plea", "label": "主语" },
+                          { "text": "was being intelligently entered,", "label": "谓语（被动·进行）" }
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "no": "6",
+          "label": "主句",
+          "note": "全句骨架：主句在句末，之前全为状语与定语",
+          "lines": [
+            [
+              { "text": "its validity", "label": "主语" },
+              { "text": "cannot be seriously questioned.", "label": "谓语（被动·否定）" }
+            ]
+          ]
+        }
+      ],
+      "notes": [
+        { "k": "读　法", "v": "主句在句末；句首 when 从句内嵌两个并列 which 定语从句，第二个再套 by which 与 whether 两级。" },
+        { "k": "易　错", "v": "两个 which 都指 the evidence（不是 his plea）；whether 从句是 test 的宾语，不是定语。" }
+      ]
+    },
+    {
+      "slug": "31-sufficient",
+      "source": "With these factors in mind, it is sufficient in my view to state that the facts set out in the majority opinion demonstrate that Alford was “so gripped by fear of the death penalty” that his decision to plead guilty was not voluntary but was “the product of duress as much so as choice reflecting physical constraint.”",
+      "header": { "title": "长难句结构拆分", "subtitle": "· 主句 + 三层宾语 + so…that 结果", "right": "SENTENCE STRUCTURE" },
+      "overview": "<b>With these factors in mind,</b> <span class=\"mk\">1</span><b>it is sufficient in my view to state</b> <span class=\"mk\">2</span><b>that the facts set out in the majority opinion demonstrate</b> <span class=\"mk\">3</span><b>that Alford was “so gripped by fear of the death penalty”</b> <span class=\"mk\">4</span><b>that his decision to plead guilty was not voluntary but was “the product of duress as much so as choice reflecting physical constraint.”</b>",
+      "tree": [
+        {
+          "label": "句首状语",
+          "note": "介词短语，修饰整个主句",
+          "lines": [
+            [
+              { "text": "With these factors in mind,", "label": "状语（with 复合结构）" }
+            ]
+          ]
+        },
+        {
+          "no": "1",
+          "label": "主句",
+          "note": "形式主语 it 句型：真正的主语是 to state",
+          "lines": [
+            [
+              { "text": "it", "label": "形式主语" },
+              { "text": "is", "label": "谓语" },
+              { "text": "sufficient", "label": "表语" },
+              { "text": "in my view", "label": "插入语" },
+              { "text": "to state", "label": "真正主语（不定式）" }
+            ]
+          ],
+          "children": [
+            {
+              "no": "2",
+              "label": "宾语从句",
+              "note": "由 that 引导，作 state 的宾语",
+              "lines": [
+                [
+                  { "text": "that", "label": "从属连词", "lft": true },
+                  { "text": "the facts", "label": "主语" },
+                  { "text": "set out in the majority opinion", "label": "后置定语（修饰 facts）" },
+                  { "text": "demonstrate", "label": "谓语" }
+                ]
+              ],
+              "children": [
+                {
+                  "no": "3",
+                  "label": "宾语从句",
+                  "note": "由 that 引导，作 demonstrate 的宾语",
+                  "lines": [
+                    [
+                      { "text": "that", "label": "从属连词", "lft": true },
+                      { "text": "Alford", "label": "主语" },
+                      { "text": "was", "label": "谓语（系动词）" },
+                      { "text": "“so gripped by fear of the death penalty”", "label": "表语（so + 过去分词）" }
+                    ]
+                  ],
+                  "children": [
+                    {
+                      "no": "4",
+                      "label": "结果状语从句",
+                      "note": "由 so…that 引导，说明“恐惧到何种程度”",
+                      "lines": [
+                        [
+                          { "text": "that", "label": "从属连词（与 so 呼应）", "lft": true },
+                          { "text": "his decision to plead guilty", "label": "主语" },
+                          { "text": "was not voluntary", "label": "谓语（否定）" },
+                          { "text": "but was", "label": "并列谓语" }
+                        ],
+                        [
+                          { "text": "“the product of duress", "label": "表语" },
+                          { "text": "as much so as", "label": "比较结构" },
+                          { "text": "choice reflecting physical constraint.”", "label": "比较对象（choice + 后置定语）" }
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": [
+        { "k": "读　法", "v": "形式主语 it 把长不定式后置；state → demonstrate → was 三层 that 依次相套；so 与句末 that 呼应。" },
+        { "k": "易　错", "v": "第二个 that 不是定语从句而是 demonstrate 的宾语；as much so as 比较的是 duress 与 choice，不是 was。" }
+      ]
+    },
+    {
+      "slug": "1-penalties",
+      "source": "At that time North Carolina law provided for the penalty of life imprisonment when a plea of guilty was accepted to a first-degree murder charge; for the death penalty following a jury verdict of guilty, unless the jury recommended life imprisonment; and for a penalty of from two to 30 years’ imprisonment for second-degree murder.",
+      "header": { "title": "长难句结构拆分", "subtitle": "· 主句 + 三个并列宾语 + 两个从句", "right": "SENTENCE STRUCTURE" },
+      "overview": "<b>At that time</b> <span class=\"mk\">1</span><b>North Carolina law provided for the penalty of life imprisonment</b> <span class=\"mk\">2</span><b>when a plea of guilty was accepted to a first-degree murder charge;</b> <span class=\"mk\">3</span><b>for the death penalty following a jury verdict of guilty,</b> <span class=\"mk\">4</span><b>unless the jury recommended life imprisonment;</b> <span class=\"mk\">5</span><b>and for a penalty of from two to 30 years’ imprisonment for second-degree murder.</b>",
+      "tree": [
+        {
+          "label": "句首状语",
+          "note": "介词短语，限定时间背景",
+          "lines": [
+            [
+              { "text": "At that time", "label": "时间状语" }
+            ]
+          ]
+        },
+        {
+          "no": "1",
+          "label": "主句",
+          "note": "provided for 后接三个并列宾语（分号分隔，后两项省略 provided for）",
+          "lines": [
+            [
+              { "text": "North Carolina law", "label": "主语" },
+              { "text": "provided for", "label": "谓语" },
+              { "text": "the penalty of life imprisonment", "label": "宾语一" }
+            ],
+            [
+              { "text": "for the death penalty following a jury verdict of guilty,", "label": "宾语二（省 provided for）" }
+            ],
+            [
+              { "text": "and for a penalty of from two to 30 years’ imprisonment for second-degree murder.", "label": "宾语三（省 provided for）" }
+            ]
+          ],
+          "children": [
+            {
+              "no": "2",
+              "label": "时间状语从句",
+              "note": "由 when 引导，修饰宾语一——终身监禁的适用前提",
+              "lines": [
+                [
+                  { "text": "when", "label": "从属连词", "lft": true },
+                  { "text": "a plea of guilty", "label": "主语" },
+                  { "text": "was accepted", "label": "谓语（被动）" },
+                  { "text": "to a first-degree murder charge;", "label": "状语（to + 名词）" }
+                ]
+              ]
+            },
+            {
+              "no": "3",
+              "label": "条件状语从句",
+              "note": "由 unless 引导，修饰宾语二——死刑的例外条件",
+              "lines": [
+                [
+                  { "text": "unless", "label": "从属连词", "lft": true },
+                  { "text": "the jury", "label": "主语" },
+                  { "text": "recommended", "label": "谓语" },
+                  { "text": "life imprisonment;", "label": "宾语" }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": [
+        { "k": "读　法", "v": "三个分号并列三档刑罚；when 从句管第一档，unless 从句管第二档；第三档没有从句。" },
+        { "k": "易　错", "v": "不要把分号处当成新句子——后两档共用谓语 provided for；unless 只修饰死刑一档。" }
+      ]
+    }
+  ]
+}

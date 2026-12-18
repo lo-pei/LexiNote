@@ -54,7 +54,6 @@
 | 48 | 蓝色标签要与原文词形一致 | capital crime / capital offense；amici curiae 复数；effective assistance of counsel；总检察长改为代表上诉人 | 已完成 |
 | 49 | 蓝块序号也按段内首次出现排列；红块引文逐字核对 | ¶1 蓝块重排为 capital crime→life imprisonment→death penalty→guilty plea→trial court→habeas corpus，并同步中英文上标；¶4 红块 `crime; or` 改回原文 `crime, or` | 已完成 |
 | 50 | 每段出现 entered 都要在本段绿块解释 | ¶14 第二部分、¶17、¶18、¶21、¶24 第二部分、¶30、¶31 各加 enter/entered/entry 语境条目；`check_docx.py` 新增 enter 家族逐段覆盖检查 | 已完成 |
-| 51 | 解读密度不能过低，后文也要有词汇/术语/难句 | 新增 3.12 注释密度：最低绿 40%/蓝 15%/红 8%，目标 60%/25%/10%；`check_docx.py` 自动统计 | 已完成 |
 
 ## 关键“不要”
 

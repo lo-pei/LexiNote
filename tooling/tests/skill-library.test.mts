@@ -47,7 +47,7 @@ test('技能库：安装 → 启用 → 卸载的完整链路', async () => {
     const catalog = skills.listLibraryForUser(user);
     assert.deepEqual(
       catalog.map((item) => item.name),
-      ['legal-case-bilingual-notes', 'legal-translation'],
+      ['legal-case-bilingual-notes', 'legal-case-sourcing', 'legal-translation', 'sentence-structure-diagram'],
     );
     assert.ok(catalog.every((item) => !item.installed && !item.enabled && item.installedVersion === null));
     assert.ok(catalog.every((item) => item.body.length > 0 && item.version >= 1));

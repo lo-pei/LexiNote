@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "skill": "sentence-structure-diagram",
+  "version": "1.8.0",
+  "updated_at": "2026-12-18 00:06:18",
+  "checked_at": "2026-12-18 00:06:18",
+  "skill_name": "sentence-structure-diagram",
+  "files": {
+    "requirements.txt": {
+      "mtime": "2026-11-15 21:39:32",
+      "mtime_ts": 1794749972.0,
+      "size": 103,
+      "sha256": "0cdf98316e8eddf6"
+    },
+    "SKILL.md": {
+      "mtime": "2026-12-18 00:06:18",
+      "mtime_ts": 1797523578.9725697,
+      "size": 34779,
+      "sha256": "c60ccaba446451cc"
+    },
+    "assets/autolayout.js": {
+      "mtime": "2026-11-16 11:01:10",
+      "mtime_ts": 1794798070.0,
+      "size": 5448,
+      "sha256": "9adb9ddbda00a457"
+    },
+    "assets/style.css": {
+      "mtime": "2026-11-16 11:11:14",
+      "mtime_ts": 1794798674.0,
+      "size": 4195,
+      "sha256": "9c87f023508ca25e"
+    },
+    "examples/batch-demo.json": {
+      "mtime": "2026-11-15 21:34:46",
+      "mtime_ts": 1794749686.0,
+      "size": 9387,
+      "sha256": "1ac9a41b7e10f03d"
+    },
+    "examples/example-01.json": {
+      "mtime": "2026-11-15 21:18:22",
+      "mtime_ts": 1794748702.0,
+      "size": 3982,
+      "sha256": "e11481f9c53efd37"
+    },
+    "examples/alford-batch/batch.json": {
+      "mtime": "2026-12-17 19:11:06",
+      "mtime_ts": 1797505866.395118,
+      "size": 12981,
+      "sha256": "580182ae68325041"
+    },
+    "references/content-model.md": {
+      "mtime": "2026-11-15 21:40:10",
+      "mtime_ts": 1794750010.0,
+      "size": 5512,
+      "sha256": "5167a4a7594991ce"
+    },
+    "references/layout-rules.md": {
+      "mtime": "2026-11-16 12:23:36",
+      "mtime_ts": 1794803016.0,
+      "size": 16486,
+      "sha256": "5c4d3cb65def7269"
+    },
+    "scripts/make_diagram.py": {
+      "mtime": "2026-12-18 00:06:14",
+      "mtime_ts": 1797523574.879045,
+      "size": 72355,
+      "sha256": "a04670ed63384667"
+    },
+    "scripts/normalize_canvas.py": {
+      "mtime": "2026-12-17 23:25:14",
+      "mtime_ts": 1797521114.6113918,
+      "size": 6329,
+      "sha256": "35856ffc3750fef6"
+    }
+  },
+  "history": [
+    {
+      "version": "1.0.0",
+      "updated_at": "2026-11-16 12:20:35",
+      "recorded_at": "2026-11-16 12:20:35",
+      "bump": "init",
+      "reason": "首次建立版本基线",
+      "changed": [
+        "新增 SKILL.md",
+        "新增 assets/autolayout.js",
+        "新增 assets/style.css",
+        "新增 examples/batch-demo.json",
+        "新增 examples/example-01.json",
+        "新增 references/content-model.md",
+        "新增 references/layout-rules.md",
+        "新增 requirements.txt",
+        "新增 scripts/make_diagram.py"
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "updated_at": "2026-11-16 12:21:54",
+      "recorded_at": "2026-11-16 12:21:54",
+      "bump": "minor",
+      "reason": "改动说明书/规范：SKILL.md、references/layout-rules.md",
+      "changed": [
+        "修改 SKILL.md",
+        "修改 references/layout-rules.md"
+      ]
+    },
+    {
+      "version": "1.1.1",
+      "updated_at": "2026-11-16 12:23:23",
+      "recorded_at": "2026-11-16 12:23:23",
+      "bump": "patch",
+      "reason": "仅改动实现文件：scripts/make_diagram.py",
+      "changed": [
+        "修改 scripts/make_diagram.py"
+      ]
+    },
+    {
+      "version": "1.2.0",
+      "updated_at": "2026-11-16 12:23:40",
+      "recorded_at": "2026-11-16 12:23:40",
+      "bump": "minor",
+      "reason": "改动说明书/规范：references/layout-rules.md",
+      "changed": [
+        "修改 references/layout-rules.md"
+      ]
+    },
+    {
+      "version": "1.3.0",
+      "updated_at": "2026-12-17 19:19:46",
+      "recorded_at": "2026-12-17 19:19:46",
+      "bump": "minor",
+      "reason": "新增 1 个文件",
+      "changed": [
+        "新增 examples/alford-batch/batch.json",
+        "修改 SKILL.md"
+      ]
+    },
+    {
+      "version": "1.4.0",
+      "updated_at": "2026-12-17 21:52:59",
+      "recorded_at": "2026-12-17 21:52:59",
+      "bump": "minor",
+      "reason": "新增 1 个文件",
+      "changed": [
+        "新增 scripts/normalize_canvas.py",
+        "修改 SKILL.md"
+      ]
+    },
+    {
+      "version": "1.5.0",
+      "updated_at": "2026-12-17 23:11:00",
+      "recorded_at": "2026-12-17 23:11:00",
+      "bump": "minor",
+      "reason": "改动说明书/规范：SKILL.md",
+      "changed": [
+        "修改 SKILL.md"
+      ]
+    },
+    {
+      "version": "1.6.0",
+      "updated_at": "2026-12-17 23:25:27",
+      "recorded_at": "2026-12-17 23:25:27",
+      "bump": "minor",
+      "reason": "改动说明书/规范：SKILL.md",
+      "changed": [
+        "修改 SKILL.md",
+        "修改 scripts/normalize_canvas.py"
+      ]
+    },
+    {
+      "version": "1.7.0",
+      "updated_at": "2026-12-18 00:05:38",
+      "recorded_at": "2026-12-18 00:05:38",
+      "bump": "minor",
+      "reason": "新增 1 个文件",
+      "changed": [
+        "新增 CHANGELOG.md",
+        "修改 SKILL.md"
+      ]
+    },
+    {
+      "version": "1.8.0",
+      "updated_at": "2026-12-18 00:06:18",
+      "recorded_at": "2026-12-18 00:06:18",
+      "bump": "minor",
+      "reason": "删除 1 个文件",
+      "changed": [
+        "删除 CHANGELOG.md",
+        "修改 scripts/make_diagram.py"
+      ]
+    }
+  ]
+}

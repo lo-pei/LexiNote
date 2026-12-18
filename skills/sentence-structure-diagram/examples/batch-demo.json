@@ -1,0 +1,195 @@
+{
+  "name": "long-sentences-demo",
+  "items": [
+    {
+      "slug": "",
+      "source": "In reaching its conclusion, the Court of Appeals relied heavily on United States v. Jackson, 390 U. S. 570 (1968), which the court read to require invalidation of the North Carolina statutory framework for the imposition of the death penalty because North Carolina statutes encouraged defendants to waive constitutional rights by the promise of no more than life imprisonment if a guilty plea was offered and accepted.",
+      "header": {
+        "title": "长难句结构拆分",
+        "subtitle": "· 主句 + 三层从句",
+        "right": "SENTENCE STRUCTURE"
+      },
+      "overview": "<span class=\"mk\">1</span><b>In reaching its conclusion, the Court of Appeals relied heavily on</b> <i>United States v. Jackson</i><b>, 390 U. S. 570 (1968),</b> <span class=\"mk\">2</span><b>which the court read to require invalidation of the North Carolina statutory framework for the imposition of the death penalty</b> <span class=\"mk\">3</span><b>because North Carolina statutes encouraged defendants to waive constitutional rights by the promise of no more than life imprisonment</b> <span class=\"mk\">4</span><b>if a guilty plea was offered and accepted.</b>",
+      "tree": [
+        {
+          "label": "句首状语",
+          "note": "介词短语，修饰整个主句",
+          "lines": [
+            [{ "text": "In reaching its conclusion,", "label": "时间状语" }]
+          ]
+        },
+        {
+          "no": "1",
+          "label": "主句",
+          "note": "全句骨架：主语 · 谓语 · 宾语",
+          "lines": [
+            [
+              { "text": "the Court of Appeals", "label": "主语" },
+              { "text": "relied heavily on", "label": "谓语" },
+              { "text": "United States v. Jackson,", "label": "宾语（案名）", "em": true },
+              { "text": "390 U. S. 570 (1968)", "label": "同位语（引证）" }
+            ]
+          ],
+          "children": [
+            {
+              "no": "2",
+              "label": "定语从句",
+              "note": "由 which 引导，修饰 Jackson——说明“该案要求什么”",
+              "lines": [
+                [
+                  { "text": "which", "label": "宾语（指 Jackson）", "lft": true },
+                  { "text": "the court", "label": "主语" },
+                  { "text": "read", "label": "谓语" },
+                  { "text": "to require invalidation", "label": "宾语补足语" },
+                  { "text": "of the North Carolina statutory framework", "label": "后置定语（修饰 invalidation）" }
+                ],
+                [
+                  { "text": "for the imposition of the death penalty", "label": "后置定语（修饰 framework）" }
+                ]
+              ],
+              "children": [
+                {
+                  "no": "3",
+                  "label": "原因状语从句",
+                  "note": "由 because 引导，说明“为何应认定该框架无效”",
+                  "lines": [
+                    [
+                      { "text": "because", "label": "从属连词", "lft": true },
+                      { "text": "North Carolina statutes", "label": "主语" },
+                      { "text": "encouraged", "label": "谓语" },
+                      { "text": "defendants", "label": "宾语" },
+                      { "text": "to waive constitutional rights", "label": "宾语补足语" }
+                    ],
+                    [
+                      { "text": "by the promise of no more than life imprisonment", "label": "方式状语（by + 名词）" }
+                    ]
+                  ],
+                  "children": [
+                    {
+                      "no": "4",
+                      "label": "条件状语从句",
+                      "note": "由 if 引导，限定 the promise 的生效条件",
+                      "lines": [
+                        [
+                          { "text": "if", "label": "从属连词", "lft": true },
+                          { "text": "a guilty plea", "label": "主语" },
+                          { "text": "was offered and accepted.", "label": "谓语（并列被动）" }
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": [
+        { "k": "读　法", "v": "单词下划线为其成分；同一标号表示从句与其修饰对象对应（②附于①，③附于②，④附于③）；缩进与左侧竖线表示从属层级。" },
+        { "k": "易　错", "v": "which 是 read 的宾语，不是 require 的主语；④ 修饰 the promise，不是 encouraged。" }
+      ]
+    },
+    {
+      "source": "The Court held that the statute violated the Eighth Amendment because it made death mandatory for all first-degree murderers.",
+      "header": {
+        "title": "长难句结构拆分",
+        "subtitle": "· 主句 + 宾语从句 + 原因状语从句",
+        "right": "SENTENCE STRUCTURE"
+      },
+      "overview": "<span class=\"mk\">1</span><b>The Court held</b> <span class=\"mk\">2</span><b>that the statute violated the Eighth Amendment</b> <span class=\"mk\">3</span><b>because it made death mandatory for all first-degree murderers.</b>",
+      "tree": [
+        {
+          "no": "1",
+          "label": "主句",
+          "note": "只有主谓，宾语由 that 从句充当",
+          "lines": [
+            [
+              { "text": "The Court", "label": "主语" },
+              { "text": "held", "label": "谓语" }
+            ]
+          ],
+          "children": [
+            {
+              "no": "2",
+              "label": "宾语从句",
+              "note": "由 that 引导，作 held 的宾语——说明“持何种见解”",
+              "lines": [
+                [
+                  { "text": "that", "label": "从属连词", "lft": true },
+                  { "text": "the statute", "label": "主语" },
+                  { "text": "violated", "label": "谓语" },
+                  { "text": "the Eighth Amendment", "label": "宾语" }
+                ]
+              ],
+              "children": [
+                {
+                  "no": "3",
+                  "label": "原因状语从句",
+                  "note": "由 because 引导，说明“为何构成违宪”",
+                  "lines": [
+                    [
+                      { "text": "because", "label": "从属连词", "lft": true },
+                      { "text": "it", "label": "主语（指 the statute）" },
+                      { "text": "made", "label": "谓语" },
+                      { "text": "death", "label": "宾语" },
+                      { "text": "mandatory", "label": "宾语补足语" }
+                    ],
+                    [
+                      { "text": "for all first-degree murderers", "label": "状语（对象范围）" }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": [
+        { "k": "读　法", "v": "held 后面整段 that 从句才是宾语；宾语从句内部又套一层 because，形成“主句—宾语—原因”三级。" },
+        { "k": "易　错", "v": "不要因 held 后面紧跟 that 就把 that 从句当作定语；it 指 the statute，不是 the Court。" }
+      ]
+    },
+    {
+      "source": "The Court applied the rule announced in Jackson, which invalidated North Carolina's death penalty framework.",
+      "header": {
+        "title": "长难句结构拆分",
+        "subtitle": "· 主句 + 定语从句",
+        "right": "SENTENCE STRUCTURE"
+      },
+      "overview": "<span class=\"mk\">1</span><b>The Court applied the rule announced in</b> <i>Jackson</i><b>,</b> <span class=\"mk\">2</span><b>which invalidated North Carolina’s death penalty framework.</b>",
+      "tree": [
+        {
+          "no": "1",
+          "label": "主句",
+          "note": "主语 · 谓语 · 宾语（带后置定语）",
+          "lines": [
+            [
+              { "text": "The Court", "label": "主语" },
+              { "text": "applied", "label": "谓语" },
+              { "text": "the rule", "label": "宾语" },
+              { "text": "announced in Jackson", "label": "后置定语（过去分词）", "em": true }
+            ]
+          ],
+          "children": [
+            {
+              "no": "2",
+              "label": "定语从句",
+              "note": "由 which 引导，修饰 Jackson——交代该案做了什么",
+              "lines": [
+                [
+                  { "text": "which", "label": "宾语（指 Jackson）", "lft": true },
+                  { "text": "invalidated", "label": "谓语" },
+                  { "text": "North Carolina’s death penalty framework", "label": "宾语" }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": [
+        { "k": "读　法", "v": "announced in Jackson 不是谓语，而是过去分词短语作后置定语，修饰 the rule；真正的谓语是 applied。" },
+        { "k": "易　错", "v": "which 指 Jackson 而非 the rule——判断依据是“使框架无效”这个动作属于该案，不属于规则本身。" }
+      ]
+    }
+  ]
+}

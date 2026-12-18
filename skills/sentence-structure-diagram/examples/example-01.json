@@ -1,0 +1,88 @@
+{
+  "header": {
+    "title": "长难句结构拆分",
+    "subtitle": "· 主句 + 三层从句",
+    "right": "SENTENCE STRUCTURE"
+  },
+  "overview": "<span class=\"mk\">1</span><b>In reaching its conclusion, the Court of Appeals relied heavily on</b> <i>United States v. Jackson</i><b>, 390 U. S. 570 (1968),</b> <span class=\"mk\">2</span><b>which the court read to require invalidation of the North Carolina statutory framework for the imposition of the death penalty</b> <span class=\"mk\">3</span><b>because North Carolina statutes encouraged defendants to waive constitutional rights by the promise of no more than life imprisonment</b> <span class=\"mk\">4</span><b>if a guilty plea was offered and accepted.</b>",
+  "tree": [
+    {
+      "label": "句首状语",
+      "note": "介词短语，修饰整个主句",
+      "lines": [
+        [
+          { "text": "In reaching its conclusion,", "label": "时间状语" }
+        ]
+      ]
+    },
+    {
+      "no": "1",
+      "label": "主句",
+      "note": "全句骨架：主语 · 谓语 · 宾语",
+      "lines": [
+        [
+          { "text": "the Court of Appeals", "label": "主语" },
+          { "text": "relied heavily on", "label": "谓语" },
+          { "text": "United States v. Jackson,", "label": "宾语（案名）", "em": true },
+          { "text": "390 U. S. 570 (1968)", "label": "同位语（引证）" }
+        ]
+      ],
+      "children": [
+        {
+          "no": "2",
+          "label": "定语从句",
+          "note": "由 which 引导，修饰 Jackson——说明“该案要求什么”",
+          "lines": [
+            [
+              { "text": "which", "label": "宾语（指 Jackson）", "lft": true },
+              { "text": "the court", "label": "主语" },
+              { "text": "read", "label": "谓语" },
+              { "text": "to require invalidation", "label": "宾语补足语" },
+              { "text": "of the North Carolina statutory framework", "label": "后置定语（修饰 invalidation）" }
+            ],
+            [
+              { "text": "for the imposition of the death penalty", "label": "后置定语（修饰 framework）" }
+            ]
+          ],
+          "children": [
+            {
+              "no": "3",
+              "label": "原因状语从句",
+              "note": "由 because 引导，说明“为何应认定该框架无效”",
+              "lines": [
+                [
+                  { "text": "because", "label": "从属连词", "lft": true },
+                  { "text": "North Carolina statutes", "label": "主语" },
+                  { "text": "encouraged", "label": "谓语" },
+                  { "text": "defendants", "label": "宾语" },
+                  { "text": "to waive constitutional rights", "label": "宾语补足语" }
+                ],
+                [
+                  { "text": "by the promise of no more than life imprisonment", "label": "方式状语（by + 名词）" }
+                ]
+              ],
+              "children": [
+                {
+                  "no": "4",
+                  "label": "条件状语从句",
+                  "note": "由 if 引导，限定 the promise 的生效条件",
+                  "lines": [
+                    [
+                      { "text": "if", "label": "从属连词", "lft": true },
+                      { "text": "a guilty plea", "label": "主语" },
+                      { "text": "was offered and accepted.", "label": "谓语（并列被动）" }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": [
+    { "k": "读　法", "v": "单词下划线为其成分；同一标号表示从句与其修饰对象对应（②附于①，③附于②，④附于③）；缩进与左侧竖线表示从属层级。" },
+    { "k": "易　错", "v": "which 是 read 的宾语，不是 require 的主语；④ 修饰 the promise，不是 encouraged。" }
+  ]
+}

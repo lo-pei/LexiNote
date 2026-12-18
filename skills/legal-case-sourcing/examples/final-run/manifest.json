@@ -1,0 +1,50 @@
+{
+  "created": "2026-12-17T18:59:07",
+  "citation": "400 U.S. 25",
+  "items": [
+    {
+      "source": "govinfo",
+      "url": "https://www.govinfo.gov/content/pkg/USREPORTS-400/pdf/USREPORTS-400-25.pdf",
+      "final_url": "https://www.govinfo.gov/content/pkg/USREPORTS-400/pdf/USREPORTS-400-25.pdf",
+      "ok": true,
+      "file": "govinfo.pdf",
+      "bytes": 1460277,
+      "content_type": "application/pdf",
+      "sha256": "64e37b665876d3b4076c7bc271204942b582c8b6176d493170393b7c15771ba6",
+      "note": "美国政府出版局官方电子版；页码不补零"
+    },
+    {
+      "source": "loc",
+      "url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep400/usrep400025/usrep400025.pdf",
+      "final_url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep400/usrep400025/usrep400025.pdf",
+      "ok": true,
+      "file": "loc.pdf",
+      "bytes": 527488,
+      "content_type": "application/pdf",
+      "sha256": "25a5f6e486d736d60b7bf1256d9e3de8405549794f6012c81c6cd62e3411e150",
+      "note": "美国国会图书馆官方扫描件；卷与页均补零至 3 位"
+    },
+    {
+      "source": "cornell",
+      "url": "https://www.law.cornell.edu/supremecourt/text/400/25",
+      "final_url": "https://www.law.cornell.edu/supremecourt/text/400/25",
+      "ok": true,
+      "file": "cornell.html",
+      "bytes": 70633,
+      "content_type": "text/html; charset=utf-8",
+      "sha256": "4cb41ae914b3721c14c053cc2a1bf9c3e95014694d974c8e8d6f5e02b7d8b97e",
+      "note": "康奈尔 LII 网页全文；可抓，无页码标记"
+    },
+    {
+      "source": "cap",
+      "url": "https://static.case.law/us/400/cases/0025-01.json",
+      "final_url": "https://static.case.law/us/400/cases/0025-01.json",
+      "ok": true,
+      "file": "cap.json",
+      "bytes": 57367,
+      "content_type": "application/json",
+      "sha256": "753cbc0f312779e003641213fa22cace794955c68ebe32d26e0c878eb9a05410",
+      "note": "Harvard CAP 结构化 JSON；有元数据与判词分栏，无页码无脚注"
+    }
+  ]
+}
