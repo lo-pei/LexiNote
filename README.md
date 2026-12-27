@@ -14,6 +14,7 @@
 ![Desktop](https://img.shields.io/badge/Desktop-Windows%20NSIS-0078D4?logo=windows&logoColor=white)
 ![API](https://img.shields.io/badge/API-65%20routes-informational)
 ![Stage](https://img.shields.io/badge/Stage-%E6%95%99%E5%AD%A6%E5%8F%AF%E7%94%A8-brightgreen)
+![License](https://img.shields.io/badge/license-%E4%B8%93%E6%9C%89%E8%AE%B8%E5%8F%AF-red)
 
 [项目概览](#1-项目概览) · [核心链路](#2-核心链路) · [设计底线](#3-设计底线) · [功能矩阵](#4-功能矩阵) · [系统架构](#5-系统架构) · [快速开始](#6-快速开始) · [目录结构](#7-目录结构) · [质量保障](#8-质量保障) · [文档导航](#9-文档导航) · [路线图](#10-路线图)
 
@@ -381,7 +382,7 @@ node 提交包/scripts/search-test.mjs            # 检索 21 条（需服务在
 - **AI 内容**：生成类内容一律标注「AI 草稿」，须教师审校；AI 只外发完成任务所需的问句、课文句子与用户主动上传的附件正文，不外发姓名、学号、班级与讨论内容，调用日志只记字符数与耗时；
 - **隐私政策**：`/privacy` 按本项目的实际实现撰写（scrypt、httpOnly 会话、数据只落本机、无第三方统计）；部署到自己的环境前，请核对「谁在处理你的数据」「联系」两节是否与事实一致；
 - **备份**：`/admin` → 数据备份 → 立即备份并下载；**把下载件拷到另一块盘或另一台机器**——备份默认与主库同机，扛不住磁盘损坏；
-- **许可**：本项目为教学自用项目，**暂未附开源许可**；依赖许可：Next.js（MIT）、Tiptap（MIT）、jose（MIT）、zod（MIT）、exceljs（MIT）、docx（MIT）、`node:sqlite`（Node.js 内置，MIT）；
+- **许可**：本项目为教学自用项目，采用《LexiNote 专有许可协议》v1.0（全文见 [LICENSE](LICENSE)）：仅限非商业的学习、研究与评估，复制、修改、分发、商用、教学服务化部署、数据抽取与模型训练均须取得版权人事先书面授权；依赖许可：Next.js（MIT）、Tiptap（MIT）、jose（MIT）、zod（MIT）、exceljs（MIT）、docx（MIT）、`node:sqlite`（Node.js 内置，MIT）；
 - **学术边界**：只做阅读辅助与讨论，不构成法律意见，也不替代教材与教师的讲解。
 
 ---
